@@ -58,10 +58,14 @@ function main() {
     }
   }
 
-  // Verify raw private imports & private keyword files NEVER copied into dist
+  // Verify raw private imports & private keyword files NEVER copied into dist (allow robots.txt & 32-hex IndexNow key file)
   const leakedPrivateFiles = fs
     .readdirSync(DIST_DIR)
-    .filter((f) => (f.endsWith('.txt') && f !== 'robots.txt') || /KEYWORD-(MASTER|LAYER|BENCHMARK|OPPORTUNITIES)|STRATEGIC-TERM/i.test(f));
+    .filter(
+      (f) =>
+        (f.endsWith('.txt') && f !== 'robots.txt' && !/^[a-f0-9]{32}\.txt$/i.test(f)) ||
+        /KEYWORD-(MASTER|LAYER|BENCHMARK|OPPORTUNITIES)|STRATEGIC-TERM/i.test(f)
+    );
   for (const t of leakedPrivateFiles) {
     findings.push({ file: t, rule: 'Unexpected private raw/keyword file in build output' });
   }
