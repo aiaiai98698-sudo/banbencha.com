@@ -1,0 +1,44 @@
+[
+  {
+    "protocolId": "shadowsocks",
+    "name": "Shadowsocks (SS / AEAD / 2022)",
+    "category": "proxy_protocol",
+    "summary": "轻量加密代理协议，2022 新规范对客户端与内核版本有明确要求。"
+  },
+  {
+    "protocolId": "trojan",
+    "name": "Trojan",
+    "category": "proxy_protocol",
+    "summary": "基于 TLS 的代理协议，在 Clash/Mihomo、sing-box 与 Xray 中广泛实现。"
+  },
+  {
+    "protocolId": "vmess",
+    "name": "VMess",
+    "category": "proxy_protocol",
+    "summary": "V2Ray 生态经典协议，需注意时间同步与传输层参数（WS/gRPC/TLS）一致性。"
+  },
+  {
+    "protocolId": "vless",
+    "name": "VLESS (含 Reality / Vision)",
+    "category": "proxy_protocol",
+    "summary": "轻量化无内置加密协议，Reality 与 XTLS-Vision 需要较新 Xray/Mihomo/sing-box 内核。"
+  },
+  {
+    "protocolId": "hysteria2",
+    "name": "Hysteria 2",
+    "category": "proxy_protocol",
+    "summary": "基于 QUIC/UDP 的高性能协议，旧版 Clash 原生内核不支持，需 Mihomo 或 sing-box 内核。"
+  },
+  {
+    "protocolId": "tuic",
+    "name": "TUIC v5",
+    "category": "proxy_protocol",
+    "summary": "基于 QUIC 的代理协议，同样依赖较新 Mihomo 或 sing-box 内核版本。"
+  },
+  {
+    "protocolId": "anytls",
+    "name": "AnyTLS",
+    "category": "proxy_protocol",
+    "summary": "较新的 TLS 代理协议，仅部分新版内核实现，导入前须核对客户端与内核版本号。"
+  }
+]

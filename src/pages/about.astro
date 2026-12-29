@@ -1,0 +1,40 @@
+---
+import TopicPageShell from '../components/TopicPageShell.astro';
+import { SITE_CONFIG } from '../lib/site-config';
+---
+
+<TopicPageShell
+  title="关于版本查（VersionCheck） - 独立版本兼容查询与消费研究平台"
+  description="了解版本查（banbencha.com）的项目定位、独立数据底座、与历史站点的边界及运营准则。"
+  canonicalPath="/about/"
+  h1="关于版本查（VersionCheck）"
+  lead="查版本、查兼容、查适合自己设备的机场 —— 面向桌面、移动端与路由器用户的独立版本兼容性数据库与消费决策平台。"
+  depthBadge="站点说明"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '关于本站' }]}
+  answerFirst="版本查（banbencha.com）聚焦于代理客户端版本号、操作系统架构、代理内核关系、订阅格式适配与透明消费决策。全站坚持真实数据源溯源、未知即空值、实测与文字资料严格分离、商业推广与客观排序物理隔离。"
+  relatedLinks={[
+    { label: '选购依据与评测方法', href: '/methodology/' },
+    { label: '商业推广披露声明', href: '/disclosure/' },
+    { label: '编辑规范与审核机制', href: '/editorial-policy/' },
+    { label: '联系与纠错', href: '/contact/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>一、核心定位与解决的八项任务</h2>
+    <ol>
+      <li>查询主流代理客户端与底层代理内核的历史版本及发布出处。</li>
+      <li>核对 Windows、macOS、Android、iOS、Linux、OpenWrt 路由器、多设备与旧系统的软硬件兼容性。</li>
+      <li>厘清客户端界面与 Mihomo、sing-box、Xray-core 等底层内核的独立对应关系。</li>
+      <li>基于真实发布日志评估跨版本升级带来的配置变化与迁移风险。</li>
+      <li>判断机场订阅格式（YAML / JSON / Base64 / Conf）与目标客户端的识别能力。</li>
+      <li>结合设备生态、月度真实用量与预算区间客观筛选机场服务。</li>
+      <li>核查品牌套餐首付实付、真实月付资格、流量重置周期与设备并发限制。</li>
+      <li>通过分支排障路径快速解决订阅更新失败、节点超时与升级后回退问题。</li>
+    </ol>
+
+    <h2>二、联系方式与身份声明</h2>
+    <p>
+      版本查为独立第三方信息与工具研究站点，与任何代理软件开发团队或机场服务商均非官方隶属关系。站长 Telegram <code>{SITE_CONFIG.contactTg}</code> 仅用于本站数据勘误、版本更新线索提交与内容反馈，绝不冒充任何机场或软件官方客服。
+    </p>
+  </div>
+</TopicPageShell>

@@ -1,0 +1,721 @@
+{
+  "generatedAt": "2026-12-29",
+  "releaseCount": 39,
+  "diffs": [
+    {
+      "valid": true,
+      "error": null,
+      "entityId": "clash-verge-rev",
+      "fromVersion": "1.7.7",
+      "toVersion": "2.2.3",
+      "direction": "upgrade",
+      "matchedReleases": [
+        {
+          "releaseId": "REL-CVR-2.0.3",
+          "entityId": "clash-verge-rev",
+          "entityKind": "client",
+          "version": "2.0.3",
+          "isPrerelease": false,
+          "releaseDate": "2024-12-18",
+          "bundledKernelId": "mihomo",
+          "bundledKernelVersion": "1.19.0",
+          "added": [
+            "升级底层应用框架至 Tauri v2",
+            "内置 Mihomo 1.19.x 序列内核并增强 TUN 权限检测"
+          ],
+          "fixed": [
+            "修复多显示器高分屏缩放与托盘状态同步问题"
+          ],
+          "configChanges": [
+            "部分旧版本地配置文件目录迁移与权限校验收紧"
+          ],
+          "breakingChanges": [
+            "不再适配老旧未安装 WebView2 的 Windows 系统环境"
+          ],
+          "knownLimitations": [
+            "从 1.x 跨大版本升级前建议手动备份配置目录与覆写脚本"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        },
+        {
+          "releaseId": "REL-CVR-2.2.3",
+          "entityId": "clash-verge-rev",
+          "entityKind": "client",
+          "version": "2.2.3",
+          "isPrerelease": false,
+          "releaseDate": "2025-04-20",
+          "bundledKernelId": "mihomo",
+          "bundledKernelVersion": "1.19.2",
+          "added": [
+            "优化 Windows 服务模式安装、卸载与内核重启流程",
+            "增强订阅解析错误提示与日志定位"
+          ],
+          "fixed": [
+            "修复特定场景下 TUN 模式与系统代理切换冲突问题",
+            "修正 ARM64 发行包签名与启动路径问题"
+          ],
+          "configChanges": [
+            "与 Mihomo 1.19.2 TUN/DNS 配置字段保持一致"
+          ],
+          "breakingChanges": [],
+          "knownLimitations": [
+            "部分杀毒软件或旧版系统服务残留可能导致服务模式启动失败（参考官方 Issue #9014 排查方向）"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        }
+      ],
+      "added": [
+        "升级底层应用框架至 Tauri v2",
+        "内置 Mihomo 1.19.x 序列内核并增强 TUN 权限检测",
+        "优化 Windows 服务模式安装、卸载与内核重启流程",
+        "增强订阅解析错误提示与日志定位"
+      ],
+      "fixed": [
+        "修复多显示器高分屏缩放与托盘状态同步问题",
+        "修复特定场景下 TUN 模式与系统代理切换冲突问题",
+        "修正 ARM64 发行包签名与启动路径问题"
+      ],
+      "configChanges": [
+        "部分旧版本地配置文件目录迁移与权限校验收紧",
+        "与 Mihomo 1.19.2 TUN/DNS 配置字段保持一致"
+      ],
+      "breakingChanges": [
+        "不再适配老旧未安装 WebView2 的 Windows 系统环境"
+      ],
+      "kernelTransitions": [
+        {
+          "version": "2.0.3",
+          "kernelId": "mihomo",
+          "kernelVersion": "1.19.0"
+        },
+        {
+          "version": "2.2.3",
+          "kernelId": "mihomo",
+          "kernelVersion": "1.19.2"
+        }
+      ],
+      "affectedPlatforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "uncertainties": [],
+      "sources": [
+        {
+          "version": "2.0.3",
+          "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+          "releaseDate": "2024-12-18"
+        },
+        {
+          "version": "2.2.3",
+          "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+          "releaseDate": "2025-04-20"
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "error": null,
+      "entityId": "sing-box-core",
+      "fromVersion": "1.9.7",
+      "toVersion": "1.11.4",
+      "direction": "upgrade",
+      "matchedReleases": [
+        {
+          "releaseId": "REL-SINGBOX-1.10.0-beta.1",
+          "entityId": "sing-box-core",
+          "entityKind": "kernel",
+          "version": "1.10.0-beta.1",
+          "isPrerelease": true,
+          "releaseDate": "2024-09-18",
+          "bundledKernelId": null,
+          "bundledKernelVersion": null,
+          "added": [
+            "引入新版路由与规则集（rule_set）改进（预发布版）"
+          ],
+          "fixed": [
+            "改进 TUN 地址配置数组写法"
+          ],
+          "configChanges": [
+            "开始推进旧版 inet4_address/inet6_address 向 address 合并"
+          ],
+          "breakingChanges": [
+            "预发布版本仅适合核验迁移，不建议在生产/主力环境无备份直接替换"
+          ],
+          "knownLimitations": [
+            "机场下发的旧版 sing-box 1.8/1.9 JSON 配置可能触发弃用警告或解析失败"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "router"
+          ],
+          "sourceUrl": "https://sing-box.sagernet.org/",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        },
+        {
+          "releaseId": "REL-SINGBOX-1.10.7",
+          "entityId": "sing-box-core",
+          "entityKind": "kernel",
+          "version": "1.10.7",
+          "isPrerelease": false,
+          "releaseDate": "2024-12-10",
+          "bundledKernelId": null,
+          "bundledKernelVersion": null,
+          "added": [
+            "1.10 稳定版本，强化 rule_set 规则与新 TUN 字段规范"
+          ],
+          "fixed": [
+            "修复多个跨平台网络切换与 DNS 泄漏边界问题"
+          ],
+          "configChanges": [
+            "较 1.9 版本正式推进多项字段弃用警告"
+          ],
+          "breakingChanges": [
+            "部分 1.8 及更早遗留配置在 1.10+ 不再兼容"
+          ],
+          "knownLimitations": [
+            "升级前必须确认机场订阅下发的 JSON 面向 1.10 还是 1.11+"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "router"
+          ],
+          "sourceUrl": "https://sing-box.sagernet.org/",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        },
+        {
+          "releaseId": "REL-SINGBOX-1.11.4",
+          "entityId": "sing-box-core",
+          "entityKind": "kernel",
+          "version": "1.11.4",
+          "isPrerelease": false,
+          "releaseDate": "2025-03-08",
+          "bundledKernelId": null,
+          "bundledKernelVersion": null,
+          "added": [
+            "进一步清理旧版 route/inbound 特殊字段，完善 rule action 机制"
+          ],
+          "fixed": [
+            "修复规则动作与嗅探器交互边界"
+          ],
+          "configChanges": [
+            "将 sniff / hijack-dns / resolve 统一迁移至 route.rules action"
+          ],
+          "breakingChanges": [
+            "直接导入未适配 1.11 的旧版 1.9/1.10 JSON 订阅可能直接启动报错"
+          ],
+          "knownLimitations": [
+            "从 1.9 或 1.10 升级至 1.11 必须同步核对机场订阅转换模板"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "router"
+          ],
+          "sourceUrl": "https://sing-box.sagernet.org/",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        }
+      ],
+      "added": [
+        "引入新版路由与规则集（rule_set）改进（预发布版）",
+        "1.10 稳定版本，强化 rule_set 规则与新 TUN 字段规范",
+        "进一步清理旧版 route/inbound 特殊字段，完善 rule action 机制"
+      ],
+      "fixed": [
+        "改进 TUN 地址配置数组写法",
+        "修复多个跨平台网络切换与 DNS 泄漏边界问题",
+        "修复规则动作与嗅探器交互边界"
+      ],
+      "configChanges": [
+        "开始推进旧版 inet4_address/inet6_address 向 address 合并",
+        "较 1.9 版本正式推进多项字段弃用警告",
+        "将 sniff / hijack-dns / resolve 统一迁移至 route.rules action"
+      ],
+      "breakingChanges": [
+        "预发布版本仅适合核验迁移，不建议在生产/主力环境无备份直接替换",
+        "部分 1.8 及更早遗留配置在 1.10+ 不再兼容",
+        "直接导入未适配 1.11 的旧版 1.9/1.10 JSON 订阅可能直接启动报错"
+      ],
+      "kernelTransitions": [],
+      "affectedPlatforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "router"
+      ],
+      "uncertainties": [],
+      "sources": [
+        {
+          "version": "1.10.0-beta.1",
+          "url": "https://sing-box.sagernet.org/",
+          "releaseDate": "2024-09-18"
+        },
+        {
+          "version": "1.10.7",
+          "url": "https://sing-box.sagernet.org/",
+          "releaseDate": "2024-12-10"
+        },
+        {
+          "version": "1.11.4",
+          "url": "https://sing-box.sagernet.org/",
+          "releaseDate": "2025-03-08"
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "error": null,
+      "entityId": "sing-box-core",
+      "fromVersion": "1.9.7",
+      "toVersion": "1.10.0-beta.1",
+      "direction": "upgrade",
+      "matchedReleases": [
+        {
+          "releaseId": "REL-SINGBOX-1.10.0-beta.1",
+          "entityId": "sing-box-core",
+          "entityKind": "kernel",
+          "version": "1.10.0-beta.1",
+          "isPrerelease": true,
+          "releaseDate": "2024-09-18",
+          "bundledKernelId": null,
+          "bundledKernelVersion": null,
+          "added": [
+            "引入新版路由与规则集（rule_set）改进（预发布版）"
+          ],
+          "fixed": [
+            "改进 TUN 地址配置数组写法"
+          ],
+          "configChanges": [
+            "开始推进旧版 inet4_address/inet6_address 向 address 合并"
+          ],
+          "breakingChanges": [
+            "预发布版本仅适合核验迁移，不建议在生产/主力环境无备份直接替换"
+          ],
+          "knownLimitations": [
+            "机场下发的旧版 sing-box 1.8/1.9 JSON 配置可能触发弃用警告或解析失败"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "ios",
+            "router"
+          ],
+          "sourceUrl": "https://sing-box.sagernet.org/",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        }
+      ],
+      "added": [
+        "引入新版路由与规则集（rule_set）改进（预发布版）"
+      ],
+      "fixed": [
+        "改进 TUN 地址配置数组写法"
+      ],
+      "configChanges": [
+        "开始推进旧版 inet4_address/inet6_address 向 address 合并"
+      ],
+      "breakingChanges": [
+        "预发布版本仅适合核验迁移，不建议在生产/主力环境无备份直接替换"
+      ],
+      "kernelTransitions": [],
+      "affectedPlatforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "ios",
+        "router"
+      ],
+      "uncertainties": [],
+      "sources": [
+        {
+          "version": "1.10.0-beta.1",
+          "url": "https://sing-box.sagernet.org/",
+          "releaseDate": "2024-09-18"
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "error": null,
+      "entityId": "mihomo",
+      "fromVersion": "1.18.10",
+      "toVersion": "1.19.2",
+      "direction": "upgrade",
+      "matchedReleases": [
+        {
+          "releaseId": "REL-MIHOMO-1.19.2",
+          "entityId": "mihomo",
+          "entityKind": "kernel",
+          "version": "1.19.2",
+          "isPrerelease": false,
+          "releaseDate": "2025-03-15",
+          "bundledKernelId": null,
+          "bundledKernelVersion": null,
+          "added": [
+            "增强 TUN listeners 与多平台网络栈兼容性",
+            "更新 Go 运行时与 TLS 指纹能力"
+          ],
+          "fixed": [
+            "修复高并发连接下的内存占用与部分 UDP 转发异常"
+          ],
+          "configChanges": [
+            "遵循 MetaCubeX 官方 TUN listeners 文档规范"
+          ],
+          "breakingChanges": [
+            "需与支持 Go 1.22+ 构建目标的操作系统配合，不支持 Windows 7"
+          ],
+          "knownLimitations": [
+            "客户端若锁定旧版内核，需分别升级内核文件并核对图形前端兼容性"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "linux",
+            "android",
+            "router"
+          ],
+          "sourceUrl": "https://wiki.metacubex.one/en/config/inbound/listeners/tun/",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        }
+      ],
+      "added": [
+        "增强 TUN listeners 与多平台网络栈兼容性",
+        "更新 Go 运行时与 TLS 指纹能力"
+      ],
+      "fixed": [
+        "修复高并发连接下的内存占用与部分 UDP 转发异常"
+      ],
+      "configChanges": [
+        "遵循 MetaCubeX 官方 TUN listeners 文档规范"
+      ],
+      "breakingChanges": [
+        "需与支持 Go 1.22+ 构建目标的操作系统配合，不支持 Windows 7"
+      ],
+      "kernelTransitions": [],
+      "affectedPlatforms": [
+        "windows",
+        "macos",
+        "linux",
+        "android",
+        "router"
+      ],
+      "uncertainties": [],
+      "sources": [
+        {
+          "version": "1.19.2",
+          "url": "https://wiki.metacubex.one/en/config/inbound/listeners/tun/",
+          "releaseDate": "2025-03-15"
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "error": null,
+      "entityId": "v2rayn",
+      "fromVersion": "6.60.0",
+      "toVersion": "7.10.2",
+      "direction": "upgrade",
+      "matchedReleases": [
+        {
+          "releaseId": "REL-V2RAYN-7.10.2",
+          "entityId": "v2rayn",
+          "entityKind": "client",
+          "version": "7.10.2",
+          "isPrerelease": false,
+          "releaseDate": "2025-02-20",
+          "bundledKernelId": "xray-core",
+          "bundledKernelVersion": "25.1.30",
+          "added": [
+            "采用 Avalonia 跨平台界面支持 Windows、macOS 与 Linux，支持切换 Xray-core 与 sing-box 内核"
+          ],
+          "fixed": [
+            "修复多核心切换时路由规则匹配与系统代理残留问题"
+          ],
+          "configChanges": [
+            "区分含核心完整压缩包（With-Core）与仅界面基础包"
+          ],
+          "breakingChanges": [
+            "7.x 起依赖 .NET 8 运行时，旧版 Windows 7 不在支持范围内"
+          ],
+          "knownLimitations": [
+            "仅下载基础包或核心文件被杀软误删时会提示找不到核心"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "sourceUrl": "https://github.com/2dust/v2rayN",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        }
+      ],
+      "added": [
+        "采用 Avalonia 跨平台界面支持 Windows、macOS 与 Linux，支持切换 Xray-core 与 sing-box 内核"
+      ],
+      "fixed": [
+        "修复多核心切换时路由规则匹配与系统代理残留问题"
+      ],
+      "configChanges": [
+        "区分含核心完整压缩包（With-Core）与仅界面基础包"
+      ],
+      "breakingChanges": [
+        "7.x 起依赖 .NET 8 运行时，旧版 Windows 7 不在支持范围内"
+      ],
+      "kernelTransitions": [
+        {
+          "version": "7.10.2",
+          "kernelId": "xray-core",
+          "kernelVersion": "25.1.30"
+        }
+      ],
+      "affectedPlatforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "uncertainties": [],
+      "sources": [
+        {
+          "version": "7.10.2",
+          "url": "https://github.com/2dust/v2rayN",
+          "releaseDate": "2025-02-20"
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "error": null,
+      "entityId": "flclash",
+      "fromVersion": "0.8.60",
+      "toVersion": "0.8.80",
+      "direction": "upgrade",
+      "matchedReleases": [
+        {
+          "releaseId": "REL-FLCLASH-0.8.80",
+          "entityId": "flclash",
+          "entityKind": "client",
+          "version": "0.8.80",
+          "isPrerelease": false,
+          "releaseDate": "2025-03-01",
+          "bundledKernelId": "mihomo",
+          "bundledKernelVersion": "1.19.2",
+          "added": [
+            "基于 Flutter 与 Mihomo 内核提供 Windows、macOS、Linux 与 Android 统一界面"
+          ],
+          "fixed": [
+            "修复跨端配置导入与部分设备暗色模式渲染问题"
+          ],
+          "configChanges": [
+            "原仓库 chen08209/FlClash 已跳转至 concord-net/FlClash"
+          ],
+          "breakingChanges": [],
+          "knownLimitations": [
+            "桌面端 TUN 参数与移动端 VpnService 参数存在差异，跨端迁移须复核"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "android",
+            "linux"
+          ],
+          "sourceUrl": "https://github.com/concord-net/FlClash",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        }
+      ],
+      "added": [
+        "基于 Flutter 与 Mihomo 内核提供 Windows、macOS、Linux 与 Android 统一界面"
+      ],
+      "fixed": [
+        "修复跨端配置导入与部分设备暗色模式渲染问题"
+      ],
+      "configChanges": [
+        "原仓库 chen08209/FlClash 已跳转至 concord-net/FlClash"
+      ],
+      "breakingChanges": [],
+      "kernelTransitions": [
+        {
+          "version": "0.8.80",
+          "kernelId": "mihomo",
+          "kernelVersion": "1.19.2"
+        }
+      ],
+      "affectedPlatforms": [
+        "windows",
+        "macos",
+        "android",
+        "linux"
+      ],
+      "uncertainties": [],
+      "sources": [
+        {
+          "version": "0.8.80",
+          "url": "https://github.com/concord-net/FlClash",
+          "releaseDate": "2025-03-01"
+        }
+      ]
+    },
+    {
+      "valid": true,
+      "error": null,
+      "entityId": "clash-verge-rev",
+      "fromVersion": "2.2.3",
+      "toVersion": "1.7.7",
+      "direction": "downgrade",
+      "matchedReleases": [
+        {
+          "releaseId": "REL-CVR-2.0.3",
+          "entityId": "clash-verge-rev",
+          "entityKind": "client",
+          "version": "2.0.3",
+          "isPrerelease": false,
+          "releaseDate": "2024-12-18",
+          "bundledKernelId": "mihomo",
+          "bundledKernelVersion": "1.19.0",
+          "added": [
+            "升级底层应用框架至 Tauri v2",
+            "内置 Mihomo 1.19.x 序列内核并增强 TUN 权限检测"
+          ],
+          "fixed": [
+            "修复多显示器高分屏缩放与托盘状态同步问题"
+          ],
+          "configChanges": [
+            "部分旧版本地配置文件目录迁移与权限校验收紧"
+          ],
+          "breakingChanges": [
+            "不再适配老旧未安装 WebView2 的 Windows 系统环境"
+          ],
+          "knownLimitations": [
+            "从 1.x 跨大版本升级前建议手动备份配置目录与覆写脚本"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        },
+        {
+          "releaseId": "REL-CVR-2.2.3",
+          "entityId": "clash-verge-rev",
+          "entityKind": "client",
+          "version": "2.2.3",
+          "isPrerelease": false,
+          "releaseDate": "2025-04-20",
+          "bundledKernelId": "mihomo",
+          "bundledKernelVersion": "1.19.2",
+          "added": [
+            "优化 Windows 服务模式安装、卸载与内核重启流程",
+            "增强订阅解析错误提示与日志定位"
+          ],
+          "fixed": [
+            "修复特定场景下 TUN 模式与系统代理切换冲突问题",
+            "修正 ARM64 发行包签名与启动路径问题"
+          ],
+          "configChanges": [
+            "与 Mihomo 1.19.2 TUN/DNS 配置字段保持一致"
+          ],
+          "breakingChanges": [],
+          "knownLimitations": [
+            "部分杀毒软件或旧版系统服务残留可能导致服务模式启动失败（参考官方 Issue #9014 排查方向）"
+          ],
+          "affectedPlatforms": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+          "sourceType": "official_statement",
+          "observedAt": "2026-12-29"
+        }
+      ],
+      "added": [
+        "升级底层应用框架至 Tauri v2",
+        "内置 Mihomo 1.19.x 序列内核并增强 TUN 权限检测",
+        "优化 Windows 服务模式安装、卸载与内核重启流程",
+        "增强订阅解析错误提示与日志定位"
+      ],
+      "fixed": [
+        "修复多显示器高分屏缩放与托盘状态同步问题",
+        "修复特定场景下 TUN 模式与系统代理切换冲突问题",
+        "修正 ARM64 发行包签名与启动路径问题"
+      ],
+      "configChanges": [
+        "部分旧版本地配置文件目录迁移与权限校验收紧",
+        "与 Mihomo 1.19.2 TUN/DNS 配置字段保持一致"
+      ],
+      "breakingChanges": [
+        "不再适配老旧未安装 WebView2 的 Windows 系统环境"
+      ],
+      "kernelTransitions": [
+        {
+          "version": "2.0.3",
+          "kernelId": "mihomo",
+          "kernelVersion": "1.19.0"
+        },
+        {
+          "version": "2.2.3",
+          "kernelId": "mihomo",
+          "kernelVersion": "1.19.2"
+        }
+      ],
+      "affectedPlatforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "uncertainties": [
+        "当前为版本回退方向：高版本生成的配置文件或数据库结构未必兼容低版本，回退前请完整备份配置目录。"
+      ],
+      "sources": [
+        {
+          "version": "2.0.3",
+          "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+          "releaseDate": "2024-12-18"
+        },
+        {
+          "version": "2.2.3",
+          "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+          "releaseDate": "2025-04-20"
+        }
+      ]
+    }
+  ]
+}

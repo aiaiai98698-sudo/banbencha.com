@@ -1,0 +1,134 @@
+pageId,canonicalUrl,depth,originalContribution
+HOME,https://banbencha.com/,T,方案A V1.1 首屏版本兼容性查询平台与 24 专题静态全量可见入口
+PILLAR-01,https://banbencha.com/research/client-compatibility/,S++,16章独立万字原创支柱研究 + 可复算证据覆盖数据集
+A01,https://banbencha.com/recommend/,S+,按系统、客户端、订阅格式、月度用量与预算提供客观筛选依据，不将主推品牌自动置为客观第一
+A02,https://banbencha.com/reviews/,S,严格区分品牌档案、资料核对、编辑分析与本站实测四层状态，杜绝伪造测速图和虚假星级
+A03,https://banbencha.com/compare/,T,支持多品牌交互勾选、只看差异、取消选择、清空与无匹配状态，严格按币种与周期分离比较
+A04,https://banbencha.com/pricing/,T,周期套餐与一次性总量包物理分表，人民币与美元独立分组，双值冲突与历史快照隔离单列
+A05,https://banbencha.com/monthly/,S,强制排除所有不可单月购买的年付折算低价（如 96元/年折8元/月），彻底杜绝伪月付榜单
+A06,https://banbencha.com/annual/,S,并列展示年付实付总额、月均折算、刷新规则与预付风险清单，标注未注明重置周期的异常记录
+A07,https://banbencha.com/backup/,A,重点提示一次性总量扣减机制、上游共因故障风险与「不限时≠永久运营」边界
+A08,https://banbencha.com/methodology/,S,公开四级证据口径、空值/未知处理、34推广与45非推广隔离及关闭推广一致性承诺
+B01,https://banbencha.com/platform/windows/,S+,逐段拆解 Windows 安装包命名规则、WebView2 依赖、服务模式与 TUN 权限验证流程
+B02,https://banbencha.com/platform/macos/,S,提供 uname -m / 关于本机架构识别法、Rosetta 2 陷阱说明及开源/付费 macOS 客户端边界
+B03,https://banbencha.com/platform/android/,S,拆解 arm64-v8a 与 armeabi-v7a 区别、GitHub/F-Droid/Play 签名一致性与后台保活限制
+B04,https://banbencha.com/platform/ios/,S,区分应用本身一次性买断费与机场订阅服务费，强调开发者核对与企业签名安全风险
+B05,https://banbencha.com/platform/linux/,A,明确 .deb/.rpm/AppImage/AUR 选择路径、CAP_NET_ADMIN 权限与 Wayland 托盘依赖
+B06,https://banbencha.com/platform/router/,S,拆解 fw3(iptables) 与 fw4(nftables)、opkg 与 apk、RAM/Flash 硬性下限与内核分离更新
+B07,https://banbencha.com/platform/multi-device/,A,厘清「不限设备数 ≠ 不限在线 IP ≠ 允许共享账号」以及跨系统订阅格式兼容核查表
+B08,https://banbencha.com/platform/legacy/,S,明确列出停更软件（如原版 Clash/CFW）的 TLS 与安全漏洞风险，严禁默认推荐不安全旧版
+C01,https://banbencha.com/versions/,T,按客户端与内核分表展示版本号、发布日、内置内核映射与官方 Releases 溯源链接
+C02,https://banbencha.com/kernels/,S+,给出客户端-内核-协议-订阅-系统映射矩阵，说明为何相同界面切换不同内核会导致节点兼容变化
+C03,https://banbencha.com/changelog/,T,标明新增功能、修复、破坏性变更与已知限制，并提供直达版本对比工具的入口
+C04,https://banbencha.com/guides/install/,S,先说明适用版本、前置条件与官方渠道，再给出校验方法、成功标志、常见报错与恢复路径
+C05,https://banbencha.com/guides/import/,A,逐一解析 YAML/JSON/Base64/Conf 差异，并明确隐私红线（严禁向任何在线页面泄露真实订阅链接）
+C06,https://banbencha.com/fix/subscription/,A,短答直击的 6 分支诊断树，明确每一步成功/停止判定条件与日志关键字核对方法
+C07,https://banbencha.com/fix/timeout/,A,明确区分本地时钟、DNS/TUN 冲突、套餐到期与线路波动；强调单次超时不得推断服务商停运
+C08,https://banbencha.com/guides/rollback/,A,按「先备份 → 查配置兼容 → 核对官方历史发行页 → 设定停止条件 → 回退后验证」五步执行
+CLIENT-C01,https://banbencha.com/clients/clash-verge-rev/,A,Clash Verge Rev官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C02,https://banbencha.com/clients/v2rayn/,A,v2rayN官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C03,https://banbencha.com/clients/flclash/,A,FlClash官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C04,https://banbencha.com/clients/clash-nyanpasu/,A,Clash Nyanpasu官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C05,https://banbencha.com/clients/hiddify/,A,Hiddify、Hiddify App官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C06,https://banbencha.com/clients/karing/,A,Karing官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C07,https://banbencha.com/clients/clash-mi/,A,Clash Mi官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C08,https://banbencha.com/clients/clash-party/,A,Mihomo Party、Clash Party官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C09,https://banbencha.com/clients/v2rayng/,A,v2rayNG官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C10,https://banbencha.com/clients/clash-meta-for-android/,A,Clash Meta for Android、CMFA官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C11,https://banbencha.com/clients/nekobox-android/,A,NekoBox for Android、NekoBox官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C12,https://banbencha.com/clients/sing-box-android/,A,SFA、sing-box for Android官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C13,https://banbencha.com/clients/shadowrocket/,A,Shadowrocket、小火箭官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C14,https://banbencha.com/clients/stash/,A,Stash官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C15,https://banbencha.com/clients/quantumult-x/,A,Quantumult X、圈X、圈 X官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C16,https://banbencha.com/clients/surge-ios/,A,Surge 5、Surge iOS官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C17,https://banbencha.com/clients/sing-box-ios/,A,SFI、sing-box（SFI）官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C18,https://banbencha.com/clients/streisand/,A,Streisand官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C19,https://banbencha.com/clients/potatso/,A,Potatso官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C20,https://banbencha.com/clients/oneclick/,A,OneClick官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C21,https://banbencha.com/clients/surge-mac/,A,Surge Mac官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C22,https://banbencha.com/clients/sing-box-macos/,A,SFM、sing-box for macOS官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C23,https://banbencha.com/clients/v2raya/,A,v2rayA官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C24,https://banbencha.com/clients/sing-box-desktop/,A,sing-box for Desktop、SFW、SFL（名称按发行版核实）官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C25,https://banbencha.com/clients/openclash/,A,OpenClash官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C26,https://banbencha.com/clients/passwall2/,A,PassWall2、luci-app-passwall2官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C27,https://banbencha.com/clients/nikki/,A,Nikki、luci-app-nikki官方入口、架构要求、关联内核与 FAQ 实体档案
+CLIENT-C28,https://banbencha.com/clients/homeproxy/,A,HomeProxy官方入口、架构要求、关联内核与 FAQ 实体档案
+BRAND-JC-001,https://banbencha.com/brands/guangsuyun/,S,光速云项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-002,https://banbencha.com/brands/twilight/,B,暮光加速项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-003,https://banbencha.com/brands/flycat/,B,飞猫云项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-004,https://banbencha.com/brands/breezenet/,B,微风网络项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-005,https://banbencha.com/brands/dalaoyun/,B,大佬云项目方核实快照（8档套餐、冲突与未测试披露）
+BRAND-JC-006,https://banbencha.com/brands/xingdaomeng/,B,星岛梦项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-007,https://banbencha.com/brands/jilianyun/,B,极连云项目方核实快照（8档套餐、冲突与未测试披露）
+BRAND-JC-008,https://banbencha.com/brands/speedworld/,B,速界项目方核实快照（5档套餐、冲突与未测试披露）
+BRAND-JC-009,https://banbencha.com/brands/invisible/,B,隐形人项目方核实快照（5档套餐、冲突与未测试披露）
+BRAND-JC-010,https://banbencha.com/brands/u1s1/,B,U1s1项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-011,https://banbencha.com/brands/weitu/,B,唯兔云项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-012,https://banbencha.com/brands/guangnianti/,B,光年梯项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-013,https://banbencha.com/brands/kuaili/,B,快狸项目方核实快照（6档套餐、冲突与未测试披露）
+BRAND-JC-014,https://banbencha.com/brands/ermaoyun/,B,二猫云项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-015,https://banbencha.com/brands/roxi/,B,Roxi项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-016,https://banbencha.com/brands/xiaoming-cloud/,B,小明Cloud项目方核实快照（6档套餐、冲突与未测试披露）
+BRAND-JC-017,https://banbencha.com/brands/worryfree/,B,无忧链接项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-018,https://banbencha.com/brands/firefly/,B,Firefly项目方核实快照（6档套餐、冲突与未测试披露）
+BRAND-JC-019,https://banbencha.com/brands/yuzoucloud/,B,宇宙云项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-020,https://banbencha.com/brands/civetnet/,B,灵猫网络项目方核实快照（10档套餐、冲突与未测试披露）
+BRAND-JC-021,https://banbencha.com/brands/yifanyun/,B,一翻云项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-022,https://banbencha.com/brands/sogoyun/,B,SOGO云项目方核实快照（10档套餐、冲突与未测试披露）
+BRAND-JC-023,https://banbencha.com/brands/kexinyun/,B,可信云项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-024,https://banbencha.com/brands/flashleap/,B,闪跃项目方核实快照（8档套餐、冲突与未测试披露）
+BRAND-JC-025,https://banbencha.com/brands/globalcloud/,B,全球云项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-026,https://banbencha.com/brands/shandianshu/,B,闪电鼠项目方核实快照（8档套餐、冲突与未测试披露）
+BRAND-JC-027,https://banbencha.com/brands/yunjiexian/,B,云界线项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-028,https://banbencha.com/brands/liulianyun/,B,榴莲云项目方核实快照（8档套餐、冲突与未测试披露）
+BRAND-JC-029,https://banbencha.com/brands/shenxing/,B,神行加速项目方核实快照（8档套餐、冲突与未测试披露）
+BRAND-JC-030,https://banbencha.com/brands/huanqiuti/,B,环球梯项目方核实快照（11档套餐、冲突与未测试披露）
+BRAND-JC-031,https://banbencha.com/brands/tiziyun/,B,梯子云项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-032,https://banbencha.com/brands/lingdongcloud/,B,灵动云项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-033,https://banbencha.com/brands/wavenet/,B,浪网（WaveNet）项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-034,https://banbencha.com/brands/edgenova/,B,边缘节点项目方核实快照（18档套餐、冲突与未测试披露）
+BRAND-JC-035,https://banbencha.com/brands/jc-035/,B,魔戒项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-036,https://banbencha.com/brands/jc-036/,B,良心云项目方核实快照（12档套餐、冲突与未测试披露）
+BRAND-JC-037,https://banbencha.com/brands/jc-037/,B,SakuraCat项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-038,https://banbencha.com/brands/jc-038/,B,iKuuu项目方核实快照（2档套餐、冲突与未测试披露）
+BRAND-JC-039,https://banbencha.com/brands/jc-039/,B,GLaDOS项目方核实快照（3档套餐、冲突与未测试披露）
+BRAND-JC-040,https://banbencha.com/brands/jc-040/,B,飞鸟云项目方核实快照（14档套餐、冲突与未测试披露）
+BRAND-JC-041,https://banbencha.com/brands/jc-041/,B,COCODUCK 小黄鸭项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-042,https://banbencha.com/brands/jc-042/,B,一分机场项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-043,https://banbencha.com/brands/jc-043/,B,Mitce项目方核实快照（3档套餐、冲突与未测试披露）
+BRAND-JC-044,https://banbencha.com/brands/jc-044/,B,夜煞云 Night Furyx项目方核实快照（6档套餐、冲突与未测试披露）
+BRAND-JC-045,https://banbencha.com/brands/jc-045/,B,Riolu 精灵学院项目方核实快照（13档套餐、冲突与未测试披露）
+BRAND-JC-046,https://banbencha.com/brands/jc-046/,B,丛雨云项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-047,https://banbencha.com/brands/jc-047/,B,FSCloud项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-048,https://banbencha.com/brands/jc-048/,B,一元机场项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-049,https://banbencha.com/brands/jc-049/,B,MESL Cloud项目方核实快照（6档套餐、冲突与未测试披露）
+BRAND-JC-050,https://banbencha.com/brands/jc-050/,B,XFLTD 养鸡场项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-051,https://banbencha.com/brands/jc-051/,B,大哥云项目方核实快照（5档套餐、冲突与未测试披露）
+BRAND-JC-052,https://banbencha.com/brands/jc-052/,B,Bitz+Net项目方核实快照（3档套餐、冲突与未测试披露）
+BRAND-JC-053,https://banbencha.com/brands/jc-053/,B,CokeCloud项目方核实快照（1档套餐、冲突与未测试披露）
+BRAND-JC-054,https://banbencha.com/brands/jc-054/,B,LiltPupu 千速喵项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-055,https://banbencha.com/brands/jc-055/,B,YkkCloud项目方核实快照（2档套餐、冲突与未测试披露）
+BRAND-JC-056,https://banbencha.com/brands/jc-056/,B,CatNet项目方核实快照（3档套餐、冲突与未测试披露）
+BRAND-JC-057,https://banbencha.com/brands/jc-057/,B,小鲤鱼项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-058,https://banbencha.com/brands/jc-058/,B,雨燕云项目方核实快照（11档套餐、冲突与未测试披露）
+BRAND-JC-059,https://banbencha.com/brands/jc-059/,B,BigME 大米机场项目方核实快照（12档套餐、冲突与未测试披露）
+BRAND-JC-060,https://banbencha.com/brands/jc-060/,B,JustMySocks项目方核实快照（19档套餐、冲突与未测试披露）
+BRAND-JC-061,https://banbencha.com/brands/jc-061/,B,TaiShan Net项目方核实快照（5档套餐、冲突与未测试披露）
+BRAND-JC-062,https://banbencha.com/brands/jc-062/,B,WgetCloud项目方核实快照（3档套餐、冲突与未测试披露）
+BRAND-JC-063,https://banbencha.com/brands/jc-063/,B,果粒橙项目方核实快照（18档套餐、冲突与未测试披露）
+BRAND-JC-064,https://banbencha.com/brands/jc-064/,B,CyberGuard（CG 加速器）项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-065,https://banbencha.com/brands/jc-065/,B,一枝红杏项目方核实快照（1档套餐、冲突与未测试披露）
+BRAND-JC-066,https://banbencha.com/brands/jc-066/,B,Nexitally 奶昔项目方核实快照（2档套餐、冲突与未测试披露）
+BRAND-JC-067,https://banbencha.com/brands/jc-067/,B,TAG项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-068,https://banbencha.com/brands/jc-068/,B,次元链接 Cylink项目方核实快照（15档套餐、冲突与未测试披露）
+BRAND-JC-069,https://banbencha.com/brands/jc-069/,B,青云梯项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-070,https://banbencha.com/brands/jc-070/,B,FastLink项目方核实快照（12档套餐、冲突与未测试披露）
+BRAND-JC-071,https://banbencha.com/brands/jc-071/,B,AmyTelecom项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-072,https://banbencha.com/brands/jc-072/,B,狗狗加速项目方核实快照（4档套餐、冲突与未测试披露）
+BRAND-JC-073,https://banbencha.com/brands/jc-073/,B,FlowerCloud项目方核实快照（3档套餐、冲突与未测试披露）
+BRAND-JC-074,https://banbencha.com/brands/jc-074/,B,SSRDOG项目方核实快照（2档套餐、冲突与未测试披露）
+BRAND-JC-075,https://banbencha.com/brands/jc-075/,B,悠兔项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-076,https://banbencha.com/brands/jc-076/,B,Infiniport项目方核实快照（9档套餐、冲突与未测试披露）
+BRAND-JC-077,https://banbencha.com/brands/jc-077/,B,泡泡狗项目方核实快照（7档套餐、冲突与未测试披露）
+BRAND-JC-078,https://banbencha.com/brands/jc-078/,B,FATCAT 肥猫云项目方核实快照（5档套餐、冲突与未测试披露）
+BRAND-JC-079,https://banbencha.com/brands/jc-079/,B,飞机云项目方核实快照（6档套餐、冲突与未测试披露）

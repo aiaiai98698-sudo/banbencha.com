@@ -1,0 +1,43 @@
+route,topicId,opportunityType,mappedKeywordCount,targetQueries,recommendedAction,dataStatus
+/annual/,A06,P1_HIGH_INTENT_DEEP_CONTENT,4797,年付机场 | 机场推荐 长期稳定自用 选购指南 | 机场推荐 长期稳定自用 客观筛选,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/cfw-to-mihomo-singbox-migration/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,1068,版本查 Windows 11 停更替代路线 | 版本查 Windows 10 停更替代路线 | 版本查 Windows 7旧机 停更替代路线,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/clash-vs-mihomo-kernel/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,0,Clash 客户端与 Mihomo 内核的本质区别,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/identify-client-version/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,0,如何准确识别客户端版本与代理内核版本,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,0,研究与文章中心,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/mihomo-vs-sing-box/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,1679,机场推荐 新手初次试用 YAML与JSON支持 | 机场推荐 学生党低预算 YAML与JSON支持 | 机场推荐 长期稳定自用 YAML与JSON支持,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/monthly-vs-annual-cost/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,0,月付与年付真实支出比较与预付风险拆解,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/one-time-vs-recurring-plans/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,0,不限时总流量与周期刷新套餐的本质区别,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/proxy-protocols-vless-trojan-hysteria2-ss/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,7367,版本查 Windows 11 协议支持清单 | 版本查 Windows 10 协议支持清单 | 版本查 Windows 7旧机 协议支持清单,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/subscription-formats-yaml-json-base64/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,2132,机场订阅格式 | 订阅格式不兼容 | 版本查 Windows 11 订阅格式适配,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/tun-mode-vs-system-proxy/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,6337,版本查 Windows 11 服务模式自启 | 版本查 Windows 11 TUN虚拟网卡适配 | 版本查 Windows 11 系统代理切换,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/verify-client-compatibility/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,0,购前核查清单：如何验证机场支持你的目标客户端,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/articles/x64-vs-arm64-client-packages/,HUB,P1_HIGH_INTENT_DEEP_CONTENT,8397,ARM64和x64安装包区别 | Clash Verge Rev Windows x64 最低系统版本要求 参数规格 | Clash Verge Rev Windows x64 支持CPU指令集 参数规格,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/backup/,A07,P1_HIGH_INTENT_DEEP_CONTENT,3958,备用机场 | 不限时机场 | 机场推荐 新手初次试用 不限时运营边界,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/changelog/,C03,P1_HIGH_INTENT_DEEP_CONTENT,1485,软件升级后配置还在吗 | 版本查 Windows 11 大版本升级影响 | 版本查 Windows 10 大版本升级影响,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/compare/,A03,P0_CORE_TOPIC_HUB,730,机场对比 | 机场推荐 新手初次试用 无推广客观对比 | 机场推荐 学生党低预算 无推广客观对比,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/fix/subscription/,C06,P0_CORE_TOPIC_HUB,4578,Clash订阅更新失败 | Clash导入失败 | Clash更新后无法使用,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/fix/timeout/,C07,P0_CORE_TOPIC_HUB,1154,Clash节点全部超时 | 机场突然不能用了 | 新手第一次配置版本查节点全部超时怎么排查,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/guides/import/,C05,P0_CORE_TOPIC_HUB,4704,更新客户端需要重新订阅吗 | 不同客户端能共用订阅吗 | 版本查 Windows 11 跨端订阅复用,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/guides/install/,C04,P0_CORE_TOPIC_HUB,1129,Clash Verge Rev下载 | 版本查 Windows 11 官方安装包类型 | 版本查 Windows 10 官方安装包类型,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/guides/rollback/,C08,P1_HIGH_INTENT_DEEP_CONTENT,2353,版本查 Windows 11 配置备份目录 | 版本查 Windows 10 配置备份目录 | 版本查 Windows 7旧机 配置备份目录,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/kernels/,C02,P0_CORE_TOPIC_HUB,8316,Mihomo | Mihomo内核版本 | sing-box,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/methodology/,A08,P0_CORE_TOPIC_HUB,0,选购依据与研究方法论,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/monthly/,A05,P0_CORE_TOPIC_HUB,5111,月付机场 | 机场推荐 新手初次试用 真实月付资格 | 机场推荐 新手初次试用 月付转年付时机,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/platform/android/,B03,P0_CORE_TOPIC_HUB,2190,v2rayNG | 安卓机场客户端 | Android代理客户端,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/platform/ios/,B04,P0_CORE_TOPIC_HUB,3677,Shadowrocket | iPhone机场客户端 | iPad机场客户端,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/platform/legacy/,B08,P0_CORE_TOPIC_HUB,2961,旧系统客户端兼容性 | 版本查 安卓旧系统 兼容性核对 | 版本查 安卓旧系统 最低系统要求,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/platform/linux/,B05,P1_HIGH_INTENT_DEEP_CONTENT,2848,Linux机场客户端 | 版本查 Ubuntu桌面 最低系统要求 | 版本查 Ubuntu桌面 CPU架构选择,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/platform/macos/,B02,P0_CORE_TOPIC_HUB,3404,macOS机场客户端 | Mac机场客户端 | Apple Silicon代理客户端,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/platform/multi-device/,B07,P1_HIGH_INTENT_DEEP_CONTENT,3739,设备限制 | 并发限制 | 多设备机场,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/platform/router/,B06,P0_CORE_TOPIC_HUB,3836,OpenClash | OpenWrt | 路由器机场客户端,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/platform/windows/,B01,P0_CORE_TOPIC_HUB,1754,Windows机场客户端 | Windows 11代理客户端 | Windows 10机场软件,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/pricing/,A04,P0_CORE_TOPIC_HUB,1135,机场价格 | 便宜机场 | 机场套餐,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/recommend/,A01,P0_CORE_TOPIC_HUB,5967,机场 | 机场推荐 | 机场导航,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/research/client-compatibility/,PILLAR-01,P0_PILLAR_RETENTION_AND_LINK_HUB,2466,版本查 Windows 11 兼容性核对 | 版本查 Windows 10 兼容性核对 | 版本查 Windows 7旧机 兼容性核对,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/reviews/,A02,P0_CORE_TOPIC_HUB,357,机场评测 | 机场评测 新手初次试用 选购指南 | 机场评测 新手初次试用 客观筛选,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/tools/compatibility/,HUB,P0_INTERACTIVE_TOOL_ENTRY,0,版本兼容性查询器,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/tools/cost/,HUB,P0_INTERACTIVE_TOOL_ENTRY,0,机场费用与账期试算器,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/tools/,HUB,P0_INTERACTIVE_TOOL_ENTRY,0,版本查工具中心,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/tools/traffic/,HUB,P0_INTERACTIVE_TOOL_ENTRY,1187,流量倍率 | 流量重置 | 机场推荐 新手初次试用 节点倍率核算,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/tools/version-diff/,HUB,P0_INTERACTIVE_TOOL_ENTRY,33,Clash Verge Rev版本区别 | 客户端版本对比 | 升级操作系统大版本后版本查和同类方案有什么区别,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING
+/versions/,C01,P0_CORE_TOPIC_HUB,642,Clash版本查询 | Clash历史版本 | 版本查 Windows 11 版本查询,待接入获授权 GSC/Bing 真实查询导出后按高曝光低点击与第8-30位冲刺复排,OBSERVATION_PENDING

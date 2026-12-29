@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS, OFFERS, PLANS } from '../../lib/site-data';
+
+const promoBrands = BRANDS.filter((b) => b.promoGroup);
+const neutralBrands = BRANDS.filter((b) => b.nonPromotional);
+const brandsJson = JSON.stringify(
+  BRANDS.map((b) => ({
+    brandId: b.brandId,
+    name: b.name,
+    canonicalPath: b.canonicalPath,
+    promoGroup: b.promoGroup,
+    rawPlanRowCount: b.rawPlanRowCount,
+    parsedOfferCount: b.parsedOfferCount,
+    researchFocus: b.researchFocus,
+    clientSectionPresent: b.clientSectionPresent,
+    conflictCount: b.conflictCount,
+  }))
+);
+---
+
+<BaseLayout
+  title="机场品牌档案目录（79家完整收录） - 版本查"
+  description="浏览全部 79 家项目方核实机场品牌档案（推广组 34 家、中立非推广组 45 家），涵盖 560 条原始套餐与 716 个报价分支。"
+  canonicalPath="/brands/"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '品牌目录' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>品牌目录</span>
+      </nav>
+      <h1>机场品牌档案库（共 {BRANDS.length} 家）</h1>
+      <p class="page-hero-lead">
+        收录 {BRANDS.length} 家品牌档案、{PLANS.length} 条原始套餐记录与 {OFFERS.length} 个报价分支（核实基准日 2026-12-27）。推广组（{promoBrands.length} 家）与中立非推广组（{neutralBrands.length} 家）清晰分区，全库保持原编号顺序且全部标注「未测试」。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="white-card" style="margin-bottom:24px;">
+        <div class="tool-grid" style="margin-bottom:12px;">
+          <div class="form-field">
+            <label for="b-search">搜索品牌名称或编号</label>
+            <input id="b-search" type="search" placeholder="如 光速云、JC-001、魔戒、JustMySocks" />
+          </div>
+          <div class="form-field">
+            <label for="b-group">商业属性分组</label>
+            <select id="b-group">
+              <option value="all">全部 79 家</option>
+              <option value="promo">推广资料组（JC-001 至 JC-034，34家）</option>
+              <option value="neutral">中立非推广组（JC-035 至 JC-079，45家）</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="b-client">客户端说明状态</label>
+            <select id="b-client">
+              <option value="all">全部状态</option>
+              <option value="yes">含独立客户端章节（73家）</option>
+              <option value="no">缺少独立客户端章节（6家）</option>
+            </select>
+          </div>
+        </div>
+        <div id="b-count-label" style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;">
+          当前显示全部 {BRANDS.length} 家品牌档案（按原数据库编号排序，编号不代表推荐名次）。
+        </div>
+        <div class="warning-box">
+          <strong>全库 79 家档案基准说明：</strong>下表全部品牌的资料确认基准日均为 2026-12-27；截至当期，本站独立测速与节点可用率实测统一为「未测试」，表内末列仅呈现字段冲突与核验状态差异。
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table" id="brands-dir-table">
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>品牌名称</th>
+                <th>分组属性</th>
+                <th>套餐行 / 报价分支</th>
+                <th>独立研究方向</th>
+                <th>客户端说明</th>
+                <th>字段核查状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BRANDS.map((b) => (
+                <tr
+                  data-bid={b.brandId.toLowerCase()}
+                  data-bname={b.name.toLowerCase()}
+                  data-group={b.promoGroup ? 'promo' : 'neutral'}
+                  data-client={b.clientSectionPresent ? 'yes' : 'no'}
+                >
+                  <td class="num"><code>{b.brandId}</code></td>
+                  <td><a href={b.canonicalPath}><strong>{b.name}</strong></a></td>
+                  <td>{b.promoGroup ? '推广资料组' : '中立非推广'}</td>
+                  <td class="num">{b.rawPlanRowCount} 行 / {b.parsedOfferCount} 分支</td>
+                  <td>{b.researchFocus}</td>
+                  <td>{b.clientSectionPresent ? '有独立章节' : '待核验（缺失）'}</td>
+                  <td>
+                    {b.conflictCount > 0 ? (
+                      <span class="status-badge status-source_conflict">存在 {b.conflictCount} 项冲突</span>
+                    ) : (
+                      <span class="status-badge status-official_supported">无登记冲突</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="white-card prose-card">
+        <h2>一、79 家机场品牌档案库的数据结构与编号规则</h2>
+        <p>
+          版本查品牌目录不是一份按主观好感度或佣金高低排列的榜单，而是一套面向客户端兼容性研究与套餐成本核对的结构化实体索引。全库共收录 79 家经项目方于 2026-12-27 核实确认的代理服务品牌，向上聚合 560 条原始套餐记录与 716 个独立报价分支。为了把商业合作关系与客观数据审计彻底拆开，数据库在实体编号层面设立了清晰分区：<code>JC-001</code> 至 <code>JC-034</code> 共 34 家归入推广资料组（含本项目主推商业品牌<a href="/brands/guangsuyun/">光速云</a>），<code>JC-035</code> 至 <code>JC-079</code> 共 45 家归入中立非推广档案组。
+        </p>
+        <p>
+          需要特别强调的是，编号顺序仅反映原始核实数据库的录入流水位置，绝不代表网速快慢、稳定性优劣或性价比排名。无论某家服务商是否具备商业合作关系，在导入版本查本地数据库后都适用完全一致的校验口径：相同价格解析器、相同真实月付资格判定规则、相同双值冲突隔离机制，以及相同「未测试」实测状态标注。
+        </p>
+
+        <h2>二、为什么把「原始套餐行」与「报价分支」分开统计</h2>
+        <p>
+          在真实机场官网页面中，一个套餐名称往往同时附带月付、季付、半年付、年付甚至多年付多个付款周期按钮，且部分轻量档位不支持按单月购买。如果只按粗略的「起售价」横向比较，极易把只能按年一次性付清的 96 元套餐误读成 8 元月付方案。为此，目录表为每家品牌同时呈现「原始套餐行」与「解析报价分支」两项数字：前者对应官网可见套餐卡片总数，后者对应拆解到单一币种与单一付款周期后的可运算价格单元。
+        </p>
+        <p>
+          读者点击任意品牌进入详情页后，可以看到每个分支对应的首付实付总额、真实月付资格标签以及最后一步四舍五入的折算月均；遇到人民币（CNY）与美元（USD）混合或专属美元计价品牌（如 JustMySocks 等外币档案），系统自动保持原币种分表，绝不套用模糊汇率混排。若您希望把多家品牌的月付门槛、年付现金流与一次性不限时流量包放到同一屏幕下逐行对照，可直接前往<a href="/compare/">机场交互对比工具</a>或<a href="/pricing/">机场价格数据中心</a>。
+        </p>
+
+        <h2>三、客户端说明缺失与双值冲突记录的审慎处理</h2>
+        <p>
+          在全部 79 家入库品牌中，共有 73 家在原始授权档案中具备独立的客户端适配与订阅说明章节，另外 6 家档案目前缺少独立客户端章节。版本查遵循「证据不足不等于明确不支持」的严谨判断原则：对于缺失客户端章节的品牌，目录页统一标示「待核验（缺失）」，并在对应品牌详情页提示读者下单前自行向商家确认是否开放标准 Clash、Mihomo 或 sing-box 第三方订阅，而不是草率判定其无法在某款软件上运行。
+        </p>
+        <p>
+          同样地，当同一套餐在列表卡片与详情页面出现价格或流量额度不一致（双值冲突）、属于企业定制展示价，或者明确标注为历史停售快照（如 <code>JC-034</code>）时，导入管线会自动写入冲突计数并取消该档位参与客观最低价排序的资格。目录末列标注「存在冲突」的档案均在各自详情页列出了冲突原文与核查建议，帮助消费者避开因过期截图或文案误差造成的预算误判。
+        </p>
+
+        <h2>四、结合版本查工具链完成从品牌筛选到设备落地的闭环</h2>
+        <p>
+          高效利用本目录的标准操作路径分为三步：第一步，通过上方搜索框与分组过滤器缩小备选范围，重点关注标有目标付款模式（真实月付、长期年付或一次性容灾流量包）的品牌；第二步，进入品牌档案核对设备同时在线限制、客户端说明摘录与优惠码排除条款（例如光速云优惠码 <code>AMM</code> 明确排除永久C与轻量B档位）；第三步，将备选品牌涉及的订阅格式与您当前使用的操作系统、处理器架构输入<a href="/tools/compatibility/">版本兼容性查询器</a>，再配合<a href="/tools/cost/">机场费用试算器</a>与<a href="/tools/traffic/">流量倍率计算器</a>核算真实有效单价。
+        </p>
+        <p>
+          若您在核对某家品牌官网最新页面时发现价格调整、套餐下架、设备数变动或订阅格式变更，欢迎查阅<a href="/methodology/">选购依据与数据核验方法</a>并通过<a href="/contact/">联系与纠错入口</a>提交可复核截图线索，维护团队将在核实后同步修订事实快照并留存历史版本记录。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <script define:vars={{ brandsJson }}>
+    const searchIn = document.getElementById('b-search');
+    const grpSel = document.getElementById('b-group');
+    const cliSel = document.getElementById('b-client');
+    const label = document.getElementById('b-count-label');
+    const rows = document.querySelectorAll('#brands-dir-table tbody tr');
+
+    function filterRows() {
+      const q = searchIn.value.trim().toLowerCase();
+      const g = grpSel.value;
+      const c = cliSel.value;
+      let shown = 0;
+      rows.forEach((tr) => {
+        const matchQ = !q || tr.dataset.bid.includes(q) || tr.dataset.bname.includes(q);
+        const matchG = g === 'all' || tr.dataset.group === g;
+        const matchC = c === 'all' || tr.dataset.client === c;
+        const ok = matchQ && matchG && matchC;
+        tr.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      label.textContent = `当前筛选匹配 ${shown} / ${rows.length} 家品牌档案。`;
+    }
+
+    searchIn.addEventListener('input', filterRows);
+    grpSel.addEventListener('change', filterRows);
+    cliSel.addEventListener('change', filterRows);
+  </script>
+</BaseLayout>

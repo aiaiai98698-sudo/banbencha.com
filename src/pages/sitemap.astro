@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS, CLIENTS } from '../lib/site-data';
+import { TOPIC_MATRIX_24 } from '../lib/topic-registry';
+
+const groupA = TOPIC_MATRIX_24.filter((t) => t.group === 'A');
+const groupB = TOPIC_MATRIX_24.filter((t) => t.group === 'B');
+const groupC = TOPIC_MATRIX_24.filter((t) => t.group === 'C');
+
+const articles = [
+  { title: '机场客户端版本与兼容性完整指南（S++ 万字研究支柱）', href: '/research/client-compatibility/' },
+  { title: '客户端与内核的关系：Clash 与 Mihomo 差异深度解析', href: '/articles/clash-vs-mihomo-kernel/' },
+  { title: 'Mihomo 与 sing-box 代理内核全面对比：语法、规则集与客户端选型', href: '/articles/mihomo-vs-sing-box/' },
+  { title: '全平台客户端安装包架构选型：x64、ARM64 与 arm64-v8a 对照', href: '/articles/x64-vs-arm64-client-packages/' },
+  { title: '机场订阅格式全解析：Clash YAML、sing-box JSON 与 Base64/URI 边界', href: '/articles/subscription-formats-yaml-json-base64/' },
+  { title: '系统代理与 TUN 虚拟网卡模式区别：服务权限、终端转发与 DNS 排查', href: '/articles/tun-mode-vs-system-proxy/' },
+  { title: '主流代理协议与内核版本支持对照：SS、VMess、Trojan、VLESS Reality 与 Hysteria2', href: '/articles/proxy-protocols-vless-trojan-hysteria2-ss/' },
+  { title: '从停更 Clash for Windows 平滑迁移至 Clash Verge Rev 与 sing-box 检查表', href: '/articles/cfw-to-mihomo-singbox-migration/' },
+  { title: '月付与年付真实支出、折算口径与预付风险比较', href: '/articles/monthly-vs-annual-cost/' },
+  { title: '不限时总量与周期刷新套餐的区别与临界月用量', href: '/articles/one-time-vs-recurring-plans/' },
+  { title: '如何识别当前客户端与底层代理内核的真实版本号', href: '/articles/identify-client-version/' },
+  { title: '付费前如何验证机场套餐是否真正支持你的客户端', href: '/articles/verify-client-compatibility/' },
+];
+---
+
+<BaseLayout
+  title="HTML 网站地图 - 全站专题、工具、客户端、品牌与研究索引 | 版本查"
+  description="版本查（banbencha.com）完整静态 HTML 导航索引，收录全部 24 个核心专题、4 大工具、28 款客户端、2 个独立内核档案、79 家品牌档案与原创研究。"
+  canonicalPath="/sitemap/"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: 'HTML 网站地图' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>HTML 网站地图</span>
+      </nav>
+      <h1>HTML 网站地图（全站静态索引）</h1>
+      <p class="page-hero-lead">覆盖版本查全部正式规范页面，确保无 JavaScript 环境下每一页均可通过静态 HTML 链接可达，零孤页。</p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="cards-3" style="margin-bottom:20px;">
+        <div class="white-card">
+          <h2 class="sec-heading">第一组：机场选购与比较（8）</h2>
+          <ul>{groupA.map((t) => <li><a href={t.canonicalPath}>{t.topicId} {t.name}</a></li>)}</ul>
+        </div>
+        <div class="white-card">
+          <h2 class="sec-heading">第二组：系统与设备（8）</h2>
+          <ul>{groupB.map((t) => <li><a href={t.canonicalPath}>{t.topicId} {t.name}</a></li>)}</ul>
+        </div>
+        <div class="white-card">
+          <h2 class="sec-heading">第三组：版本与技术知识（8）</h2>
+          <ul>{groupC.map((t) => <li><a href={t.canonicalPath}>{t.topicId} {t.name}</a></li>)}</ul>
+        </div>
+      </div>
+
+      <div class="cards-2" style="margin-bottom:20px;">
+        <div class="white-card">
+          <h2 class="sec-heading">工具中心与原创研究</h2>
+          <ul>
+            <li><a href="/">首页：我的设备能用哪个版本？</a></li>
+            <li><a href="/tools/">工具中心</a></li>
+            <li><a href="/tools/compatibility/">版本兼容性查询器</a></li>
+            <li><a href="/tools/version-diff/">客户端版本对比（Version Diff）</a></li>
+            <li><a href="/tools/cost/">机场费用试算器</a></li>
+            <li><a href="/tools/traffic/">流量倍率计算器</a></li>
+            <li><a href="/search/">站内全文搜索（Pagefind）</a></li>
+            <li><a href="/research/">原创研究中心</a></li>
+            <li><a href="/articles/">文章中心</a></li>
+            {articles.map((a) => <li><a href={a.href}>{a.title}</a></li>)}
+          </ul>
+        </div>
+
+        <div class="white-card">
+          <h2 class="sec-heading">客户端与内核档案（{CLIENTS.length} + 2）</h2>
+          <p><a href="/clients/">客户端与内核总目录 ›</a> ｜ <a href="/clients/mihomo/">Mihomo 内核档案 ›</a> ｜ <a href="/clients/sing-box/">sing-box 内核档案 ›</a></p>
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px; font-size:13.5px;">
+            {CLIENTS.map((c) => <a href={c.canonicalPath}>{c.code} {c.name}</a>)}
+          </div>
+        </div>
+      </div>
+
+      <div class="white-card" style="margin-bottom:20px;">
+        <h2 class="sec-heading">全部 79 家机场品牌档案（<a href="/brands/">品牌目录 ›</a>）</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(185px, 1fr)); gap:8px; font-size:13.5px;">
+          {BRANDS.map((b) => (
+            <a href={b.canonicalPath}>{b.brandId} {b.name}</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="white-card">
+        <h2 class="sec-heading">站点治理与合规页面</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:16px; font-size:14px;">
+          <a href="/about/">关于本站</a>
+          <a href="/contact/">联系与纠错</a>
+          <a href="/disclosure/">商业推广披露</a>
+          <a href="/privacy/">隐私政策</a>
+          <a href="/editorial-policy/">编辑规范</a>
+          <a href="/methodology/">选购依据与方法</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

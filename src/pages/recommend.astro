@@ -1,0 +1,244 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../components/TopicPageShell.astro';
+import { BRANDS, PLANS, getMonthlyEligibleOffers, getOneTimeOffers } from '../lib/site-data';
+import { isPromoEnabled } from '../lib/site-config';
+
+const recommendMd = fs.readFileSync(path.resolve('src/content/topics-deep/buy-recommend.md'), 'utf-8');
+
+const promoEnabled = isPromoEnabled();
+const monthlyTop = getMonthlyEligibleOffers().slice(0, 12);
+const oneTimeTop = getOneTimeOffers().slice(0, 10);
+
+// Objective brand list sorted by verified plan count & client chapter presence (NEVER putting promo brand auto-#1!)
+const objectiveBrands = [...BRANDS]
+  .filter((b) => b.conflictCount === 0 && b.clientSectionPresent)
+  .sort((a, b) => b.parsedOfferCount - a.parsedOfferCount || a.name.localeCompare(b.name, 'zh-CN'))
+  .slice(0, 18);
+
+const filterPayload = JSON.stringify(
+  BRANDS.map((b) => {
+    const bPlans = PLANS.filter((p) => p.brandId === b.brandId && !p.hasConflict && !p.isHistorical && !p.isCustom);
+    const monthlyPrices = bPlans.flatMap((p) => p.offers).filter((o) => o.trueMonthlyEligible && o.currency === 'CNY' && o.amount !== null).map((o) => o.amount!);
+    const annualPrices = bPlans.flatMap((p) => p.offers).filter((o) => o.billingCycle === 'year' && o.currency === 'CNY' && o.amount !== null).map((o) => o.amount!);
+    const oneTimePrices = bPlans.flatMap((p) => p.offers).filter((o) => o.billingCycle === 'one_time' && o.currency === 'CNY' && o.amount !== null).map((o) => o.amount!);
+    return {
+      brandId: b.brandId,
+      name: b.name,
+      canonicalPath: b.canonicalPath,
+      promoGroup: b.promoGroup,
+      clientSectionPresent: b.clientSectionPresent,
+      researchFocus: b.researchFocus,
+      minMonthlyCny: monthlyPrices.length ? Math.min(...monthlyPrices) : null,
+      minAnnualCny: annualPrices.length ? Math.min(...annualPrices) : null,
+      minOneTimeCny: oneTimePrices.length ? Math.min(...oneTimePrices) : null,
+      conflictCount: b.conflictCount,
+    };
+  })
+);
+
+const faqItems = [
+  {
+    question: '为什么版本查不把主推品牌光速云自动排在客观推荐第一位？',
+    answer: '根据本站编辑与商业隔离规范，商业推广位与客观筛选排序物理分离。客观榜单仅依据明确可核对的报价周期、预算上限与资料完整度过滤，关闭推广后客观排序与筛选结果完全一致。',
+  },
+  {
+    question: '选购机场前为什么必须先核对自己的操作系统与代理客户端版本？',
+    answer: '不同客户端依赖不同的代理内核（如 Mihomo、sing-box 或 Xray-core）与订阅格式（YAML、JSON 或 Base64）。若套餐仅提供专属客户端或新版协议而设备停留在旧系统，付款后可能无法正常导入或连接。',
+  },
+  {
+    question: '月付预算筛选为什么不显示某些折合 8 元/月的年付套餐？',
+    answer: '折合月价并非实际可单月支付的金额。凡不支持独立按月购买的年付档位，本站一律排除出月付资格筛选，防止低月均标价误导首次实际支出预期。',
+  },
+];
+---
+
+<TopicPageShell
+  title="机场推荐与选购筛选：按系统、客户端兼容与真实预算核对 - 版本查"
+  description="结合操作系统、Clash/Mihomo/sing-box 客户端兼容条件、月付/年付/一次性预算筛选 79 家项目方核实品牌档案，商业推广与客观排序严格分离。"
+  canonicalPath="/recommend/"
+  h1="机场推荐与多维选购指南"
+  lead="先核对设备系统、代理客户端与订阅格式，再按真实可购周期与预算筛选品牌档案。全站 79 家品牌均标注核验日期与未实测状态，不凭推广关系改变客观排序。"
+  depthBadge="S+ 综合选购专题"
+  topicId="A01"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场推荐' }]}
+  answerFirst="选择机场服务应遵循「设备与系统架构 → 客户端与内核兼容 → 订阅格式核对 → 真实首付周期与用量匹配」四步法。在 79 家已核实档案中，有独立客户端说明章节的共 73 家、缺失独立客户端说明的 6 家；所有客观筛选默认按可比报价或资料字段排序，不因商业推广自动置顶主推品牌。"
+  markdownBody={recommendMd}
+  faqItems={faqItems}
+  relatedLinks={[
+    { label: '版本兼容性查询器', href: '/tools/compatibility/' },
+    { label: '机场对比（多品牌交互）', href: '/compare/' },
+    { label: '机场价格数据中心', href: '/pricing/' },
+    { label: '月付机场（严格单月可购）', href: '/monthly/' },
+    { label: '年付机场与风险评估', href: '/annual/' },
+    { label: '备用与一次性流量机场', href: '/backup/' },
+    { label: '选购依据与方法披露', href: '/methodology/' },
+    { label: '主推品牌光速云档案（推广组）', href: '/brands/guangsuyun/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>第一步：按付款周期与人民币首付上限客观筛选</h2>
+    <p>
+      下列本地筛选器直接基于 79 家已导入档案（560 条原始套餐行、716 个报价分支）运行，自动过滤双值冲突、定制展示价与历史快照（如 JC-034）。关闭商业推广后本筛选器输出完全不变。
+    </p>
+
+    <div style="background:#f4f7ff; border:1px solid #d5e2fc; border-radius:14px; padding:16px; margin-bottom:18px;">
+      <div class="tool-grid" style="margin-bottom:12px;">
+        <div class="form-field">
+          <label for="rec-cycle">付款模式</label>
+          <select id="rec-cycle">
+            <option value="monthly">真实月付（支持单月购买）</option>
+            <option value="annual">年付档位（按首付总额）</option>
+            <option value="one_time">一次性不限时流量包</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="rec-budget">首次实际付款上限（元 CNY）</label>
+          <input id="rec-budget" type="number" min="1" step="5" value="35" />
+        </div>
+        <div class="form-field">
+          <label for="rec-client-sec">客户端说明完整度</label>
+          <select id="rec-client-sec">
+            <option value="required">仅看含独立客户端说明章节（73家）</option>
+            <option value="all">包含全部 79 家档案</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-lime-cta" id="rec-filter-btn">执行客观筛选</button>
+        <button type="button" class="btn-secondary" id="rec-reset-btn">重置</button>
+      </div>
+      <div id="rec-filter-out" style="margin-top:14px;" aria-live="polite"></div>
+    </div>
+
+    <h2>第二步：四层决策维度拆解</h2>
+    <p>
+      很多用户在挑选代理服务时习惯直接搜索最低价格或所谓测速排名，但在实际部署阶段，导致无法使用或反复折腾的首要因素往往不是带宽标称值，而是客户端、内核与订阅格式的错配。例如部分老旧 Windows 7 或 32 位设备无法运行现代基于 Tauri 与 Go 1.22+ 构建的 Clash Verge Rev 与 Mihomo 内核；部分 OpenWrt 硬路由因 16 MB 闪存与低内存限制无法容纳完整 OpenClash 依赖；部分 iOS 用户则必须预先确认外区 App Store 授权与一次性软件购买成本。
+    </p>
+    <p>
+      因此，版本查在推荐决策链路中强制把「设备兼容性前置核验」放在价格比较之前。建议您先使用<a href="/tools/compatibility/">版本兼容性查询器</a>确认目标客户端（如 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a>、<a href="/clients/v2rayng/">v2rayNG</a>、<a href="/clients/openclash/">OpenClash</a> 或 <a href="/clients/shadowrocket/">Shadowrocket</a>）在当前操作系统与 CPU 架构下的支持边界，再回到本页对照套餐结构。
+    </p>
+
+    <h2>第三步：客观资料档案样本对照（非商业排序）</h2>
+    <p>
+      下表按「无字段冲突 + 具备独立客户端章节 + 解析报价分支数量」客观列出代表性档案（含推广组与非推广中立组混合展示，不按商业推广权重加分），点击任意品牌可核查完整套餐明细与原始条款：
+    </p>
+    <div class="warning-box">
+      <strong>全库核验基准提示：</strong>本页收录的品牌套餐数据核实基准日均为 2026-12-27；截至当期，全库 79 家档案的本站独立测速与节点连通性实测统一为「未测试」，表内不再重复占用固定状态列。
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>品牌名称</th>
+            <th>商业属性</th>
+            <th>原始套餐行</th>
+            <th>报价分支</th>
+            <th>核心研究特点</th>
+            <th>档案核查入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {objectiveBrands.map((b) => (
+            <tr>
+              <td><a href={b.canonicalPath}><strong>{b.name}</strong></a> <small>({b.brandId})</small></td>
+              <td>{b.promoGroup ? '推广组档案' : '中立非推广档案'}</td>
+              <td class="num">{b.rawPlanRowCount}</td>
+              <td class="num">{b.parsedOfferCount}</td>
+              <td>{b.researchFocus}</td>
+              <td><a href={b.canonicalPath}>核对 {b.name} 档案 ›</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第四步：按典型场景分流阅读</h2>
+    <ul>
+      <li><strong>首次尝试 / 降低沉没成本</strong>：优先查看<a href="/monthly/">真实月付机场专题</a>（当前入库人民币可单月购档位已过滤所有年付折算低价，起价档位见下表前 12 项参考）。</li>
+      <li><strong>多设备固定轻中度使用</strong>：对比<a href="/annual/">年付机场专题</a>与<a href="/platform/multi-device/">多设备使用条件指南</a>，使用<a href="/tools/cost/">费用试算器</a>核算总支出与月均成本。</li>
+      <li><strong>出差 / 低频查资料 / 灾备双通道</strong>：查阅<a href="/backup/">备用机场与一次性流量包专题</a>（已收录 {oneTimeTop.length}+ 档代表性按量包，注意不限时≠永久运营）。</li>
+      <li><strong>桌面与路由器全平台 Clash/Mihomo 生态</strong>：阅读<a href="/kernels/">内核关系支柱页</a>与<a href="/research/client-compatibility/">万字客户端兼容性完整指南</a>，区分客户端升级与内核升级。</li>
+    </ul>
+
+    {promoEnabled && (
+      <div class="warning-box" data-pagefind-ignore="all">
+        <strong>商业披露说明：</strong>本站主推商业合作品牌为 <a href="/brands/guangsuyun/">光速云（JC-001）</a>，另有 33 家获授权推广组品牌（JC-002 至 JC-034）与 45 家中立非推广品牌（JC-035 至 JC-079）。商业推广标识不会提高客观排名，完整说明见<a href="/disclosure/">推广披露页</a>。
+      </div>
+    )}
+
+    <h2>真实月付人民币起价参考快照（前 12 档客观低价）</h2>
+    <p>
+      以下 12 档客观起价均取自 2026-12-27 项目方核实快照（已过滤双值冲突与不可单月购年付折算项），每行均附精确报价分支编号便于交叉核对：
+    </p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>套餐原名</th>
+            <th>月付实付</th>
+            <th>额度原文</th>
+            <th>报价分支编号</th>
+          </tr>
+        </thead>
+        <tbody>
+          {monthlyTop.map(({ offer, plan, brand }) => (
+            <tr>
+              <td><a href={brand.canonicalPath}>{brand.name}</a></td>
+              <td>{plan.rawName}</td>
+              <td class="num"><strong>{offer.amount} 元/月</strong></td>
+              <td>{plan.quotaRaw}</td>
+              <td class="num"><code>{offer.offerId}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script define:vars={{ filterPayload }}>
+    const ITEMS = JSON.parse(filterPayload);
+    const cycleSel = document.getElementById('rec-cycle');
+    const budgetIn = document.getElementById('rec-budget');
+    const clientSel = document.getElementById('rec-client-sec');
+    const out = document.getElementById('rec-filter-out');
+
+    function runRecFilter() {
+      const mode = cycleSel.value;
+      const budget = Number(budgetIn.value);
+      const reqClient = clientSel.value === 'required';
+      if (!Number.isFinite(budget) || budget <= 0) {
+        out.innerHTML = `<p style="color:#b4232d; margin:0;">请输入大于 0 的预算上限。</p>`;
+        return;
+      }
+      const field = mode === 'monthly' ? 'minMonthlyCny' : mode === 'annual' ? 'minAnnualCny' : 'minOneTimeCny';
+      const label = mode === 'monthly' ? '起价月付' : mode === 'annual' ? '起价年付首付' : '起价一次性包';
+      const matched = ITEMS.filter((b) => {
+        if (reqClient && !b.clientSectionPresent) return false;
+        const v = b[field];
+        return v !== null && v <= budget;
+      }).sort((a, b) => a[field] - b[field] || a.brandId.localeCompare(b.brandId));
+
+      if (matched.length === 0) {
+        out.innerHTML = `<p style="margin:0;">当前预算（≤ ${budget} 元）与周期条件下无匹配档位，请适当放宽首付上限或切换付款模式。</p>`;
+        return;
+      }
+      out.innerHTML = `<p style="margin:0 0 8px; font-size:13.5px;">共匹配 <strong>${matched.length}</strong> 家档案（严格按客观起价升序排列，含中立与推广档案）：</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:8px;">
+          ${matched.slice(0, 12).map((b) => `<a href="${b.canonicalPath}" style="background:#fff; border:1px solid #d5e2fc; border-radius:10px; padding:10px 12px; display:block; color:var(--text-main);"><strong>${b.name}</strong> <span style="float:right; color:var(--brand-blue); font-weight:800;">${b[field]} 元</span><div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${label} · ${b.researchFocus}</div></a>`).join('')}
+        </div>`;
+    }
+
+    document.getElementById('rec-filter-btn').addEventListener('click', runRecFilter);
+    document.getElementById('rec-reset-btn').addEventListener('click', () => {
+      cycleSel.value = 'monthly';
+      budgetIn.value = '35';
+      clientSel.value = 'required';
+      runRecFilter();
+    });
+    runRecFilter();
+  </script>
+</TopicPageShell>

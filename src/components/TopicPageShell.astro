@@ -1,0 +1,153 @@
+---
+import BaseLayout, { type BreadcrumbItem } from '../layouts/BaseLayout.astro';
+import { renderMarkdownWithToc } from '../lib/markdown';
+import { SITE_CONFIG } from '../lib/site-config';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  h1: string;
+  lead: string;
+  depthBadge: string;
+  topicId?: string;
+  dateModified?: string;
+  pageType?: 'CollectionPage' | 'TechArticle' | 'Article' | 'WebApplication' | 'Dataset';
+  breadcrumbs: BreadcrumbItem[];
+  answerFirst: string;
+  markdownBody?: string;
+  faqItems?: Array<{ question: string; answer: string }>;
+  relatedLinks?: Array<{ label: string; href: string }>;
+  extraJsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  h1,
+  lead,
+  depthBadge,
+  topicId,
+  dateModified = SITE_CONFIG.buildDate,
+  pageType = 'TechArticle',
+  breadcrumbs,
+  answerFirst,
+  markdownBody = '',
+  faqItems = [],
+  relatedLinks = [],
+  extraJsonLd = [],
+} = Astro.props;
+
+const rendered = markdownBody ? renderMarkdownWithToc(markdownBody) : { html: '', headings: [] };
+const tocItems = rendered.headings.filter((h) => h.depth === 2);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  pageType={pageType}
+  dateModified={dateModified}
+  breadcrumbs={breadcrumbs}
+  faqItems={faqItems}
+  extraJsonLd={extraJsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        {breadcrumbs.map((b, i) => (
+          <>
+            {i > 0 && <span>/</span>}
+            {b.href ? <a href={b.href}>{b.label}</a> : <span>{b.label}</span>}
+          </>
+        ))}
+      </nav>
+      <h1>{h1}</h1>
+      <p class="page-hero-lead">{lead}</p>
+      <div class="page-meta-row">
+        {topicId && <span class="meta-chip">专题编号：{topicId}</span>}
+        <span class="meta-chip">深度等级：{depthBadge}</span>
+        <span class="meta-chip">资料更新：{dateModified}</span>
+        <span class="meta-chip">实测口径：公开文档与项目核实（未含本站独立测速）</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container content-grid">
+      <article class="prose-card">
+        <div class="answer-first-box">
+          <strong>核心结论（先看结论）：</strong>
+          <span>{answerFirst}</span>
+        </div>
+
+        <slot name="before-markdown" />
+
+        {rendered.html && <div class="markdown-body" set:html={rendered.html} />}
+
+        <slot />
+
+        {faqItems.length > 0 && (
+          <section aria-labelledby="sec-faq-heading">
+            <h2 id="sec-faq-heading">常见问题与边界核对</h2>
+            {faqItems.map((item) => (
+              <div style="margin-bottom:16px;">
+                <h3 data-faq-question="true">{item.question}</h3>
+                <p>{item.answer}</p>
+              </div>
+            ))}
+          </section>
+        )}
+
+        <div class="warning-box">
+          <strong>证据与纠错说明：</strong>本页内容依据官方公开软件资料与项目方核实数据库（基准日 {SITE_CONFIG.confirmedDate}）整理，不包含虚构测速或运营担保。如发现版本号、系统要求或套餐条款变化，请通过
+          <a href="/contact/">联系与纠错</a>（站长 Telegram：{SITE_CONFIG.contactTg}）反馈。
+        </div>
+      </article>
+
+      <aside class="toc-sidebar" data-pagefind-ignore="all">
+        {tocItems.length > 0 && (
+          <nav class="toc-card" aria-label="页面章节目录">
+            <h2>章节目录</h2>
+            <ul class="toc-list">
+              {tocItems.map((h) => (
+                <li>
+                  <a href={`#${h.id}`}>{h.text}</a>
+                </li>
+              ))}
+              {faqItems.length > 0 && (
+                <li>
+                  <a href="#sec-faq-heading">常见问题与边界核对</a>
+                </li>
+              )}
+            </ul>
+          </nav>
+        )}
+
+        <div class="toc-card">
+          <h3>快捷交互工具</h3>
+          <ul class="toc-list">
+            <li><a href="/tools/compatibility/">版本兼容性查询器 ›</a></li>
+            <li><a href="/tools/version-diff/">客户端版本对比 ›</a></li>
+            <li><a href="/tools/cost/">机场费用试算器 ›</a></li>
+            <li><a href="/tools/traffic/">流量倍率计算器 ›</a></li>
+          </ul>
+        </div>
+
+        {relatedLinks.length > 0 && (
+          <div class="toc-card">
+            <h3>相关延伸阅读</h3>
+            <ul class="toc-list">
+              {relatedLinks.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label} ›</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

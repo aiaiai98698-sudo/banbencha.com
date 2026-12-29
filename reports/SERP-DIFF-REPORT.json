@@ -1,0 +1,7 @@
+{
+  "generatedAt": "2026-12-29",
+  "status": "BLOCKED",
+  "comparablePairs": 0,
+  "reason": "当前仅含单期证据等级 C 复核基线，缺少双期可比完整 Top 10 分市场快照，排名升降与 Top 10 更替率严格保留 null。",
+  "diffs": []
+}

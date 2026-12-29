@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="版本查设备与机场选购示意图">
+  <defs>
+    <linearGradient id="studioBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDF3FF"/>
+      <stop offset="100%" stop-color="#DCE7FC"/>
+    </linearGradient>
+    <linearGradient id="lidMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334366"/>
+      <stop offset="100%" stop-color="#111A36"/>
+    </linearGradient>
+    <radialGradient id="screenGlow" cx="55%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1A50E8"/>
+      <stop offset="55%" stop-color="#09217A"/>
+      <stop offset="100%" stop-color="#040D3A"/>
+    </radialGradient>
+    <linearGradient id="deckSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7EEF9"/>
+      <stop offset="55%" stop-color="#C6D4EC"/>
+      <stop offset="100%" stop-color="#96AACF"/>
+    </linearGradient>
+    <linearGradient id="limeV" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DBFF59"/>
+      <stop offset="100%" stop-color="#9AE80A"/>
+    </linearGradient>
+    <filter id="lapShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#132B75" flood-opacity="0.26"/>
+    </filter>
+    <filter id="vGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="480" rx="24" fill="url(#studioBg)"/>
+  <!-- Floor soft glow reflection -->
+  <ellipse cx="325" cy="404" rx="230" ry="34" fill="#1B3C9E" opacity="0.16"/>
+
+  <g filter="url(#lapShadow)">
+    <!-- Display outer aluminum housing -->
+    <polygon points="102,76 474,56 462,312 124,334" fill="url(#lidMetal)" stroke="#7A94C8" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Inner screen bezel -->
+    <polygon points="118,90 458,72 448,298 136,318" fill="url(#screenGlow)"/>
+    <!-- Subtle diagonal screen sheen -->
+    <polygon points="118,90 310,80 218,312 136,318" fill="#FFFFFF" opacity="0.06"/>
+    <!-- Crisp glowing lime V emblem on screen -->
+    <g filter="url(#vGlow)">
+      <path d="M242,146 L273,144 L297,212 L322,141 L353,139 L309,248 L283,250 Z" fill="url(#limeV)"/>
+    </g>
+    <!-- Tiny webcam dot -->
+    <circle cx="290" cy="75" r="3" fill="#4665A8"/>
+
+    <!-- Laptop hinge -->
+    <polygon points="124,334 462,312 465,322 127,344" fill="#1C294D"/>
+
+    <!-- Keyboard deck (angled perspective) -->
+    <polygon points="124,334 462,312 586,380 232,414" fill="url(#deckSilver)" stroke="#FFFFFF" stroke-width="1.5"/>
+    <!-- Front aluminum lip thickness -->
+    <polygon points="232,414 586,380 582,394 234,428" fill="#7D93BD"/>
+    <polygon points="124,334 232,414 234,428 122,346" fill="#9BB0D4"/>
+
+    <!-- Recessed keyboard area -->
+    <polygon points="178,340 444,322 504,358 232,379" fill="#1A274A" opacity="0.88"/>
+    <!-- Subtle key rows -->
+    <g stroke="#4C649B" stroke-width="2" opacity="0.7">
+      <line x1="196" y1="347" x2="450" y2="329"/>
+      <line x1="210" y1="356" x2="466" y2="338"/>
+      <line x1="224" y1="365" x2="482" y2="347"/>
+      <line x1="238" y1="374" x2="496" y2="355"/>
+    </g>
+    <!-- Trackpad -->
+    <polygon points="315,380 412,372 440,392 341,401" fill="#B9CAE8" stroke="#8CA4CF" stroke-width="1.5"/>
+  </g>
+</svg>

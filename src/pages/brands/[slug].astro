@@ -1,0 +1,354 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS, getBrandPlans, getCommercialLinkForBrand } from '../../lib/site-data';
+import { SITE_CONFIG, isPromoEnabled } from '../../lib/site-config';
+import type { BrandRecord } from '../../lib/schemas';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const plans = getBrandPlans(brand.brandId);
+const promoEnabled = isPromoEnabled();
+const commercialLink = getCommercialLinkForBrand(brand.brandId);
+const isPrimary = brand.brandId === 'JC-001';
+
+const recurringPlans = plans.filter((p) => p.quotaType !== 'one_time_total');
+const oneTimePlans = plans.filter((p) => p.quotaType === 'one_time_total');
+
+const allOffers = plans.flatMap((p) => p.offers).filter((o) => o.amount !== null && !o.hasConflict && !o.isHistorical);
+const currencies = Array.from(new Set(allOffers.map((o) => o.currencySymbolRaw)));
+const cycles = Array.from(new Set(allOffers.map((o) => o.billingCycleRaw)));
+const cnyAmounts = allOffers.filter((o) => o.currency === 'CNY').map((o) => o.amount!);
+const usdAmounts = allOffers.filter((o) => o.currency === 'USD').map((o) => o.amount!);
+const priceSpanText = cnyAmounts.length
+  ? `人民币有效档位首付区间 ${Math.min(...cnyAmounts)} 至 ${Math.max(...cnyAmounts)} 元`
+  : usdAmounts.length
+    ? `美元有效档位首付区间 ${Math.min(...usdAmounts)} 至 ${Math.max(...usdAmounts)} USD`
+    : '当前无单一可比数值档位（含历史、定制或双值待核条目）';
+
+const firstPlanName = plans[0]?.rawName || '首档套餐';
+const lastPlanName = plans[plans.length - 1]?.rawName || firstPlanName;
+const planNamesSample = plans.slice(0, 4).map((p) => p.rawName).join('、');
+
+function buildCostHref(p: (typeof plans)[number], o: (typeof plans)[number]['offers'][number]): string | null {
+  if (o.amount === null || o.hasConflict || o.isHistorical) return null;
+  if (!['CNY', 'USD', 'HKD', 'EUR'].includes(o.currency)) return null;
+  const cycleMap: Record<string, string> = {
+    month: 'month',
+    quarter: 'quarter',
+    half_year: 'half_year',
+    year: 'year',
+    two_year: 'two_year',
+    one_time: 'one_time',
+  };
+  const cyc = cycleMap[o.billingCycle];
+  if (!cyc) return null;
+  const qmode =
+    p.quotaType === 'one_time_total'
+      ? 'one_time_total'
+      : p.quotaType === 'recurring_monthly'
+        ? 'recurring_monthly'
+        : p.quotaType === 'recurring_other'
+          ? 'recurring_cycle_total'
+          : 'unknown';
+  const params = new URLSearchParams({
+    currency: o.currency,
+    initial: String(o.amount),
+    cycle: cyc,
+    single: o.trueMonthlyEligible ? 'yes' : 'no',
+    qmode,
+    label: `${brand.name} · ${p.rawName} (${o.billingCycleRaw})`,
+  });
+  if (p.quotaGb !== null) params.set('quota', String(p.quotaGb));
+  else params.set('quota', '');
+  return `/tools/cost/?${params.toString()}`;
+}
+
+const faqItems = [
+  {
+    question: `${brand.name}（${brand.brandId}）的核心档位结构与实测状态是什么？`,
+    answer: `${brand.name} 在 ${brand.confirmedOn} 核实快照中共含 ${brand.rawPlanRowCount} 条套餐行与 ${brand.parsedOfferCount} 个报价分支（涵盖 ${planNamesSample} 等，${priceSpanText}），核心核查焦点为「${brand.researchFocus}」；本站尚未对 ${brand.name} 执行网络测速或节点解锁实验。`,
+  },
+  {
+    question: `选用 ${brand.name} 的「${firstPlanName}」前如何核对客户端兼容与条款限制？`,
+    answer: brand.clientSectionPresent
+      ? `${brand.name} 档案包含客户端摘录线索，但在选择「${firstPlanName}」或「${lastPlanName}」（周期覆盖：${cycles.join('、') || '见原表'}）前，仍须在兼容性查询器中核对您的系统架构与内核版本，并确认对应档位开放第三方订阅。`
+      : `注意：${brand.name}（${brand.brandId}）原始资料缺少独立客户端说明章节，选购「${firstPlanName}」前务必先向商家核实是否提供 Clash/Mihomo YAML 或 sing-box JSON 通用订阅及设备限制。`,
+  },
+];
+---
+
+<BaseLayout
+  title={`${brand.name}档案与套餐核对｜${brand.researchFocus} - 版本查`}
+  description={`${brand.name}（${brand.brandId}）事实档案：${brand.summary} 核验日 ${brand.confirmedOn}，收录 ${brand.rawPlanRowCount} 档套餐（${priceSpanText}），实测未测试。`}
+  canonicalPath={brand.canonicalPath}
+  pageType="TechArticle"
+  dateModified={brand.confirmedOn}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '品牌目录', href: '/brands/' },
+    { label: brand.name },
+  ]}
+  faqItems={faqItems}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/brands/">品牌目录</a><span>/</span><span>{brand.name}</span>
+      </nav>
+      <h1>{brand.seoH1Candidate}</h1>
+      <p class="page-hero-lead">{brand.summary}</p>
+      <div class="page-meta-row">
+        <span class="meta-chip">实体编号：{brand.brandId}</span>
+        <span class="meta-chip">核实日期：{brand.confirmedOn}（项目方确认）</span>
+        <span class="meta-chip">本站实测：未测试</span>
+        <span class="meta-chip">{brand.promoGroup ? (isPrimary ? '主推推广组档案' : '推广组档案') : '中立非推广档案'}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container content-grid">
+      <article class="prose-card">
+        <div class="answer-first-box">
+          <strong>{brand.name}（{brand.brandId}）档案核心结论：</strong>
+          <span>
+            {brand.summary} 该品牌在 {brand.confirmedOn} 快照中共记录 <strong>{brand.rawPlanRowCount}</strong> 条套餐（代表档位：{planNamesSample}）、<strong>{brand.parsedOfferCount}</strong> 个报价分支，{priceSpanText}，付款周期涵盖 {cycles.join('、') || '待核验'}。
+          </span>
+        </div>
+
+        {brand.brandId === 'JC-034' && (
+          <div class="warning-box">
+            <strong>历史快照提示：</strong>根据数据库第 10 区复核规则，{brand.name}（JC-034）全部 18 条套餐行均属历史记录，已自动排除出当前有效客观价格对比与月付榜。
+          </div>
+        )}
+
+        {brand.conflictCount > 0 && (
+          <div class="warning-box">
+            <strong>字段冲突冻结提示：</strong>{brand.name} 存在 {brand.conflictCount} 项资料差异或双值冲突，涉及条目已冻结自动排序资格，请以下单结算页实际条款为准。
+          </div>
+        )}
+
+        <h2>一、{brand.name} 基础档案与核查要点</h2>
+        <p>
+          <strong>研究定位（{brand.researchFocus}）：</strong>{brand.targetAudience}{brand.characteristicsNote ? ` ${brand.characteristicsNote}` : ''}{brand.costAccountingNote ? ` ${brand.costAccountingNote}` : ''}
+        </p>
+        {brand.decisionConstraint && (
+          <p>
+            <strong>{brand.name}（{brand.brandId}）档位对照边界：</strong>{brand.decisionConstraint}（代表档位：{firstPlanName}，计价单位：{currencies.join(' / ') || '待核验'}，周期档位 {recurringPlans.length} 条，一次性总量包 {oneTimePlans.length} 条）。
+          </p>
+        )}
+
+        <table>
+          <tbody>
+            <tr><th>品牌名称与编号</th><td>{brand.name}（{brand.brandId}）</td><th>资料记载运营年份</th><td>{brand.foundedYearRaw || '未注明'}{brand.foundedYearConflict ? '（年份双值冲突，未采用单一值）' : ''}</td></tr>
+            <tr><th>资料来源与基准日</th><td>项目方核实数据库 V4.1.1（{brand.confirmedOn}）</td><th>本站实测状态</th><td>未测试（未执行独立测速或解锁验证）</td></tr>
+            <tr><th>独立研究方向</th><td>{brand.researchFocus}</td><th>计价币种与周期</th><td>{currencies.join(' / ') || '待核验'} · {cycles.join(' / ') || '待核验'}</td></tr>
+            <tr><th>客户端独立章节</th><td>{brand.clientSectionPresent ? '已收录客户端摘录（仍须核对版本）' : '缺失独立客户端说明章节（待核验）'}</td><th>商业合作属性</th><td>{brand.promoGroup ? '推广资料组（与客观排序分离）' : '中立非推广档案（零推广码与购买引导）'}</td></tr>
+          </tbody>
+        </table>
+
+        <h2>二、{brand.name} 套餐结构与付款条件明细（共 {plans.length} 条）</h2>
+        <div class="warning-box">
+          <strong>数据读取口径：</strong>以下严格按原表顺序保留套餐原名、原价、付款周期与额度原文；周期套餐与一次性总量包分表列示，折算月均仅作周期均摊参考，不替代首付实付；标注「不限时/永久」不代表服务商永久运营。
+        </div>
+
+        {recurringPlans.length > 0 && (
+          <>
+            <h3>周期型 / 其他套餐记录（{recurringPlans.length} 条）</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>编号</th>
+                  <th>套餐原名</th>
+                  <th>原价与付款期</th>
+                  <th>额度原文</th>
+                  <th>解析报价与状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                {recurringPlans.map((p) => (
+                  <tr>
+                    <td><code>{p.planId}</code></td>
+                    <td><strong>{p.rawName}</strong></td>
+                    <td>{p.priceRaw}</td>
+                    <td>{p.quotaRaw}</td>
+                    <td>
+                      {p.hasConflict
+                        ? '双值冲突（已冻结）'
+                        : p.offers.length > 0
+                          ? p.offers.map((o, idx) => {
+                              const costHref = buildCostHref(p, o);
+                              return (
+                                <>
+                                  {idx > 0 ? '；' : ''}
+                                  <span>
+                                    {o.amount ?? '—'}{o.currencySymbolRaw}/{o.billingCycleRaw}
+                                    {o.monthlyEquivalent !== null ? ` (月均${o.monthlyEquivalent.toFixed(2)})` : ''}
+                                  </span>
+                                  {costHref && (
+                                    <a href={costHref} style="margin-left:5px; font-size:12px; font-weight:700; white-space:nowrap;">
+                                      试算 ›
+                                    </a>
+                                  )}
+                                </>
+                              );
+                            })
+                          : p.statusTags.join('、')}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+
+        {oneTimePlans.length > 0 && (
+          <>
+            <h3>一次性总流量套餐记录（{oneTimePlans.length} 条，独立分表）</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>编号</th>
+                  <th>套餐原名</th>
+                  <th>一次性原价</th>
+                  <th>总流量原文</th>
+                  <th>解析分支与状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                {oneTimePlans.map((p) => (
+                  <tr>
+                    <td><code>{p.planId}</code></td>
+                    <td><strong>{p.rawName}</strong></td>
+                    <td>{p.priceRaw}</td>
+                    <td>{p.quotaRaw}</td>
+                    <td>
+                      {p.hasConflict
+                        ? '双值冲突（已冻结）'
+                        : p.offers.length > 0
+                          ? (() => {
+                              const o = p.offers[0];
+                              const costHref = buildCostHref(p, o);
+                              return (
+                                <>
+                                  <span>{o.offerId} · {o.amount ?? '—'}{o.currencySymbolRaw}/次</span>
+                                  {costHref && (
+                                    <a href={costHref} style="margin-left:6px; font-size:12px; font-weight:700; white-space:nowrap;">
+                                      试算 ›
+                                    </a>
+                                  )}
+                                </>
+                              );
+                            })()
+                          : p.statusTags.join('、')}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+
+        <h2>三、{brand.name} 线路、设备、客户端与条款摘录</h2>
+        <table>
+          <thead>
+            <tr><th>核查维度</th><th>项目方整理摘录（未经本站独立实测）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>地区覆盖</strong></td><td>{brand.regionsExcerpt || '原始增强卡未单列地区摘要，以结算页节点清单为准。'}</td></tr>
+            <tr><td><strong>线路与协议</strong></td><td>{brand.routesProtocolsExcerpt || '未单列线路与协议摘要，不自动推定为 IEPL/IPLC 或特定协议。'}</td></tr>
+            <tr><td><strong>设备与并发限制</strong></td><td>{brand.devicesExcerpt || '未单列设备数与同时在线 IP 限制，须核对具体套餐条款。'}</td></tr>
+            <tr><td><strong>客户端与订阅适配</strong></td><td>{brand.clientSectionPresent ? (brand.clientsExcerpt || '原档含客户端说明章节，具体版本支持须对照内核与订阅格式。') : '原始资料缺失独立客户端说明章节，当前判定为「尚未核验」。'}</td></tr>
+            <tr><td><strong>AI 与流媒体线索</strong></td><td>{brand.aiExcerpt || '无独立实测样本，不对 AI 或流媒体解锁作担保。'}</td></tr>
+            <tr><td><strong>风险与售后摘录</strong></td><td>{brand.riskExcerpt || '未提取独立售后条款，以下单页面条款为准。'}</td></tr>
+            <tr><td><strong>待补证与缺失项</strong></td><td>{brand.missingFields.join('；')}</td></tr>
+          </tbody>
+        </table>
+
+        {brand.rawDetailNotes && brand.rawDetailNotes.length > 0 && (
+          <section>
+            <h3>原档套餐补充摘录（{brand.name} 专属记录）</h3>
+            <p>
+              <strong>{brand.name} 原件摘录：</strong>{brand.rawDetailNotes.join(' ')}
+            </p>
+          </section>
+        )}
+
+        <h2>四、{brand.name} 商业披露与纠错入口</h2>
+        {promoEnabled && commercialLink ? (
+          <div class="answer-first-box" data-pagefind-ignore="all">
+            <p style="margin:0 0 8px;">
+              <strong>商业推广 · 可能获得佣金（{brand.name}）：</strong>{commercialLink.disclosureText}
+            </p>
+            {commercialLink.couponCode && (
+              <p style="margin:0 0 8px; font-size:13.5px;">
+                <strong>优惠码 / 邀请码：</strong><code>{commercialLink.couponCode}</code>
+                {commercialLink.couponConditions ? ` — ${commercialLink.couponConditions}` : ''}
+              </p>
+            )}
+            <a
+              href={commercialLink.url}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class="btn-promo-ext"
+            >
+              访问 {brand.name} 授权推广注册入口（含推广链接）↗
+            </a>
+          </div>
+        ) : (
+          <div class="warning-box">
+            <strong>商业属性声明（{brand.name}）：</strong>
+            {brand.nonPromotional
+              ? `${brand.name}（${brand.brandId}）属于中立非推广收录（nonPromotional=true），零推广链接、零优惠码、零购买导流，仅供客观资料核对。`
+              : `当前处于无商业推广回归构建模式，已隐藏 ${brand.name} 的全部推广链接，客观套餐数据完整保留。`}
+          </div>
+        )}
+
+        <div class="warning-box">
+          <strong>勘误边界：</strong>本页不构成对 {brand.name} 稳定性、续费价格或持续运营的承诺。如发现「{firstPlanName}」等套餐变动，请通过<a href="/contact/">联系与纠错页</a>联系站长 Telegram <code>{SITE_CONFIG.contactTg}</code>（仅限本站勘误，非 {brand.name} 官方客服）。
+        </div>
+
+        <h2>五、{brand.name} 常见问题与边界核对</h2>
+        {faqItems.map((item) => (
+          <div style="margin-bottom:14px;">
+            <h3 data-faq-question="true">{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        ))}
+      </article>
+
+      <aside class="toc-sidebar" data-pagefind-ignore="all">
+        <div class="toc-card">
+          <h3>本品牌配套工具</h3>
+          <ul class="toc-list">
+            <li><a href="/tools/compatibility/">核对客户端版本兼容性 ›</a></li>
+            <li><a href="/tools/cost/">核算本品牌首付及月均 ›</a></li>
+            <li><a href="/tools/traffic/">计算节点倍率计费量 ›</a></li>
+            <li><a href="/compare/">与其他品牌同屏对比 ›</a></li>
+          </ul>
+        </div>
+        <div class="toc-card">
+          <h3>延伸决策专题</h3>
+          <ul class="toc-list">
+            <li><a href="/recommend/">机场综合选购指南 ›</a></li>
+            <li><a href="/monthly/">真实月付套餐榜 ›</a></li>
+            <li><a href="/annual/">年付成本与风险 ›</a></li>
+            <li><a href="/backup/">备用与一次性流量包 ›</a></li>
+            <li><a href="/methodology/">评测方法与冲突规则 ›</a></li>
+            <li><a href="/disclosure/">商业推广披露声明 ›</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

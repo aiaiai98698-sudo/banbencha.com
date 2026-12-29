@@ -1,0 +1,119 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../../components/TopicPageShell.astro';
+import { CLIENTS, COMPATIBILITY_RULES, PLATFORMS } from '../../lib/site-data';
+import { TOPIC_MATRIX_24 } from '../../lib/topic-registry';
+import { RESULT_LABELS } from '../../lib/engines/compatibility';
+
+export function getStaticPaths() {
+  return PLATFORMS.map((platform) => {
+    const topic = TOPIC_MATRIX_24.find((t) => t.canonicalPath === platform.canonicalPath)!;
+    return {
+      params: { slug: platform.id },
+      props: { platform, topic },
+    };
+  });
+}
+
+const { platform, topic } = Astro.props;
+const mdPath = path.resolve(`src/content/topics-deep/platform-${platform.id}.md`);
+const markdownBody = fs.readFileSync(mdPath, 'utf-8');
+
+const matchedClients =
+  platform.kind === 'operating_system'
+    ? CLIENTS.filter((c) => c.platforms.includes(platform.id))
+    : CLIENTS.slice(0, 8);
+const matchedRules = COMPATIBILITY_RULES.filter((r) => r.osId === platform.id);
+const archAllSame = matchedRules.length >= 8 && new Set(matchedRules.map((r) => r.architecture || '通用')).size === 1;
+
+const faqItems = [
+  {
+    question: `${platform.name}属于操作系统还是使用条件？下载客户端前首先要核对什么？`,
+    answer:
+      platform.kind === 'usage_condition'
+        ? `${platform.name}在版本查数据模型中明确归类为「使用条件」而非操作系统。${platform.minSupportedCondition}。`
+        : `${platform.name}属于独立操作系统专题。安装前须优先核对系统最低版本与处理器架构（${platform.supportedArchitectures.join(' / ')}），并直接从官方仓库或正规商店获取。`,
+  },
+  {
+    question: `在${platform.name}环境下查不到某款客户端记录时，能直接判定为不支持吗？`,
+    answer: `不能直接判定。针对${platform.name}（涉及架构：${platform.supportedArchitectures.join(' / ')}，常见内核：${platform.defaultKernelNote}），规则库未覆盖的组合一律标为「尚未核验」，您可在兼容性查询器中查看具体缺口字段后再核对上游文档。`,
+  },
+];
+---
+
+<TopicPageShell
+  title={`${platform.name}代理客户端与系统兼容性指南 - 版本查`}
+  description={`${topic.originalContribution} 涵盖 ${platform.supportedArchitectures.join('/')} 架构、版本要求与官方核验入口。`}
+  canonicalPath={platform.canonicalPath}
+  h1={`${platform.name}客户端兼容与安装核对指南`}
+  lead={platform.minSupportedCondition}
+  depthBadge={`${topic.depth} ${platform.kind === 'operating_system' ? '系统专题' : '使用条件专题'}`}
+  topicId={topic.topicId}
+  pageType="TechArticle"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '系统与使用指南', href: '/tools/compatibility/' }, { label: platform.name }]}
+  answerFirst={`${platform.name}（模型分类：${platform.kind === 'operating_system' ? '操作系统' : '使用条件'}）当前证据状态为「${RESULT_LABELS[platform.evidenceStatus]}」。核心核对要点：${platform.packageHint}；内核说明：${platform.defaultKernelNote}。`}
+  markdownBody={markdownBody}
+  faqItems={faqItems}
+  relatedLinks={[
+    { label: `兼容性查询器（预选 ${platform.name}）`, href: `/tools/compatibility/?os=${platform.id}` },
+    { label: '万字客户端兼容性完整指南', href: '/research/client-compatibility/' },
+    { label: '客户端与内核关系', href: '/kernels/' },
+    { label: '官方安装前检查教程', href: '/guides/install/' },
+    { label: '升级异常安全回退', href: '/guides/rollback/' },
+  ]}
+>
+  <div slot="before-markdown">
+    {matchedRules.length > 0 && (
+      <section style="margin-bottom:22px;">
+        <h2>本平台已入库兼容性规则速览（{matchedRules.length} 条）</h2>
+        {archAllSame && (
+          <div class="warning-box">
+            <strong>架构统一说明：</strong>{platform.name} 全系设备均采用 <code>{matchedRules[0].architecture}</code> 架构，下表重点呈现各客户端最低系统版本要求、版本范围与判定状态差异。
+          </div>
+        )}
+        <table>
+          <thead>
+            <tr>
+              <th>规则编号</th>
+              <th>客户端</th>
+              <th>{archAllSame ? '最低系统要求' : '架构'}</th>
+              <th>版本范围</th>
+              <th>结论</th>
+            </tr>
+          </thead>
+          <tbody>
+            {matchedRules.map((r) => (
+              <tr>
+                <td><code>{r.ruleId}</code></td>
+                <td>{r.clientId}</td>
+                <td>{archAllSame ? (r.minimumOsVersion ? `${r.minimumOsVersion}+` : '见官方文档') : (r.architecture || '通用')}</td>
+                <td>{r.clientVersionRange || '不限'}</td>
+                <td><span class={`status-badge status-${r.result}`}>{RESULT_LABELS[r.result]}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    )}
+  </div>
+
+  <section style="margin-top:24px;">
+    <h2>关联客户端档案入口（{matchedClients.length} 款）</h2>
+    <table>
+      <thead>
+        <tr><th>客户端名称</th><th>关联内核</th><th>核心研究焦点</th><th>官方项目入口</th></tr>
+      </thead>
+      <tbody>
+        {matchedClients.map((c) => (
+          <tr>
+            <td><a href={c.canonicalPath}><strong>{c.name}</strong></a></td>
+            <td>{c.kernelIds.length ? c.kernelIds.join(' / ') : '内置/自研'}</td>
+            <td>{c.researchFocus}</td>
+            <td><a href={c.officialUrl} target="_blank" rel="noopener noreferrer">{c.code} 上游源 ↗</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</TopicPageShell>

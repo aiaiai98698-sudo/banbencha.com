@@ -1,0 +1,92 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../components/TopicPageShell.astro';
+import DataCharts from '../components/DataCharts.astro';
+import { getAnnualOffers } from '../lib/site-data';
+
+const annualMd = fs.readFileSync(path.resolve('src/content/topics-deep/buy-annual.md'), 'utf-8');
+const annualAll = getAnnualOffers();
+const g13Annual = annualAll.slice(0, 6).map(({ offer, brand }) => {
+  const amt = offer.amount ?? 0;
+  return {
+    label: `${brand.name} · 年付`,
+    cycleTag: '年付（12个月）',
+    initialCny: amt,
+    monthlyEqCny: offer.monthlyEquivalent ?? Number((amt / 12).toFixed(2)),
+    trueMonthly: false,
+  };
+});
+const faqItems = [
+  {
+    question: '年付套餐里写着「每 30 天刷新 60 GB」和「总计 60 GB」有什么本质区别？',
+    answer: '前者在一年 12 个周期内每月重置 60 GB（未用完通常不结转），后者若未明确注明按月刷新则绝不能默认乘以 12 计算年总流量，例如数据库中的 JC-013 年付 30 GB 档因未注明刷新周期，本站严格禁止乘 12。',
+  },
+  {
+    question: '年付方案的主要消费风险有哪些？',
+    answer: '核心风险包括：一次性预付全款后的服务质量波动、中途更换网络环境或协议不兼容、续费时首购优惠失效，以及服务商自身经营不可持续风险。',
+  },
+];
+---
+
+<TopicPageShell
+  title="年付机场专题：长期总支出、月均折算与预付风险评估 - 版本查"
+  description="汇总已核实人民币年付机场套餐，双栏展示首付实付总额与月均折算，详解流量刷新规则、续费条件与提前付款风险。"
+  canonicalPath="/annual/"
+  h1="年付机场：长期成本核算与预付风险评估"
+  lead="同时列示「一次性首付总额」与「折算月均（总额 ÷ 12）」，绝不隐藏首付门槛；重点核查刷新周期、续费价格与不可逆预付风险。"
+  depthBadge="S 长期成本专题"
+  topicId="A06"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场价格', href: '/pricing/' }, { label: '年付机场' }]}
+  answerFirst={`当前入库人民币有效年付档位共 ${annualAll.length} 条。选择年付的前提是您已验证目标客户端与节点在本地网络可用，且近 3 个月的峰值月用量稳定低于套餐每期刷新上限；切勿仅被低折算月均吸引而忽视一次性全额预付风险。`}
+  markdownBody={annualMd}
+  faqItems={faqItems}
+  relatedLinks={[
+    { label: '月付机场（低试错成本）', href: '/monthly/' },
+    { label: '备用与一次性流量包', href: '/backup/' },
+    { label: '机场费用试算器', href: '/tools/cost/' },
+    { label: '月付与年付真实支出比较', href: '/articles/monthly-vs-annual-cost/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <DataCharts
+      variant="g13"
+      title="G13 年付首付总额 vs 折算月均对照（低首付样本）"
+      subtitle="所有年付档均须一次付清全年总额，不可替代单月购买资格"
+      observedAt="2026-12-27"
+      g13Items={g13Annual}
+    />
+    <h2>一、核算年付套餐的四项核心口径</h2>
+    <ol>
+      <li><strong>首付现金流与月均折算并列</strong>：99 元/年代表下单当日即需支出 99 元，折合 8.25 元/月仅用于长期横向参考。</li>
+      <li><strong>刷新规则核对</strong>：核实是按购买日每 30 天刷新还是自然月 1 日重置，且未注明刷新周期的档位绝不默认乘以 12。</li>
+      <li><strong>未用流量默认不结转</strong>：若您仅在出差或特定月份集中消耗流量，年付按月刷新可能造成大量额度浪费，此时应转看<a href="/backup/">一次性总量包</a>。</li>
+      <li><strong>续费与优惠排除条件</strong>：部分轻量年付或特殊套餐明确排除通用优惠码（如光速云 AMM 明确排除轻量B版与永久C套餐），且次年续费价未披露时按「待核验」处理。</li>
+    </ol>
+
+    <h2>二、人民币年付套餐核实清单（按首付升序，前 50 档）</h2>
+    <div class="warning-box">
+      <strong>年付快照口径：</strong>本清单所有年付报价基准日均为 2026-12-27，本站独立测速为「未测试」；末列报价分支编号对应数据库内独立报价实体，便于后续复核变动。
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐原名</th><th>年付实付总额</th><th>折算月均</th><th>额度原文</th><th>报价分支编号</th></tr>
+        </thead>
+        <tbody>
+          {annualAll.slice(0, 50).map(({ offer, plan, brand }) => (
+            <tr>
+              <td><a href={brand.canonicalPath}><strong>{brand.name}</strong></a></td>
+              <td>{plan.rawName}</td>
+              <td class="num"><strong>{offer.amount} 元/年</strong></td>
+              <td class="num">{offer.monthlyEquivalent !== null ? `${offer.monthlyEquivalent.toFixed(2)} 元/月` : '—'}</td>
+              <td>{plan.quotaRaw}</td>
+              <td class="num"><code>{offer.offerId}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</TopicPageShell>

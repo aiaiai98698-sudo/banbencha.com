@@ -1,0 +1,108 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../../components/TopicPageShell.astro';
+import evidenceStudy from '../../data/public/evidence-coverage.json';
+import { SITE_CONFIG } from '../../lib/site-config';
+
+const part1 = fs.readFileSync(path.resolve('src/content/pillar/part1-ch01-08.md'), 'utf-8');
+const part2 = fs.readFileSync(path.resolve('src/content/pillar/part2-ch09-16.md'), 'utf-8');
+const fullMarkdown = `${part1.trim()}\n\n${part2.trim()}`;
+
+const faqItems = [
+  {
+    question: '为什么同一款客户端在 Windows x64 上正常，换到 Windows ARM64 或旧版 Win7 却无法启动？',
+    answer: '处理器指令集（x64、ARM64、32位 x86）与系统运行时（WebView2、Go 运行时及 Wintun 虚拟网卡驱动）构成硬性底座边界。下载与 CPU 架构不匹配的安装包或在不被官方支持的旧系统运行，会直接触发内核启动失败或驱动加载异常。',
+  },
+  {
+    question: '升级了图形客户端外壳，里面的 Mihomo 或 sing-box 内核一定同步更新了吗？',
+    answer: '不一定。图形客户端版本与底层代理内核版本各自独立演进，部分软件允许手动切换内核分支或保留旧内核文件，遇到协议不兼容时须分别核对外壳版本与内核版本。',
+  },
+  {
+    question: '为什么不能因为某个机场标注“支持 Clash”，就默认兼容全部客户端版本与节点协议？',
+    answer: '早期原版 Clash 内核不支持 VLESS Reality、Hysteria 2 与 TUIC v5 等新协议；此外 sing-box 等非 Clash 体系客户端无法原生解析 Clash YAML。必须同时核对订阅格式、内核版本与具体套餐条款。',
+  },
+  {
+    question: '版本查的证据覆盖率统计代表推荐排名或网络稳定性评分吗？',
+    answer: '绝不代表。证据覆盖率仅衡量当期冻结样本中有多少记录具备可溯源文档依据；缺失记录标记为「尚未核验」而非不支持，且当前全部 79 家品牌均未执行本站独立网络实测（NOT_RUN）。',
+  },
+];
+
+const datasetJsonLd = [
+  {
+    '@type': 'Dataset',
+    '@id': `${SITE_CONFIG.siteUrl}/research/client-compatibility/#dataset`,
+    name: evidenceStudy.title,
+    description: '基于 28 款代理客户端、4 类代理内核、16 条结构化兼容规则与 79 家品牌档案构建的可复算资料覆盖研究数据集。',
+    url: `${SITE_CONFIG.siteUrl}/research/client-compatibility/`,
+    creator: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+    dateModified: evidenceStudy.frozenAt,
+    variableMeasured: ['officialSourceCoveragePercent', 'kernelMappingCoveragePercent', 'brandClientSectionCoveragePercent'],
+  },
+];
+---
+
+<TopicPageShell
+  title="机场客户端版本与兼容性完整指南：从操作系统、软件架构到内核与订阅格式 - 版本查"
+  description="版本查 S++ 独立万字旗舰支柱研究：系统拆解操作系统、x86/x64/ARM64 架构、Clash 与 Mihomo 内核、sing-box 版本迁移、订阅格式安全与可复算证据覆盖分析。"
+  canonicalPath="/research/client-compatibility/"
+  h1="机场客户端版本与兼容性完整指南：从操作系统、软件架构到内核与订阅格式"
+  lead="单一规范页完整涵盖 16 个核心章节与可复算证据覆盖数据集，帮助用户在安装、升级、回退与选购机场前彻底厘清客户端、内核、系统接口与硬件架构四层兼容边界。"
+  depthBadge="S++ 旗舰万字支柱"
+  topicId="PILLAR-01"
+  pageType="TechArticle"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '原创研究', href: '/research/' },
+    { label: '客户端版本与兼容性完整指南' },
+  ]}
+  answerFirst="代理软件能否正常连接并不只取决于“买哪家机场”，而是由「硬件处理器架构 → 操作系统及最低版本 → 系统网络接口（系统代理/TUN/VpnService）→ 代理内核版本（Mihomo/sing-box/Xray）→ 图形客户端外壳 → 机场订阅格式与套餐条款」六环共同决定。任何一环版本或架构错配都会导致安装失败、内核启动异常或部分新协议节点不可用。"
+  markdownBody={fullMarkdown}
+  faqItems={faqItems}
+  extraJsonLd={datasetJsonLd}
+  relatedLinks={[
+    { label: '版本兼容性查询器（立即核验）', href: '/tools/compatibility/' },
+    { label: '客户端版本对比（Version Diff）', href: '/tools/version-diff/' },
+    { label: '内核关系支柱页', href: '/kernels/' },
+    { label: '客户端版本查询数据库', href: '/versions/' },
+    { label: 'Windows 兼容性专题', href: '/platform/windows/' },
+    { label: 'macOS 兼容性专题', href: '/platform/macos/' },
+    { label: 'OpenWrt 路由器专题', href: '/platform/router/' },
+    { label: '旧系统兼容风险指南', href: '/platform/legacy/' },
+    { label: '机场推荐与客观筛选', href: '/recommend/' },
+    { label: '机场费用试算器', href: '/tools/cost/' },
+  ]}
+>
+  <section style="margin-top:24px;">
+    <h2>附录：当期可复算资料覆盖研究数据表（冻结日期 {evidenceStudy.frozenAt}）</h2>
+    <p>
+      下表数据直接由 <code>npm run research:recalculate</code> 根据冻结数据切片生成，可随时独立复算验证：
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>平台 / 使用条件</th>
+          <th>数据模型分类</th>
+          <th>冻结适用客户端样本</th>
+          <th>已有规则覆盖客户端</th>
+          <th>证据覆盖率</th>
+          <th>规则分布（支持 / 限制 / 不支持 / 冲突）</th>
+        </tr>
+      </thead>
+      <tbody>
+        {evidenceStudy.byPlatform.map((row) => (
+          <tr>
+            <td><strong>{row.platformName}</strong></td>
+            <td>{row.kind === 'operating_system' ? '操作系统' : '使用条件'}</td>
+            <td>{row.eligibleClientCount}</td>
+            <td>{row.coveredClientCount}</td>
+            <td>{row.evidenceCoveragePercent}%</td>
+            <td>
+              {row.ruleBreakdown.officialSupported + row.ruleBreakdown.projectSupported} / {row.ruleBreakdown.knownLimits} / {row.ruleBreakdown.unsupported} / {row.ruleBreakdown.conflict}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</TopicPageShell>

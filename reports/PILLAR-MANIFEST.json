@@ -1,0 +1,11 @@
+{
+  "pillarId": "PILLAR-01",
+  "title": "机场客户端版本与兼容性完整指南：从操作系统、软件架构到内核与订阅格式",
+  "canonicalUrl": "https://banbencha.com/research/client-compatibility/",
+  "depth": "S++",
+  "minUniqueBodyHanChars": 10000,
+  "requiredChapters": 16,
+  "reviewStatus": "NEEDS_HUMAN_REVIEW",
+  "recalculateScript": "npm run research:recalculate",
+  "countScript": "npm run content:count"
+}

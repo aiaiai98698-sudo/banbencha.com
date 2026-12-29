@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="客户端与内核关系示意图">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051456"/>
+      <stop offset="60%" stop-color="#113BC7"/>
+      <stop offset="100%" stop-color="#06165C"/>
+    </linearGradient>
+    <radialGradient id="gl2" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#53CBFF" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#08248A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="die" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3C8BFF"/>
+      <stop offset="100%" stop-color="#0B278C"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="14" fill="url(#bg2)"/>
+  <ellipse cx="160" cy="92" rx="120" ry="70" fill="url(#gl2)"/>
+  <g stroke="#56B4FF" stroke-width="1.6" fill="none" opacity="0.65">
+    <polyline points="20,42 96,42 122,68"/>
+    <polyline points="20,138 92,138 122,108"/>
+    <polyline points="300,46 226,46 198,74"/>
+    <polyline points="300,134 226,134 198,106"/>
+  </g>
+  <polygon points="160,36 244,86 160,136 76,86" fill="url(#die)" stroke="#9CE2FF" stroke-width="1.8"/>
+  <polygon points="76,86 160,136 160,148 76,98" fill="#1C50E0"/>
+  <polygon points="160,136 244,86 244,98 160,148" fill="#071B6E"/>
+  <polygon points="160,56 208,86 160,116 112,86" fill="#0B227C" stroke="#C3FF20" stroke-width="1.6"/>
+  <circle cx="160" cy="86" r="10" fill="#C3FF20"/>
+</svg>

@@ -1,0 +1,234 @@
+---
+import TopicPageShell from '../components/TopicPageShell.astro';
+import DataCharts from '../components/DataCharts.astro';
+import { BRANDS, CONFLICTS, OFFERS, PLANS, getAnnualOffers, getMonthlyEligibleOffers, getOneTimeOffers } from '../lib/site-data';
+
+const monthlyCny = getMonthlyEligibleOffers();
+const annualCny = getAnnualOffers();
+const oneTimeCny = getOneTimeOffers();
+
+// G13 Chart sample contrasting true single-month plans vs annual-only plans (same currency CNY!)
+const g13Sample = [
+  ...monthlyCny.slice(0, 3).map(({ offer, brand }) => {
+    const amt = offer.amount ?? 0;
+    return {
+      label: `${brand.name} · 月付档`,
+      cycleTag: '月付（1个月）',
+      initialCny: amt,
+      monthlyEqCny: amt,
+      trueMonthly: true,
+    };
+  }),
+  ...annualCny.slice(0, 4).map(({ offer, brand }) => {
+    const amt = offer.amount ?? 0;
+    return {
+      label: `${brand.name} · 年付档`,
+      cycleTag: '年付（12个月）',
+      initialCny: amt,
+      monthlyEqCny: offer.monthlyEquivalent ?? Number((amt / 12).toFixed(2)),
+      trueMonthly: false,
+    };
+  }),
+];
+const usdOffers = OFFERS.filter((o) => o.currency === 'USD' && !o.hasConflict && !o.isHistorical && o.amount !== null).map((o) => ({
+  offer: o,
+  plan: PLANS.find((p) => p.planId === o.planId)!,
+  brand: BRANDS.find((b) => b.brandId === o.brandId)!,
+})).filter((x) => x.plan && x.brand);
+const conflictPlans = PLANS.filter((p) => p.hasConflict);
+const faqItems = [
+  {
+    question: '为什么价格中心把周期套餐、一次性总量包和美元计价拆成独立分表？',
+    answer: '周期套餐按月或按年定时刷新且未用完通常不结转，一次性流量包则是固定总池扣减；人民币与美元存在汇率与支付手续费差异。物理分表可避免不同计费规则与不同币种混排制造虚假低价。',
+  },
+  {
+    question: '如果某家机场的卡片标价与详情页流量不一致，价格中心如何处理？',
+    answer: '导入管线会自动将卡片与详情存在数值分歧的套餐标记为双值冲突（当前全库共隔离 14 条），冻结其参与客观低价排序的资格，并单列在页面底部的冲突清单中提示读者下单前以结算页为准。',
+  },
+  {
+    question: '看到折算月均很低的年付套餐，能直接当成单月试用价格吗？',
+    answer: '不能。年付月均仅由全年实付总额除以 12 得来，下单当天仍需一次性支付全年总额。若只想单月低风险试用，请仅查看本页第一表或前往真实月付机场专题筛选。',
+  },
+];
+---
+
+<TopicPageShell
+  title="机场价格数据中心：周期套餐、一次性流量包与币种分表 - 版本查"
+  description="汇总 79 家机场 560 条原始套餐与 716 个报价分支，严格分列人民币与美元、周期套餐与一次性流量包，隔离双值冲突与历史快照。"
+  canonicalPath="/pricing/"
+  h1="机场价格数据中心（560 档原始记录 / 716 报价分支）"
+  lead="所有报价来源于 2026-12-27 项目方核实快照。周期套餐与一次性总量包物理分表，人民币与美元绝不未经汇率换算混排，双值冲突项单独隔离提示。"
+  depthBadge="T 价格数据中心"
+  topicId="A04"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场价格' }]}
+  answerFirst={`当前入库共 ${BRANDS.length} 家品牌、${PLANS.length} 条原始套餐记录与 ${OFFERS.length} 个报价分支：其中人民币真实可单月购买 ${monthlyCny.length} 档、人民币年付 ${annualCny.length} 档、人民币一次性流量包 ${oneTimeCny.length} 档、美元计价 ${usdOffers.length} 档；另有 ${conflictPlans.length} 条双值冲突记录已隔离出自动排序。`}
+  faqItems={faqItems}
+  relatedLinks={[
+    { label: '机场费用试算器', href: '/tools/cost/' },
+    { label: '流量倍率计算器', href: '/tools/traffic/' },
+    { label: '月付机场（严格单月可购）', href: '/monthly/' },
+    { label: '年付机场与长期成本', href: '/annual/' },
+    { label: '备用与一次性流量包', href: '/backup/' },
+    { label: '多品牌交互对比', href: '/compare/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <DataCharts
+      variant="g13"
+      title="G13 首付实付总额 vs 折算月均双栏对照（人民币 CNY 同币种样本）"
+      subtitle="清晰呈现「可单月购买」与「年付整付折算」的现金流门槛差异"
+      observedAt="2026-12-27"
+      g13Items={g13Sample}
+    />
+
+    <h2>一、周期套餐：人民币真实月付精选（前 25 档）</h2>
+    <p>仅展示明确支持单月购买、无双值冲突、非定制展示且非历史快照的人民币月付档位；完整榜单请进入<a href="/monthly/">月付机场专题 ›</a>。</p>
+    <div class="warning-box">
+      <strong>价格中心统一样本基准：</strong>本页各分表报价核实基准日均为 2026-12-27，本站未执行节点测速；表格末列展示唯一报价分支编号（<code>offerId</code>）以支持逐条核验。
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐原名</th><th>实付月价</th><th>额度原文</th><th>报价分支编号</th></tr>
+        </thead>
+        <tbody>
+          {monthlyCny.slice(0, 25).map(({ offer, plan, brand }) => (
+            <tr>
+              <td><a href={brand.canonicalPath}>{brand.name}</a></td>
+              <td>{plan.rawName}</td>
+              <td class="num">
+                <strong>{offer.amount} 元/月</strong>
+                <a
+                  href={`/tools/cost/?currency=CNY&initial=${offer.amount}&cycle=month&single=yes&quota=${plan.quotaGb ?? ''}&qmode=recurring_monthly&label=${encodeURIComponent(`${brand.name}·${plan.rawName}`)}`}
+                  style="margin-left:6px; font-size:12px;"
+                >
+                  试算 ›
+                </a>
+              </td>
+              <td>{plan.quotaRaw}</td>
+              <td class="num"><code>{offer.offerId}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>二、周期套餐：人民币年付档位（首付总额与月均折算双栏，前 25 档）</h2>
+    <p>年付月均＝年付实付总额 ÷ 12（仅最后一步四舍五入），不可替代单月实付；完整分析见<a href="/annual/">年付机场专题 ›</a>。</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐原名</th><th>首付总额</th><th>折算月均</th><th>额度原文</th></tr>
+        </thead>
+        <tbody>
+          {annualCny.slice(0, 25).map(({ offer, plan, brand }) => (
+            <tr>
+              <td><a href={brand.canonicalPath}>{brand.name}</a></td>
+              <td>{plan.rawName}</td>
+              <td class="num">
+                <strong>{offer.amount} 元/年</strong>
+                <a
+                  href={`/tools/cost/?currency=CNY&initial=${offer.amount}&cycle=year&single=no&quota=${plan.quotaGb ?? ''}&qmode=${plan.quotaType === 'recurring_monthly' ? 'recurring_monthly' : 'unknown'}&label=${encodeURIComponent(`${brand.name}·${plan.rawName}`)}`}
+                  style="margin-left:6px; font-size:12px;"
+                >
+                  试算 ›
+                </a>
+              </td>
+              <td class="num">{offer.monthlyEquivalent?.toFixed(2)} 元/月</td>
+              <td>{plan.quotaRaw}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>三、一次性总流量套餐分表（与周期套餐物理分离，前 25 档）</h2>
+    <p>一次性流量包扣减同一份总量，不按月重置；页面标注「不限时」不代表服务商永久运营。详见<a href="/backup/">备用机场专题 ›</a>。</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐原名</th><th>一次性首付</th><th>总流量原文</th><th>报价分支编号</th></tr>
+        </thead>
+        <tbody>
+          {oneTimeCny.slice(0, 25).map(({ offer, plan, brand }) => (
+            <tr>
+              <td><a href={brand.canonicalPath}>{brand.name}</a></td>
+              <td>{plan.rawName}</td>
+              <td class="num">
+                <strong>{offer.amount} 元/次</strong>
+                <a
+                  href={`/tools/cost/?currency=CNY&initial=${offer.amount}&cycle=one_time&single=no&quota=${plan.quotaGb ?? ''}&qmode=one_time_total&label=${encodeURIComponent(`${brand.name}·${plan.rawName}`)}`}
+                  style="margin-left:6px; font-size:12px;"
+                >
+                  试算 ›
+                </a>
+              </td>
+              <td>{plan.quotaRaw}</td>
+              <td class="num"><code>{offer.offerId}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>四、美元（USD）计价独立分表</h2>
+    <p>遵循币种隔离原则，以下美元报价不与人民币未经有日期汇率换算混排：</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐原名</th><th>原价（USD）</th><th>周期</th><th>折算月均</th><th>额度原文</th></tr>
+        </thead>
+        <tbody>
+          {usdOffers.slice(0, 20).map(({ offer, plan, brand }) => (
+            <tr>
+              <td><a href={brand.canonicalPath}>{brand.name}</a></td>
+              <td>{plan.rawName}</td>
+              <td class="num"><strong>{offer.amount} USD</strong></td>
+              <td>{offer.billingCycleRaw}</td>
+              <td class="num">{offer.monthlyEquivalent !== null ? `${offer.monthlyEquivalent.toFixed(2)} USD/月` : '—'}</td>
+              <td>{plan.quotaRaw}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>五、双值冲突与待核实隔离清单（共 {conflictPlans.length} 条）</h2>
+    <p>下列套餐在原始卡片与详情页存在数值分歧（共登记 {CONFLICTS.length} 条全局复核线索），已按规则冻结自动比价资格：</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>套餐编号</th><th>品牌</th><th>套餐名</th><th>冲突原文</th></tr>
+        </thead>
+        <tbody>
+          {conflictPlans.map((p) => (
+            <tr>
+              <td><code>{p.planId}</code></td>
+              <td>{p.brandName}</td>
+              <td>{p.rawName}</td>
+              <td>{p.priceRaw} ｜ {p.quotaRaw}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>六、价格中心数据治理口径与理性比价实操指南</h2>
+    <p>
+      在代理服务消费决策中，单纯比较「起步月价」几乎必然落入口径错觉。版本查价格数据中心将 79 家品牌、560 条原始套餐拆解为 716 个最小可核算报价分支，其核心目的就是把隐藏在卡片文案背后的四项关键成本显性化：<strong>首次实付现金门槛</strong>、<strong>真实单月可购资格</strong>、<strong>节点倍率折算后的有效流量</strong>以及<strong>未披露续费原价带来的长期不确定性</strong>。
+    </p>
+    <p>
+      具体阅读本页五张分表时，建议读者按以下四步交叉核验：第一步，先根据自身试错意愿与使用频率确定计费形态——首次验证本地运营商连通性或仅短期出国者优先锁定第一表的真实月付档位；用量稳定且已验证节点兼容性的长期用户再考察第二表年付档位，并注意对比 G13 图表中左栏「今日一次性实付」与右栏「折算月均」之间的现金流落差；若每月实际消耗波动极大或仅做主力故障容灾，则应直接查阅第三表一次性总流量包，并结合<a href="/articles/one-time-vs-recurring-plans/">《不限时总量与周期刷新套餐的区别》</a>算出临界月用量。
+    </p>
+    <p>
+      第二步，切勿忽略节点倍率对单 GB 真实单价的放大效应。若两款月付套餐名义标价同为 20 元、月流量同为 200 GB，但其中一款常用线路默认按 2 倍计费，那么用户实际可传输的有效流量只有 100 GB，真实有效单价瞬间翻倍。下单前强烈建议将标称额度与节点倍率输入<a href="/tools/traffic/">流量倍率计算器</a>，同时配合<a href="/tools/cost/">机场费用试算器</a>复算单 GB 成本与年付沉没上限。
+    </p>
+    <p>
+      第三步，重视外币计价与历史停售隔离。第四表独立列出 28 档美元（USD）报价，原因在于跨币种支付往往伴随银行换汇点差与支付渠道手续费，在未绑定当日精确汇率的情况下把美元折算进人民币榜只会制造失真排名；同理，对于原始资料标注为历史停售快照（如 <code>JC-034</code>）或第五表列出的 14 条卡片/详情双值冲突条目，本中心宁可冻结其客观排位资格，也不强行猜测一个「看起来合理」的中间价。
+    </p>
+    <p>
+      第四步，把价格核对与设备兼容核对串成闭环。任何低价套餐若不开放第三方 Clash/Mihomo YAML 或 sing-box JSON 订阅，或者其节点强制要求 VLESS Reality / Hysteria2 协议而您的旧设备无法升级新版内核，最终都会变成沉没支出。下单前请点击任意品牌档案页核查客户端说明章节，再通过<a href="/tools/compatibility/">版本兼容性查询器</a>完成「系统 + 架构 + 内核 + 订阅格式」最终确认。
+    </p>
+  </div>
+</TopicPageShell>

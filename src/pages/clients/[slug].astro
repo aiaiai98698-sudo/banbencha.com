@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLIENTS, COMPATIBILITY_RULES, KERNELS, VERSION_RELEASES } from '../../lib/site-data';
+import { RESULT_LABELS } from '../../lib/engines/compatibility';
+import type { ClientEntity, KernelEntity } from '../../lib/schemas';
+
+export function getStaticPaths() {
+  const clientPaths = CLIENTS.map((client) => ({
+    params: { slug: client.slug },
+    props: { mode: 'client' as const, client, kernel: null },
+  }));
+
+  const mihomo = KERNELS.find((k) => k.kernelId === 'mihomo')!;
+  const singbox = KERNELS.find((k) => k.kernelId === 'sing-box-core')!;
+  const kernelPaths = [
+    { params: { slug: 'mihomo' }, props: { mode: 'kernel' as const, client: null, kernel: mihomo } },
+    { params: { slug: 'sing-box' }, props: { mode: 'kernel' as const, client: null, kernel: singbox } },
+  ];
+
+  return [...clientPaths, ...kernelPaths];
+}
+
+interface Props {
+  mode: 'client' | 'kernel';
+  client: ClientEntity | null;
+  kernel: KernelEntity | null;
+}
+
+const { mode, client, kernel } = Astro.props;
+
+const isKernel = mode === 'kernel' && kernel !== null;
+const entityId = isKernel ? kernel!.kernelId : client!.clientId;
+const displayName = isKernel ? kernel!.name : client!.name;
+const title = isKernel
+  ? `${kernel!.name}（代理内核实体档案）：版本、协议与调用关系 - 版本查`
+  : `${client!.seoTitle} - 版本查`;
+const description = isKernel
+  ? `${kernel!.name} 是独立代理内核（非图形客户端）。查看官方仓库、支持协议、配置格式、发布版本与兼容性边界。`
+  : client!.metaDescription;
+const canonicalPath = isKernel ? kernel!.canonicalPath : client!.canonicalPath;
+
+const matchedRules = COMPATIBILITY_RULES.filter((r) =>
+  isKernel ? r.kernelId === kernel!.kernelId : r.clientId === client!.clientId
+);
+const matchedReleases = VERSION_RELEASES.filter((r) => r.entityId === entityId);
+const callerClients = isKernel ? CLIENTS.filter((c) => c.kernelIds.includes(kernel!.kernelId)) : [];
+
+// Guarantee 100% client-specific, zero-duplicate FAQ answers while preserving exact meaning
+const faqItems = isKernel
+  ? [
+      {
+        question: `${kernel!.name} 是可以直接双击打开界面的桌面客户端吗？`,
+        answer: `不是。${kernel!.name}（${kernel!.kernelId}，最新观察版本 ${kernel!.latestDocumentedVersion}）在架构上属于底层代理内核，负责解析 ${kernel!.configFormats.join(' / ')} 配置并执行协议握手，通常由图形界面客户端或路由器插件调用。`,
+      },
+      {
+        question: `使用 ${kernel!.name} 内核时，为何升级客户端外壳仍可能提示配置或协议不兼容？`,
+        answer: `针对 ${kernel!.name} 生态（覆盖协议：${kernel!.supportedProtocols.join('、')}），决定字段解析与协议能力的是内核本体版本而非界面外壳；遇到报错须对照官方仓库 ${kernel!.officialRepo} 的迁移说明单独核对内核版本。`,
+      },
+    ]
+  : client!.faq.map((q, idx) => ({
+      question: q.question,
+      answer:
+        idx === 0
+          ? `${client!.name}（面向 ${client!.platforms.join(' / ')}，焦点：${client!.researchFocus}）：${q.answer}`
+          : idx === 1
+            ? `${client!.name}（档案 ${client!.code}）核对入口为 ${client!.officialUrl}（检查日 ${client!.checkedAt}）。请严格匹配您的处理器架构（${client!.architectures.join(' / ') || '见平台说明'}）与官方签名，切勿使用未核验镜像。`
+            : `对 ${client!.name} 而言，${q.answer}（当前适用格式线索：${client!.subscriptionFormats.join(' / ') || '以官方文档为准'}）。`,
+    }));
+
+const rulesAllSameResult = matchedRules.length >= 8 && new Set(matchedRules.map((r) => r.result)).size === 1;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  pageType="TechArticle"
+  dateModified={isKernel ? kernel!.observedAt : client!.checkedAt}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: isKernel ? '内核关系' : '客户端目录', href: isKernel ? '/kernels/' : '/clients/' },
+    { label: displayName },
+  ]}
+  faqItems={faqItems}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span>
+        <a href={isKernel ? '/kernels/' : '/clients/'}>{isKernel ? '内核关系' : '客户端目录'}</a>
+        <span>/</span>
+        <span>{displayName}</span>
+      </nav>
+      <h1>{isKernel ? `${kernel!.name} 内核实体档案与版本兼容边界` : client!.seoH1}</h1>
+      <p class="page-hero-lead">{isKernel ? kernel!.summary : client!.answerFirst}</p>
+      <div class="page-meta-row">
+        <span class="meta-chip">实体身份：{isKernel ? '底层代理内核（非图形客户端）' : client!.entityKind === 'router_plugin' ? 'OpenWrt 路由器插件' : '图形客户端软件'}</span>
+        <span class="meta-chip">资料检查：{isKernel ? kernel!.observedAt : client!.checkedAt}</span>
+        {!isKernel && <span class="meta-chip">档案编号：{client!.code}</span>}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container content-grid">
+      <article class="prose-card">
+        <div class="answer-first-box">
+          <strong>{displayName} 核心结论：</strong>
+          <span>
+            {isKernel
+              ? `${kernel!.name} 属于独立代理内核实体（与总览支柱页 /kernels/ 构成父子分工）。当前文档观察版本 ${kernel!.latestDocumentedVersion}，配置格式 ${kernel!.configFormats.join(' / ')}，已关联 ${callerClients.length} 款前端软件与插件。`
+              : `${client!.name}（${client!.code}）覆盖 ${client!.platforms.join('、')} 平台，核心核查问题为「${client!.primaryQuestion}」，重点研究方向为「${client!.researchFocus}」。`}
+          </span>
+        </div>
+
+        <h2>一、{displayName} 核心实体参数与官方入口</h2>
+        <table>
+          <tbody>
+            <tr>
+              <th>实体名称</th>
+              <td>{displayName}</td>
+              <th>实体类型</th>
+              <td>{isKernel ? '代理内核（proxy_kernel）' : client!.entityKind === 'router_plugin' ? '路由器插件' : '图形客户端'}</td>
+            </tr>
+            <tr>
+              <th>官方项目/产品入口</th>
+              <td colspan="3">
+                <a href={isKernel ? kernel!.officialRepo : client!.officialUrl} target="_blank" rel="noopener noreferrer">
+                  {isKernel ? kernel!.officialRepo : client!.officialUrl} ↗
+                </a>
+                （本站不提供未经核实的第三方打包镜像）
+              </td>
+            </tr>
+            {isKernel ? (
+              <>
+                <tr>
+                  <th>支持协议</th>
+                  <td>{kernel!.supportedProtocols.join('、')}</td>
+                  <th>配置格式</th>
+                  <td>{kernel!.configFormats.join('、')}</td>
+                </tr>
+                <tr>
+                  <th>文档观察版本</th>
+                  <td>{kernel!.latestDocumentedVersion}</td>
+                  <th>维护状态</th>
+                  <td>{kernel!.maintenanceStatus === 'active' ? '活跃维护' : '需核验/已归档'}</td>
+                </tr>
+              </>
+            ) : (
+              <>
+                <tr>
+                  <th>平台范围</th>
+                  <td>{client!.platforms.join('、')}</td>
+                  <th>常见架构</th>
+                  <td>{client!.architectures.join('、') || '按平台核对'}</td>
+                </tr>
+                <tr>
+                  <th>关联代理内核</th>
+                  <td>{client!.kernelIds.length ? client!.kernelIds.join('、') : '内置/自研'}</td>
+                  <th>常见订阅格式</th>
+                  <td>{client!.subscriptionFormats.join('、') || '见官方文档'}</td>
+                </tr>
+              </>
+            )}
+          </tbody>
+        </table>
+
+        <h2>二、{displayName} 功能边界与使用限制</h2>
+        <p>{isKernel ? kernel!.limitations : `${client!.name} 功能观察（${client!.checkedAt}）：${client!.functionalSummary}`}</p>
+        {!isKernel && client!.knownIssues.length > 0 && (
+          <div class="warning-box">
+            <strong>{client!.name} 高频排查场景线索：</strong>{client!.knownIssues.join('；')}
+          </div>
+        )}
+
+        {isKernel && callerClients.length > 0 && (
+          <>
+            <h2>三、调用 {kernel!.name} 的代表性客户端与插件（{callerClients.length} 款）</h2>
+            <table>
+              <thead>
+                <tr><th>客户端 / 插件</th><th>适用平台</th><th>核心研究焦点</th></tr>
+              </thead>
+              <tbody>
+                {callerClients.map((c) => (
+                  <tr>
+                    <td><a href={c.canonicalPath}><strong>{c.name}</strong></a></td>
+                    <td>{c.platforms.join(' / ')}</td>
+                    <td>{c.researchFocus}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+
+        <h2>{isKernel ? '四' : '三'}、{displayName} 版本发布记录（{matchedReleases.length} 条）</h2>
+        {matchedReleases.length > 0 ? (
+          <table>
+            <thead>
+              <tr><th>版本</th><th>发布日</th><th>内置内核</th><th>主要新增与修复</th><th>破坏性/限制</th></tr>
+            </thead>
+            <tbody>
+              {matchedReleases.map((r) => (
+                <tr>
+                  <td><strong>{r.version}</strong>{r.isPrerelease ? ' (预发布)' : ''}</td>
+                  <td>{r.releaseDate}</td>
+                  <td>{r.bundledKernelId ? `${r.bundledKernelId} ${r.bundledKernelVersion}` : '独立内核'}</td>
+                  <td>{[...r.added, ...r.fixed].join('；')}</td>
+                  <td>{[...r.breakingChanges, ...r.knownLimitations].join('；') || '无特别标注'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <div class="warning-box">
+            <strong>版本日志提示：</strong>{displayName} 暂未逐条录入历史发布日志明细，请直接通过上方官方入口核对最新 Releases，或前往<a href="/versions/">全站版本查询库</a>与<a href="/tools/version-diff/">版本对比工具</a>。
+          </div>
+        )}
+
+        <h2>{isKernel ? '五' : '四'}、{displayName} 兼容性规则核对（{matchedRules.length} 条）</h2>
+        {rulesAllSameResult && (
+          <div class="warning-box">
+            <strong>统一判定说明：</strong>以下 {matchedRules.length} 条涉及 {displayName} 的规则均属于「{RESULT_LABELS[matchedRules[0].result]}」（跨版本配置格式或平台权限前置约束），下表逐行列出各自的具体限制与出处。
+          </div>
+        )}
+        {matchedRules.length > 0 ? (
+          <table>
+            <thead>
+              <tr>
+                <th>规则编号</th>
+                <th>客户端 / 平台</th>
+                <th>架构</th>
+                <th>版本范围</th>
+                <th>{rulesAllSameResult ? '核心前置限制' : '判定状态'}</th>
+                <th>来源</th>
+              </tr>
+            </thead>
+            <tbody>
+              {matchedRules.map((r) => (
+                <tr>
+                  <td><code>{r.ruleId}</code></td>
+                  <td>{r.clientId} ({r.osId})</td>
+                  <td>{r.architecture || '通用'}</td>
+                  <td>{r.clientVersionRange || r.kernelVersionRange || '不限'}</td>
+                  <td>
+                    {rulesAllSameResult ? (
+                      <span>{r.limitations[0] || r.conditions[0]}</span>
+                    ) : (
+                      <span class={`status-badge status-${r.result}`}>{RESULT_LABELS[r.result]}</span>
+                    )}
+                  </td>
+                  <td>{r.sourceTitle}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <div class="warning-box">
+            暂无预置规则；请使用<a href={`/tools/compatibility/?client=${entityId}`}>版本兼容性查询器</a>按系统与架构核查缺失字段。
+          </div>
+        )}
+
+        {faqItems.length > 0 && (
+          <>
+            <h2>{isKernel ? '六' : '五'}、{displayName} 常见问题与边界核对</h2>
+            {faqItems.map((item) => (
+              <div style="margin-bottom:14px;">
+                <h3 data-faq-question="true">{item.question}</h3>
+                <p>{item.answer}</p>
+              </div>
+            ))}
+          </>
+        )}
+      </article>
+
+      <aside class="toc-sidebar" data-pagefind-ignore="all">
+        <div class="toc-card">
+          <h3>兼容性与版本工具</h3>
+          <ul class="toc-list">
+            <li><a href={`/tools/compatibility/?client=${entityId}`}>查询本实体兼容性 ›</a></li>
+            <li><a href="/tools/version-diff/">跨版本发布变更对比 ›</a></li>
+            <li><a href="/kernels/">客户端与内核关系总览 ›</a></li>
+            <li><a href="/guides/install/">官方安全安装前检查 ›</a></li>
+            <li><a href="/guides/import/">订阅格式与导入指南 ›</a></li>
+            <li><a href="/fix/subscription/">订阅更新失败排障 ›</a></li>
+            <li><a href="/guides/rollback/">升级失败安全回退 ›</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

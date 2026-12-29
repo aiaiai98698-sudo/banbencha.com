@@ -1,0 +1,53 @@
+---
+import TopicPageShell from '../components/TopicPageShell.astro';
+import { VERSION_RELEASES } from '../lib/site-data';
+
+const sorted = [...VERSION_RELEASES].sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
+---
+
+<TopicPageShell
+  title="客户端与内核升级记录（Changelog）：新增、修复与破坏性配置变化 - 版本查"
+  description="汇总 Clash Verge Rev、Mihomo、sing-box、OpenClash 与 v2rayNG 的关键版本变更、破坏性配置迁移及官方出处。"
+  canonicalPath="/changelog/"
+  h1="软件与内核升级记录档案"
+  lead="点击自动更新之前，先核对目标版本是否伴随底层框架升级、内核切换或旧版配置字段废弃（如 sing-box 1.9 → 1.11 迁移）。"
+  depthBadge="T 变更档案"
+  topicId="C03"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '版本查询', href: '/versions/' }, { label: '升级记录' }]}
+  answerFirst="版本升级导致代理突然失效的常见根因包括：跨大版本配置目录迁移（如 Clash Verge Rev 1.x → 2.x）、底层内核同步更新引入新系统要求（如 Go 1.22+ 放弃 Win7），以及配置语法破坏性废弃（如 sing-box 1.11 调整 sniff/hijack-dns 为 rule action）。升级前务必备份原配置并先查变更记录。"
+  relatedLinks={[
+    { label: '版本对比工具（Version Diff）', href: '/tools/version-diff/' },
+    { label: '版本查询数据库', href: '/versions/' },
+    { label: '安全回退指南', href: '/guides/rollback/' },
+    { label: '内核关系详解', href: '/kernels/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>按发布时间倒序的变更档案</h2>
+    {sorted.map((r) => (
+      <section style="border:1px solid #d9e4fc; border-radius:14px; padding:16px 18px; margin-bottom:14px; background:#fbfdff;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <div>
+            <code style="font-weight:800;">{r.entityId}</code>
+            <strong style="font-size:17px; margin-left:6px;">v{r.version}</strong>
+            {r.isPrerelease && <span class="status-badge status-known_limitations" style="margin-left:6px;">预发布版</span>}
+            {r.bundledKernelId && <span class="platform-kind-tag" style="margin-left:6px;">内置 {r.bundledKernelId} {r.bundledKernelVersion}</span>}
+          </div>
+          <span class="num" style="font-size:13px; color:var(--text-muted);">发布日期：{r.releaseDate}</span>
+        </div>
+        <ul style="margin:0 0 8px;">
+          {r.added.map((a) => <li><strong>新增：</strong>{a}</li>)}
+          {r.fixed.map((f) => <li><strong>修复：</strong>{f}</li>)}
+          {r.configChanges.map((c) => <li><strong>配置变更：</strong>{c}</li>)}
+          {r.breakingChanges.map((b) => <li style="color:#b4232d;"><strong>破坏性变化：</strong>{b}</li>)}
+          {r.knownLimitations.map((l) => <li><strong>已知限制：</strong>{l}</li>)}
+        </ul>
+        <div style="font-size:13px;">
+          适用平台：{r.affectedPlatforms.join('、')} ｜ 证据来源：
+          <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">官方发布页 ↗</a>
+        </div>
+      </section>
+    ))}
+  </div>
+</TopicPageShell>

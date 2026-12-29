@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { VERSION_RELEASES } from '../lib/site-data';
+
+const entities = Array.from(new Set(VERSION_RELEASES.map((r) => r.entityId)));
+const faqItems = [
+  {
+    question: '版本查询数据库为什么把「客户端版本号」和「内置内核版本号」分两列记录？',
+    answer: '图形客户端外壳（如 Clash Verge Rev、FlClash 或 OpenClash）与底层代理内核（如 Mihomo、sing-box）各自独立发版。许多协议兼容问题或配置报错仅取决于内核版本，分列记录能帮助读者精准定位该升外壳还是换内核。',
+  },
+  {
+    question: '版本号中的 1.9 与 1.10、以及带 alpha/beta 后缀的预发布版如何判断新旧？',
+    answer: '代理软件普遍遵循语义化版本号规则：次版本号按整数比较，因此 1.10 晚于 1.9；同一主次修订号下，带 alpha、beta、rc 等预发布后缀的版本早于正式版且可能包含破坏性配置变更，生产环境默认应优先选用正式稳定版。',
+  },
+];
+---
+
+<BaseLayout
+  title="版本查询数据库：客户端与内核历史版本、发布日与官方出处 - 版本查"
+  description="按客户端与代理内核筛选历史版本、发布日期、内置内核映射、适用平台与官方 Releases 溯源链接。"
+  canonicalPath="/versions/"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '版本查询' }]}
+  faqItems={faqItems}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>版本查询</span>
+      </nav>
+      <h1>客户端与代理内核版本查询数据库</h1>
+      <p class="page-hero-lead">
+        将图形客户端界面版本与底层代理内核版本分列记录，支持按实体类型筛选、核对预发布标识并跳转官方 Releases 页面校验下载资产。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="white-card">
+        <div class="tool-grid" style="margin-bottom:14px;">
+          <div class="form-field">
+            <label for="v-entity-filter">按客户端或内核筛选</label>
+            <select id="v-entity-filter">
+              <option value="all">全部已收录实体（{VERSION_RELEASES.length} 条记录）</option>
+              {entities.map((e) => <option value={e}>{e}</option>)}
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="v-kind-filter">实体类别</label>
+            <select id="v-kind-filter">
+              <option value="all">全部（客户端 + 代理内核）</option>
+              <option value="client">仅客户端软件</option>
+              <option value="kernel">仅底层代理内核</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table" id="versions-db-table">
+            <thead>
+              <tr>
+                <th>实体</th>
+                <th>类别</th>
+                <th>版本号</th>
+                <th>发布日期</th>
+                <th>内置内核映射</th>
+                <th>适用平台</th>
+                <th>官方出处</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VERSION_RELEASES.map((r) => (
+                <tr data-entity={r.entityId} data-kind={r.entityKind}>
+                  <td><code>{r.entityId}</code></td>
+                  <td>{r.entityKind === 'kernel' ? '代理内核' : '客户端'}</td>
+                  <td class="num"><strong>{r.version}</strong>{r.isPrerelease ? '（预发布）' : ''}</td>
+                  <td class="num">{r.releaseDate}</td>
+                  <td>{r.bundledKernelId ? `${r.bundledKernelId} ${r.bundledKernelVersion}` : '独立内核'}</td>
+                  <td>{r.affectedPlatforms.join(' / ')}</td>
+                  <td><a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.entityId} v{r.version} ↗</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="/tools/version-diff/" class="btn-lime-cta">进入版本对比工具（Version Diff）›</a>
+          <a href="/changelog/" class="btn-secondary">查看完整升级变更档案 ›</a>
+          <a href="/guides/rollback/" class="btn-secondary">升级异常回退指南 ›</a>
+        </div>
+      </div>
+
+      <article class="white-card prose-card" style="margin-top:24px;">
+        <h2>一、如何正确阅读代理客户端与内核的版本号时间线</h2>
+        <p>
+          许多用户在升级代理软件遇到导入报错或节点失联时，往往只记住了「更新到了最新版」，却无法说清究竟是图形界面外壳发生了变化，还是后台挂载的代理内核跨越了破坏性大版本。版本查版本数据库把 <strong>图形客户端发布记录</strong> 与 <strong>独立代理内核发布记录</strong> 拆开登记，并在每一条图形客户端记录中明确映射其默认捆绑的底层内核版本号，让读者在点击官方更新按钮之前就能看清版本依赖链。
+        </p>
+        <p>
+          在版本排序与比较口径上，本站底层对比引擎严格采用语义化版本规则（SemVer），将主版本号、次版本号、修订号按整数段独立比较，彻底杜绝把 <code>1.10.0</code> 误判为旧于 <code>1.9.0</code> 的字符串比较错误。同时，凡是官方发布页带有 <code>alpha</code>、<code>beta</code>、<code>rc</code> 预发布标识的测试版本，表内均明确标注「（预发布）」，提示普通桌面与路由器主力环境审慎跟进，避免因未定型字段语法引发配置解析中断。
+        </p>
+
+        <h2>二、从版本查询到升级决策的四步核查路径</h2>
+        <p>
+          在准备升级现有客户端或为新设备挑选历史稳定版时，推荐按四步完成无风险决策：首先，参照<a href="/articles/identify-client-version/">《如何识别当前客户端与内核版本》</a>查出自己设备正在运行的精确外壳版本与内核版本；其次，使用本页上方筛选器定位对应软件实体，进入<a href="/tools/version-diff/">版本对比工具</a>核查当前版本与目标版本之间的新增特性、废弃字段及已知限制，重点关注像 sing-box 1.9 到 1.10 与 1.11 这类会移除旧配置字段的跨次版本迁移。
+        </p>
+        <p>
+          第三步，点击表末对应实体的官方 Releases 溯源链接核对目标操作系统的处理器架构包（x64、ARM64、arm64-v8a 或 OpenWrt 目标架构），切勿从不明第三方下载站获取未经 SHA-256 校验的二次打包文件；第四步，在覆盖安装前先查阅<a href="/guides/rollback/">客户端回退指南</a>导出当前配置文件与规则覆写脚本，确保一旦新版与本地旧系统或机场订阅存在兼容冲突，可以在五分钟内原样恢复可用状态。
+        </p>
+
+        <h2>三、版本查询常见问题</h2>
+        {faqItems.map((item) => (
+          <div style="margin-bottom:14px;">
+            <h3 data-faq-question="true" style="margin:0 0 6px; font-size:16px; color:var(--deep-blue);">{item.question}</h3>
+            <p style="margin:0;">{item.answer}</p>
+          </div>
+        ))}
+      </article>
+    </div>
+  </section>
+
+  <script is:inline>
+    const eSel = document.getElementById('v-entity-filter');
+    const kSel = document.getElementById('v-kind-filter');
+    const rows = document.querySelectorAll('#versions-db-table tbody tr');
+    function applyFilter() {
+      const e = eSel.value, k = kSel.value;
+      rows.forEach((tr) => {
+        const ok = (e === 'all' || tr.dataset.entity === e) && (k === 'all' || tr.dataset.kind === k);
+        tr.style.display = ok ? '' : 'none';
+      });
+    }
+    eSel.addEventListener('change', applyFilter);
+    kSel.addEventListener('change', applyFilter);
+  </script>
+</BaseLayout>

@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { VERSION_RELEASES } from '../../lib/site-data';
+
+const entities = [
+  { id: 'clash-verge-rev', name: 'Clash Verge Rev（桌面客户端）' },
+  { id: 'mihomo', name: 'Mihomo（代理内核）' },
+  { id: 'sing-box-core', name: 'sing-box（代理内核）' },
+  { id: 'openclash', name: 'OpenClash（OpenWrt 插件）' },
+  { id: 'v2rayng', name: 'v2rayNG（Android 客户端）' },
+];
+const releasesJson = JSON.stringify(VERSION_RELEASES);
+---
+
+<BaseLayout
+  title="客户端与内核版本对比工具（Version Diff） - 升级变更与配置影响 | 版本查"
+  description="选择客户端或代理内核的当前版本与目标版本，基于真实官方发布记录聚合新增、修复、配置字段变化与升级不确定项。"
+  canonicalPath="/tools/version-diff/"
+  pageType="WebApplication"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '工具中心', href: '/tools/' }, { label: '版本对比' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">工具中心</a><span>/</span><span>版本对比</span>
+      </nav>
+      <h1>客户端与内核版本对比（Version Diff）</h1>
+      <p class="page-hero-lead">
+        严格依据已收录的官方发布日志聚合两个版本间的实际变更、配置破坏性调整与内置内核升级路径；禁止仅凭版本号高低主观臆断升级效果。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="white-card" style="margin-bottom:24px;">
+        <h2 class="sec-heading">选择实体与版本区间</h2>
+        <form id="vdiff-form" novalidate>
+          <div class="tool-grid">
+            <div class="form-field">
+              <label for="vd-entity">客户端或代理内核</label>
+              <select id="vd-entity">
+                {entities.map((e) => (
+                  <option value={e.id}>{e.name}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="vd-from">当前版本</label>
+              <input id="vd-from" type="text" value="1.7.7" placeholder="如 1.7.7 或 1.9.7" />
+            </div>
+            <div class="form-field">
+              <label for="vd-to">目标版本</label>
+              <input id="vd-to" type="text" value="2.2.3" placeholder="如 2.2.3 或 1.11.4" />
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="submit" class="btn-lime-cta" id="vd-run-btn">对比发布变更</button>
+            <button type="button" class="btn-secondary" id="vd-preset-sb">示例：sing-box 1.9.7 → 1.11.4</button>
+            <button type="button" class="btn-secondary" id="vd-reset-btn">重置</button>
+          </div>
+        </form>
+        <div id="vd-output" style="margin-top:20px;" aria-live="polite"></div>
+      </div>
+
+      <div class="white-card">
+        <h2 class="sec-heading">已入库版本发布记录（无脚本可读）</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>实体</th>
+                <th>版本</th>
+                <th>发布日期</th>
+                <th>内置内核</th>
+                <th>主要变更摘要</th>
+                <th>官方出处</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VERSION_RELEASES.map((r) => (
+                <tr>
+                  <td><code>{r.entityId}</code></td>
+                  <td class="num"><strong>{r.version}</strong>{r.isPrerelease ? '（预发布）' : ''}</td>
+                  <td class="num">{r.releaseDate}</td>
+                  <td>{r.bundledKernelId ? `${r.bundledKernelId} ${r.bundledKernelVersion}` : '独立内核'}</td>
+                  <td>{[...r.added, ...r.breakingChanges].join('；')}</td>
+                  <td><a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.entityId} v{r.version} ↗</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script id="vdiff-releases-data" type="application/json" set:html={releasesJson} />
+  <script is:inline>
+    const RELEASES = JSON.parse(document.getElementById('vdiff-releases-data')?.textContent || '[]');
+    const form = document.getElementById('vdiff-form');
+    const out = document.getElementById('vd-output');
+    const entSel = document.getElementById('vd-entity');
+    const fromIn = document.getElementById('vd-from');
+    const toIn = document.getElementById('vd-to');
+
+    function parseV(s) {
+      const m = String(s || '').trim().replace(/^[vV]/, '').match(/^(\d+(?:\.\d+)*)(?:[-_](.+))?$/);
+      if (!m) return null;
+      return { nums: m[1].split('.').map(Number), pre: m[2] ? m[2].split(/[.-]/) : [] };
+    }
+    function cmpV(a, b) {
+      const pa = parseV(a), pb = parseV(b);
+      if (!pa || !pb) return null;
+      const n = Math.max(pa.nums.length, pb.nums.length);
+      for (let i = 0; i < n; i++) {
+        const va = pa.nums[i] ?? 0, vb = pb.nums[i] ?? 0;
+        if (va !== vb) return va < vb ? -1 : 1;
+      }
+      if (!pa.pre.length && !pb.pre.length) return 0;
+      if (!pa.pre.length) return 1;
+      if (!pb.pre.length) return -1;
+      return pa.pre.join('.') < pb.pre.join('.') ? -1 : pa.pre.join('.') > pb.pre.join('.') ? 1 : 0;
+    }
+
+    function runDiff() {
+      const entity = entSel.value;
+      const fromV = fromIn.value.trim();
+      const toV = toIn.value.trim();
+      if (!fromV || !toV) {
+        out.innerHTML = `<div class="warning-box">请输入当前版本与目标版本后再执行对比。</div>`;
+        return;
+      }
+      const c = cmpV(fromV, toV);
+      if (c === null) {
+        out.innerHTML = `<div class="warning-box">版本号格式无效，请输入如 1.7.7、2.2.3、1.10.0-beta.1。</div>`;
+        return;
+      }
+      if (c === 0) {
+        out.innerHTML = `<div class="answer-first-box">当前版本与目标版本一致（<code>${fromV}</code>），无跨版本变更。</div>`;
+        return;
+      }
+      const dir = c < 0 ? '升级' : '回退';
+      const low = c < 0 ? fromV : toV;
+      const high = c < 0 ? toV : fromV;
+      const list = RELEASES.filter((r) => r.entityId === entity)
+        .filter((r) => {
+          const cl = cmpV(r.version, low), ch = cmpV(r.version, high);
+          return cl !== null && ch !== null && cl > 0 && ch <= 0;
+        })
+        .sort((a, b) => (cmpV(a.version, b.version) ?? 0));
+
+      const notes = [];
+      if (c > 0) notes.push('当前为降级/回退操作：新版配置目录与规则语法未必向下兼容，请先完整备份原配置目录。');
+      if (list.length === 0) notes.push('所选版本区间暂无已入库发布日志，禁止仅凭版本号差值推断升级影响，请核对上游 Releases 页面。');
+
+      out.innerHTML = `
+        <div class="answer-first-box">
+          <p style="margin:0 0 8px;"><strong>对比结论（${dir}）：</strong><code>${entity}</code> 从 <code>${fromV}</code> → <code>${toV}</code>，命中 <strong>${list.length}</strong> 条官方发布记录。</p>
+          ${list.map((r) => `
+            <div style="border-top:1px solid #d5e2fc; padding-top:10px; margin-top:10px;">
+              <strong>v${r.version}</strong>（${r.releaseDate}${r.bundledKernelId ? ` · 内置内核 ${r.bundledKernelId} ${r.bundledKernelVersion}` : ''}）
+              <ul style="margin:6px 0 0; font-size:13.5px;">
+                ${r.added.map((x) => `<li><strong>新增：</strong>${x}</li>`).join('')}
+                ${r.fixed.map((x) => `<li><strong>修复：</strong>${x}</li>`).join('')}
+                ${r.configChanges.map((x) => `<li><strong>配置变化：</strong>${x}</li>`).join('')}
+                ${r.breakingChanges.map((x) => `<li style="color:#b4232d;"><strong>破坏性/注意：</strong>${x}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+          ${notes.length ? `<div class="warning-box" style="margin-top:10px;"><strong>不确定项与提示：</strong>${notes.join(' ')}</div>` : ''}
+        </div>`;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runDiff();
+    });
+    document.getElementById('vd-preset-sb').addEventListener('click', () => {
+      entSel.value = 'sing-box-core';
+      fromIn.value = '1.9.7';
+      toIn.value = '1.11.4';
+      runDiff();
+    });
+    document.getElementById('vd-reset-btn').addEventListener('click', () => {
+      form.reset();
+      out.innerHTML = '';
+    });
+    runDiff();
+  </script>
+</BaseLayout>

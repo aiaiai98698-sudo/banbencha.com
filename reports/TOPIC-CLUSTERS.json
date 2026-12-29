@@ -1,0 +1,1445 @@
+[
+  {
+    "clusterId": "CL-tech:kernels",
+    "primaryUrl": "/kernels/",
+    "intent": "compatibility_check",
+    "count": 9236,
+    "sampleKeywords": [
+      "Mihomo",
+      "Mihomo内核版本",
+      "sing-box",
+      "sing-box版本区别",
+      "支持Mihomo的机场"
+    ]
+  },
+  {
+    "clusterId": "CL-article:arch-packages",
+    "primaryUrl": "/articles/x64-vs-arm64-client-packages/",
+    "intent": "compatibility_check",
+    "count": 8782,
+    "sampleKeywords": [
+      "ARM64和x64安装包区别",
+      "Clash Verge Rev x64 和 ARM64",
+      "Clash Verge Rev Windows x64安装 新手入门",
+      "Clash Verge Rev Windows x64安装 进阶配置",
+      "Clash Verge Rev Windows x64安装 故障排查"
+    ]
+  },
+  {
+    "clusterId": "CL-article:proxy-protocols",
+    "primaryUrl": "/brands/jc-065/",
+    "intent": "compatibility_check",
+    "count": 8311,
+    "sampleKeywords": [
+      "一枝红杏 Trojan · 100GB 价格与周期",
+      "一枝红杏 Trojan · 100GB 流量额度",
+      "一枝红杏 Trojan · 100GB 折算月均与实际付款区别",
+      "一枝红杏 Trojan · 100GB 有效期",
+      "一枝红杏 Trojan · 100GB 重置条件"
+    ]
+  },
+  {
+    "clusterId": "CL-article:tun-vs-system-proxy",
+    "primaryUrl": "/articles/tun-mode-vs-system-proxy/",
+    "intent": "compatibility_check",
+    "count": 6896,
+    "sampleKeywords": [
+      "版本查 Windows 11 服务模式自启",
+      "版本查 Windows 11 TUN虚拟网卡适配",
+      "版本查 Windows 11 系统代理切换",
+      "版本查 Windows 10 服务模式自启",
+      "版本查 Windows 10 TUN虚拟网卡适配"
+    ]
+  },
+  {
+    "clusterId": "CL-buy:recommend",
+    "primaryUrl": "/recommend/",
+    "intent": "commercial_selection",
+    "count": 6651,
+    "sampleKeywords": [
+      "机场",
+      "机场推荐",
+      "机场导航",
+      "机场客户端",
+      "机场客户端推荐"
+    ]
+  },
+  {
+    "clusterId": "CL-buy:backup",
+    "primaryUrl": "/backup/",
+    "intent": "commercial_selection",
+    "count": 6535,
+    "sampleKeywords": [
+      "备用机场",
+      "不限时机场",
+      "暮光加速 暮光·不限时轻量包 价格与周期",
+      "暮光加速 暮光·不限时轻量包 流量额度",
+      "暮光加速 暮光·不限时轻量包 总量是否按月发放"
+    ]
+  },
+  {
+    "clusterId": "CL-buy:monthly",
+    "primaryUrl": "/monthly/",
+    "intent": "pricing_cost",
+    "count": 6519,
+    "sampleKeywords": [
+      "月付机场",
+      "速界 单月试用是否参加长期折扣",
+      "速界 单月试用 价格与周期",
+      "速界 单月试用 流量额度",
+      "速界 单月试用 月价对应多少流量"
+    ]
+  },
+  {
+    "clusterId": "CL-fix:subscription",
+    "primaryUrl": "/fix/subscription/",
+    "intent": "troubleshooting",
+    "count": 6348,
+    "sampleKeywords": [
+      "Clash订阅更新失败",
+      "Clash导入失败",
+      "Clash更新后无法使用",
+      "客户端启动失败",
+      "内核启动失败"
+    ]
+  },
+  {
+    "clusterId": "CL-buy:annual",
+    "primaryUrl": "/annual/",
+    "intent": "pricing_cost",
+    "count": 6057,
+    "sampleKeywords": [
+      "年付机场",
+      "光速云 年付轻量与永久总量",
+      "暮光加速 暮光·年付轻量版 价格与周期",
+      "暮光加速 暮光·年付轻量版 流量额度",
+      "暮光加速 暮光·年付轻量版 折算月均与实际付款区别"
+    ]
+  },
+  {
+    "clusterId": "CL-guide:import",
+    "primaryUrl": "/guides/import/",
+    "intent": "install_tutorial",
+    "count": 5819,
+    "sampleKeywords": [
+      "更新客户端需要重新订阅吗",
+      "不同客户端能共用订阅吗",
+      "光速云 第三方订阅条件",
+      "光速云 订阅期限",
+      "暮光加速 第三方订阅条件"
+    ]
+  },
+  {
+    "clusterId": "CL-platform:multi-device",
+    "primaryUrl": "/platform/multi-device/",
+    "intent": "commercial_selection",
+    "count": 5094,
+    "sampleKeywords": [
+      "设备限制",
+      "并发限制",
+      "多设备机场",
+      "光速云 致敬斯诺克147永久C套餐 设备限制",
+      "光速云 · 轻量B版 设备限制"
+    ]
+  },
+  {
+    "clusterId": "CL-platform:router",
+    "primaryUrl": "/platform/router/",
+    "intent": "compatibility_check",
+    "count": 4190,
+    "sampleKeywords": [
+      "OpenClash",
+      "OpenWrt",
+      "路由器机场客户端",
+      "Roxi 设备名额与路由器",
+      "Roxi 路由器是否计入设备数量"
+    ]
+  },
+  {
+    "clusterId": "CL-platform:ios",
+    "primaryUrl": "/platform/ios/",
+    "intent": "compatibility_check",
+    "count": 4008,
+    "sampleKeywords": [
+      "Shadowrocket",
+      "iPhone机场客户端",
+      "iPad机场客户端",
+      "Shadowrocket 小火箭收费和服务费",
+      "Shadowrocket 和 Stash 怎么选"
+    ]
+  },
+  {
+    "clusterId": "CL-research:compatibility",
+    "primaryUrl": "/brands/invisible/",
+    "intent": "compatibility_check",
+    "count": 3562,
+    "sampleKeywords": [
+      "隐形人 独立带宽能否代表第三方客户端兼容",
+      "版本查 Windows 11 兼容性核对",
+      "版本查 Windows 10 兼容性核对",
+      "版本查 Windows 7旧机 兼容性核对",
+      "版本查 macOS Apple Silicon 兼容性核对"
+    ]
+  },
+  {
+    "clusterId": "CL-platform:macos",
+    "primaryUrl": "/platform/macos/",
+    "intent": "compatibility_check",
+    "count": 3456,
+    "sampleKeywords": [
+      "macOS机场客户端",
+      "Mac机场客户端",
+      "Apple Silicon代理客户端",
+      "Surge 5 和 Surge Mac 怎么选",
+      "Surge Mac 许可期限与更新资格"
+    ]
+  },
+  {
+    "clusterId": "CL-article:sub-formats",
+    "primaryUrl": "/articles/subscription-formats-yaml-json-base64/",
+    "intent": "install_tutorial",
+    "count": 3136,
+    "sampleKeywords": [
+      "机场订阅格式",
+      "订阅格式不兼容",
+      "版本查 Windows 11 订阅格式适配",
+      "版本查 Windows 10 订阅格式适配",
+      "版本查 Windows 7旧机 订阅格式适配"
+    ]
+  },
+  {
+    "clusterId": "CL-platform:linux",
+    "primaryUrl": "/platform/linux/",
+    "intent": "compatibility_check",
+    "count": 2964,
+    "sampleKeywords": [
+      "Linux机场客户端",
+      "v2rayA Linux 服务状态",
+      "版本查 Ubuntu桌面 最低系统要求",
+      "版本查 Ubuntu桌面 CPU架构选择",
+      "版本查 Ubuntu桌面 官方开源渠道"
+    ]
+  },
+  {
+    "clusterId": "CL-platform:legacy",
+    "primaryUrl": "/platform/legacy/",
+    "intent": "compatibility_check",
+    "count": 2876,
+    "sampleKeywords": [
+      "旧系统客户端兼容性",
+      "版本查 安卓旧系统 兼容性核对",
+      "版本查 安卓旧系统 最低系统要求",
+      "版本查 安卓旧系统 CPU架构选择",
+      "版本查 安卓旧系统 官方开源渠道"
+    ]
+  },
+  {
+    "clusterId": "CL-guide:rollback",
+    "primaryUrl": "/guides/rollback/",
+    "intent": "install_tutorial",
+    "count": 2481,
+    "sampleKeywords": [
+      "版本查 Windows 11 配置备份目录",
+      "版本查 Windows 10 配置备份目录",
+      "版本查 Windows 7旧机 配置备份目录",
+      "版本查 macOS Apple Silicon 配置备份目录",
+      "版本查 macOS Intel 配置备份目录"
+    ]
+  },
+  {
+    "clusterId": "CL-buy:pricing",
+    "primaryUrl": "/pricing/",
+    "intent": "pricing_cost",
+    "count": 2452,
+    "sampleKeywords": [
+      "机场价格",
+      "便宜机场",
+      "机场套餐",
+      "光速云 套餐权益差异",
+      "光速云 历史价格变化"
+    ]
+  },
+  {
+    "clusterId": "CL-platform:android",
+    "primaryUrl": "/platform/android/",
+    "intent": "compatibility_check",
+    "count": 2371,
+    "sampleKeywords": [
+      "v2rayNG",
+      "安卓机场客户端",
+      "Android代理客户端",
+      "v2rayN 和 v2rayNG 怎么选",
+      "v2rayNG CPU ABI 和应用包名"
+    ]
+  },
+  {
+    "clusterId": "CL-tool:traffic",
+    "primaryUrl": "/tools/traffic/",
+    "intent": "pricing_cost",
+    "count": 2034,
+    "sampleKeywords": [
+      "流量倍率",
+      "流量重置",
+      "光速云 套餐流量计算",
+      "暮光加速 套餐流量计算",
+      "飞猫云 套餐流量计算"
+    ]
+  },
+  {
+    "clusterId": "CL-platform:windows",
+    "primaryUrl": "/platform/windows/",
+    "intent": "compatibility_check",
+    "count": 1754,
+    "sampleKeywords": [
+      "Windows机场客户端",
+      "Windows 11代理客户端",
+      "Windows 10机场软件",
+      "版本查 Windows 11 最低系统要求",
+      "版本查 Windows 11 CPU架构选择"
+    ]
+  },
+  {
+    "clusterId": "CL-article:mihomo-vs-singbox",
+    "primaryUrl": "/articles/mihomo-vs-sing-box/",
+    "intent": "compatibility_check",
+    "count": 1700,
+    "sampleKeywords": [
+      "机场推荐 新手初次试用 YAML与JSON支持",
+      "机场推荐 学生党低预算 YAML与JSON支持",
+      "机场推荐 长期稳定自用 YAML与JSON支持",
+      "机场推荐 出差低频备用 YAML与JSON支持",
+      "机场推荐 主力故障容灾 YAML与JSON支持"
+    ]
+  },
+  {
+    "clusterId": "CL-guide:install",
+    "primaryUrl": "/guides/install/",
+    "intent": "install_tutorial",
+    "count": 1584,
+    "sampleKeywords": [
+      "Clash Verge Rev下载",
+      "宇宙云 单节点峰值能否预测个人下载速度",
+      "狗狗加速 100Mbps标注能否作为下载实测值",
+      "Clash Verge Rev 安装后界面能开但内核没启动",
+      "v2rayNG 安装提示与现有应用冲突"
+    ]
+  },
+  {
+    "clusterId": "CL-buy:compare",
+    "primaryUrl": "/compare/",
+    "intent": "commercial_selection",
+    "count": 1569,
+    "sampleKeywords": [
+      "机场对比",
+      "光速云 设备数量和在线IP区别",
+      "光速云 · 轻量B版 折算月均与实际付款区别",
+      "光速云 · 轻量B版 与其他档位区别",
+      "光速云 · 极速A版 与其他档位区别"
+    ]
+  },
+  {
+    "clusterId": "CL-tech:changelog",
+    "primaryUrl": "/changelog/",
+    "intent": "version_lookup",
+    "count": 1533,
+    "sampleKeywords": [
+      "软件升级后配置还在吗",
+      "Clash Nyanpasu 升级后本地设置不见了",
+      "Clash Party 升级后覆写没有生效",
+      "版本查 Windows 11 大版本升级影响",
+      "版本查 Windows 10 大版本升级影响"
+    ]
+  },
+  {
+    "clusterId": "CL-fix:timeout",
+    "primaryUrl": "/fix/timeout/",
+    "intent": "troubleshooting",
+    "count": 1329,
+    "sampleKeywords": [
+      "Clash节点全部超时",
+      "机场突然不能用了",
+      "光速云 节点超时排查路径",
+      "暮光加速 节点超时排查路径",
+      "飞猫云 节点超时排查路径"
+    ]
+  },
+  {
+    "clusterId": "CL-article:cfw-migration",
+    "primaryUrl": "/articles/cfw-to-mihomo-singbox-migration/",
+    "intent": "install_tutorial",
+    "count": 1260,
+    "sampleKeywords": [
+      "版本查 Windows 11 停更替代路线",
+      "版本查 Windows 10 停更替代路线",
+      "版本查 Windows 7旧机 停更替代路线",
+      "版本查 macOS Apple Silicon 停更替代路线",
+      "版本查 macOS Intel 停更替代路线"
+    ]
+  },
+  {
+    "clusterId": "CL-tech:versions",
+    "primaryUrl": "/versions/",
+    "intent": "version_lookup",
+    "count": 734,
+    "sampleKeywords": [
+      "Clash版本查询",
+      "Clash历史版本",
+      "版本查 Windows 11 版本查询",
+      "版本查 Windows 11 历史版本归档",
+      "版本查 Windows 10 版本查询"
+    ]
+  },
+  {
+    "clusterId": "CL-buy:reviews",
+    "primaryUrl": "/reviews/",
+    "intent": "commercial_selection",
+    "count": 425,
+    "sampleKeywords": [
+      "机场评测",
+      "机场评测 新手初次试用 选购指南",
+      "机场评测 新手初次试用 客观筛选",
+      "机场评测 新手初次试用 条款核验",
+      "机场评测 新手初次试用 避坑清单"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-060",
+    "primaryUrl": "/brands/jc-060/",
+    "intent": "brand_lookup",
+    "count": 398,
+    "sampleKeywords": [
+      "JustMySocks 美元报价与地区线路",
+      "JustMySocks 同一流量的地区报价为何不能合并",
+      "JustMySocks 付款周期和刷新周期",
+      "JustMySocks 资料更新时间",
+      "JustMySocks 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-068",
+    "primaryUrl": "/brands/jc-068/",
+    "intent": "brand_lookup",
+    "count": 321,
+    "sampleKeywords": [
+      "次元链接 Cylink 全期一次发放",
+      "次元链接 Cylink 季付总量能否当成每月额度",
+      "次元链接 Cylink 付款周期和刷新周期",
+      "次元链接 Cylink 资料更新时间",
+      "次元链接 Cylink 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-063",
+    "primaryUrl": "/brands/jc-063/",
+    "intent": "brand_lookup",
+    "count": 262,
+    "sampleKeywords": [
+      "果粒橙 直连中转与团队",
+      "果粒橙 同为TB额度是否代表相同的线路",
+      "果粒橙 付款周期和刷新周期",
+      "果粒橙 资料更新时间",
+      "果粒橙 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-070",
+    "primaryUrl": "/brands/jc-070/",
+    "intent": "brand_lookup",
+    "count": 261,
+    "sampleKeywords": [
+      "FastLink 附加流量包能否独立使用",
+      "FastLink 付款周期和刷新周期",
+      "FastLink 资料更新时间",
+      "FastLink 每期实际支出",
+      "FastLink 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-030",
+    "primaryUrl": "/brands/huanqiuti/",
+    "intent": "brand_lookup",
+    "count": 238,
+    "sampleKeywords": [
+      "环球梯 重置费与额度冲突",
+      "环球梯 哪些档位应先核对流量标注",
+      "环球梯 付款周期和刷新周期",
+      "环球梯 资料更新时间",
+      "环球梯 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-032",
+    "primaryUrl": "/brands/lingdongcloud/",
+    "intent": "brand_lookup",
+    "count": 232,
+    "sampleKeywords": [
+      "灵动云 线路优先级与实测",
+      "灵动云 较高优先级能否证明高峰更快",
+      "灵动云 付款周期和刷新周期",
+      "灵动云 资料更新时间",
+      "灵动云 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-076",
+    "primaryUrl": "/brands/jc-076/",
+    "intent": "brand_lookup",
+    "count": 228,
+    "sampleKeywords": [
+      "Infiniport GiB周期与无限符号",
+      "Infiniport 名称含无穷符号是否等于无限流量",
+      "Infiniport 付款周期和刷新周期",
+      "Infiniport 资料更新时间",
+      "Infiniport 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-026",
+    "primaryUrl": "/brands/shandianshu/",
+    "intent": "brand_lookup",
+    "count": 218,
+    "sampleKeywords": [
+      "闪电鼠 带宽与公网IP",
+      "闪电鼠 独享带宽是否同时包含独享公网IP",
+      "闪电鼠 付款周期和刷新周期",
+      "闪电鼠 资料更新时间",
+      "闪电鼠 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-005",
+    "primaryUrl": "/brands/dalaoyun/",
+    "intent": "brand_lookup",
+    "count": 216,
+    "sampleKeywords": [
+      "大佬云 月用量超过60GB时要核对哪些档位",
+      "大佬云 付款周期和刷新周期",
+      "大佬云 资料更新时间",
+      "大佬云 每期实际支出",
+      "大佬云 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-033",
+    "primaryUrl": "/brands/wavenet/",
+    "intent": "brand_lookup",
+    "count": 215,
+    "sampleKeywords": [
+      "浪网（WaveNet） 小流量包还有哪些条件不明确",
+      "浪网（WaveNet） 付款周期和刷新周期",
+      "浪网（WaveNet） 资料更新时间",
+      "浪网（WaveNet） 每期实际支出",
+      "浪网（WaveNet） 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-045",
+    "primaryUrl": "/brands/jc-045/",
+    "intent": "brand_lookup",
+    "count": 210,
+    "sampleKeywords": [
+      "Riolu 精灵学院 周期与整包流量",
+      "Riolu 精灵学院 付款周期和刷新周期",
+      "Riolu 精灵学院 资料更新时间",
+      "Riolu 精灵学院 每期实际支出",
+      "Riolu 精灵学院 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-028",
+    "primaryUrl": "/brands/liulianyun/",
+    "intent": "brand_lookup",
+    "count": 203,
+    "sampleKeywords": [
+      "榴莲云 四种周期与月额度",
+      "榴莲云 延长付费周期是否增加每月额度",
+      "榴莲云 付款周期和刷新周期",
+      "榴莲云 资料更新时间",
+      "榴莲云 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-036",
+    "primaryUrl": "/brands/jc-036/",
+    "intent": "brand_lookup",
+    "count": 195,
+    "sampleKeywords": [
+      "良心云 团队版与个人容量",
+      "良心云 容量相同是否代表设备条件相同",
+      "良心云 付款周期和刷新周期",
+      "良心云 资料更新时间",
+      "良心云 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-059",
+    "primaryUrl": "/brands/jc-059/",
+    "intent": "brand_lookup",
+    "count": 194,
+    "sampleKeywords": [
+      "BigME 大米机场 同名Super档",
+      "BigME 大米机场 Super名称相同是否代表周期相同",
+      "BigME 大米机场 付款周期和刷新周期",
+      "BigME 大米机场 资料更新时间",
+      "BigME 大米机场 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-077",
+    "primaryUrl": "/brands/jc-077/",
+    "intent": "brand_lookup",
+    "count": 194,
+    "sampleKeywords": [
+      "泡泡狗 限时价与一次到账",
+      "泡泡狗 活动价到期后如何保留历史",
+      "泡泡狗 付款周期和刷新周期",
+      "泡泡狗 资料更新时间",
+      "泡泡狗 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-035",
+    "primaryUrl": "/brands/jc-035/",
+    "intent": "brand_lookup",
+    "count": 193,
+    "sampleKeywords": [
+      "魔戒 2GB量包用完后是否按月补充",
+      "魔戒 付款周期和刷新周期",
+      "魔戒 资料更新时间",
+      "魔戒 每期实际支出",
+      "魔戒 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-064",
+    "primaryUrl": "/brands/jc-064/",
+    "intent": "brand_lookup",
+    "count": 193,
+    "sampleKeywords": [
+      "CyberGuard（CG 加速器） 月均成本能否表示首次支付",
+      "CyberGuard（CG 加速器） 付款周期和刷新周期",
+      "CyberGuard（CG 加速器） 资料更新时间",
+      "CyberGuard（CG 加速器） 每期实际支出",
+      "CyberGuard（CG 加速器） 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-025",
+    "primaryUrl": "/brands/globalcloud/",
+    "intent": "brand_lookup",
+    "count": 187,
+    "sampleKeywords": [
+      "全球云 轻量档两种额度",
+      "全球云 59GB和60GB应该怎样记录",
+      "全球云 付款周期和刷新周期",
+      "全球云 资料更新时间",
+      "全球云 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-031",
+    "primaryUrl": "/brands/tiziyun/",
+    "intent": "brand_lookup",
+    "count": 187,
+    "sampleKeywords": [
+      "梯子云 中转与企业专线",
+      "梯子云 专属公网IP交付条件应核对什么",
+      "梯子云 付款周期和刷新周期",
+      "梯子云 资料更新时间",
+      "梯子云 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-010",
+    "primaryUrl": "/brands/u1s1/",
+    "intent": "brand_lookup",
+    "count": 183,
+    "sampleKeywords": [
+      "U1s1 线路标签相似时还要核对什么",
+      "U1s1 付款周期和刷新周期",
+      "U1s1 资料更新时间",
+      "U1s1 每期实际支出",
+      "U1s1 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-017",
+    "primaryUrl": "/brands/worryfree/",
+    "intent": "brand_lookup",
+    "count": 181,
+    "sampleKeywords": [
+      "无忧链接 差价链接能否算入普通档位",
+      "无忧链接 付款周期和刷新周期",
+      "无忧链接 资料更新时间",
+      "无忧链接 每期实际支出",
+      "无忧链接 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-037",
+    "primaryUrl": "/brands/jc-037/",
+    "intent": "brand_lookup",
+    "count": 177,
+    "sampleKeywords": [
+      "SakuraCat 基础与进阶节点",
+      "SakuraCat 同容量方案能否共用全部节点",
+      "SakuraCat 付款周期和刷新周期",
+      "SakuraCat 资料更新时间",
+      "SakuraCat 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-046",
+    "primaryUrl": "/brands/jc-046/",
+    "intent": "brand_lookup",
+    "count": 176,
+    "sampleKeywords": [
+      "丛雨云 30天92天与365天",
+      "丛雨云 付款周期和刷新周期",
+      "丛雨云 资料更新时间",
+      "丛雨云 每期实际支出",
+      "丛雨云 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-058",
+    "primaryUrl": "/brands/jc-058/",
+    "intent": "brand_lookup",
+    "count": 176,
+    "sampleKeywords": [
+      "雨燕云 同容量不同结算",
+      "雨燕云 一次性包与周期包为何要分表",
+      "雨燕云 付款周期和刷新周期",
+      "雨燕云 资料更新时间",
+      "雨燕云 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-079",
+    "primaryUrl": "/brands/jc-079/",
+    "intent": "brand_lookup",
+    "count": 176,
+    "sampleKeywords": [
+      "飞机云 长周期报价复算",
+      "飞机云 付款周期和刷新周期",
+      "飞机云 资料更新时间",
+      "飞机云 每期实际支出",
+      "飞机云 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-049",
+    "primaryUrl": "/brands/jc-049/",
+    "intent": "brand_lookup",
+    "count": 175,
+    "sampleKeywords": [
+      "MESL Cloud 不同容量起付周期",
+      "MESL Cloud 50GB档和其他容量如何统一展示",
+      "MESL Cloud 付款周期和刷新周期",
+      "MESL Cloud 资料更新时间",
+      "MESL Cloud 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-075",
+    "primaryUrl": "/brands/jc-075/",
+    "intent": "brand_lookup",
+    "count": 175,
+    "sampleKeywords": [
+      "悠兔 付款周期和刷新周期",
+      "悠兔 资料更新时间",
+      "悠兔 每期实际支出",
+      "悠兔 服务条款核查",
+      "悠兔 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-044",
+    "primaryUrl": "/brands/jc-044/",
+    "intent": "brand_lookup",
+    "count": 174,
+    "sampleKeywords": [
+      "夜煞云 Night Furyx 最低月均值是否能按月支付",
+      "夜煞云 Night Furyx 付款周期和刷新周期",
+      "夜煞云 Night Furyx 资料更新时间",
+      "夜煞云 Night Furyx 每期实际支出",
+      "夜煞云 Night Furyx 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-002",
+    "primaryUrl": "/brands/twilight/",
+    "intent": "brand_lookup",
+    "count": 171,
+    "sampleKeywords": [
+      "暮光加速 定制带宽与整包额度",
+      "暮光加速 为什么独享节点不适合只看每GB成本",
+      "暮光加速 付款周期和刷新周期",
+      "暮光加速 资料更新时间",
+      "暮光加速 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-012",
+    "primaryUrl": "/brands/guangnianti/",
+    "intent": "brand_lookup",
+    "count": 171,
+    "sampleKeywords": [
+      "光年梯 同价89元的两种账期",
+      "光年梯 付款周期和刷新周期",
+      "光年梯 资料更新时间",
+      "光年梯 每期实际支出",
+      "光年梯 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-009",
+    "primaryUrl": "/brands/invisible/",
+    "intent": "brand_lookup",
+    "count": 170,
+    "sampleKeywords": [
+      "隐形人 常规流量与定制带宽",
+      "隐形人 付款周期和刷新周期",
+      "隐形人 资料更新时间",
+      "隐形人 每期实际支出",
+      "隐形人 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-022",
+    "primaryUrl": "/brands/sogoyun/",
+    "intent": "brand_lookup",
+    "count": 170,
+    "sampleKeywords": [
+      "SOGO云 同额度专线权益",
+      "SOGO云 基础与顶级专线同为150GB还差什么",
+      "SOGO云 付款周期和刷新周期",
+      "SOGO云 资料更新时间",
+      "SOGO云 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-003",
+    "primaryUrl": "/brands/flycat/",
+    "intent": "brand_lookup",
+    "count": 168,
+    "sampleKeywords": [
+      "飞猫云 学生版与手动重置",
+      "飞猫云 学生版和一次性包如何分别计量",
+      "飞猫云 付款周期和刷新周期",
+      "飞猫云 资料更新时间",
+      "飞猫云 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-006",
+    "primaryUrl": "/brands/xingdaomeng/",
+    "intent": "brand_lookup",
+    "count": 168,
+    "sampleKeywords": [
+      "星岛梦 30天刷新与手动重置",
+      "星岛梦 付款周期和刷新周期",
+      "星岛梦 资料更新时间",
+      "星岛梦 每期实际支出",
+      "星岛梦 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-021",
+    "primaryUrl": "/brands/yifanyun/",
+    "intent": "brand_lookup",
+    "count": 165,
+    "sampleKeywords": [
+      "一翻云 两种季付报价能否直接取较低值",
+      "一翻云 付款周期和刷新周期",
+      "一翻云 资料更新时间",
+      "一翻云 每期实际支出",
+      "一翻云 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-001",
+    "primaryUrl": "/brands/guangsuyun/",
+    "intent": "brand_lookup",
+    "count": 163,
+    "sampleKeywords": [
+      "光速云 99元轻量版和147元总量包如何区分",
+      "光速云 付款周期和刷新周期",
+      "光速云 资料更新时间",
+      "光速云 每期实际支出",
+      "光速云 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-061",
+    "primaryUrl": "/brands/jc-061/",
+    "intent": "brand_lookup",
+    "count": 159,
+    "sampleKeywords": [
+      "TaiShan Net 十个月标价与全年合同",
+      "TaiShan Net 付款周期和刷新周期",
+      "TaiShan Net 资料更新时间",
+      "TaiShan Net 每期实际支出",
+      "TaiShan Net 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-023",
+    "primaryUrl": "/brands/kexinyun/",
+    "intent": "brand_lookup",
+    "count": 155,
+    "sampleKeywords": [
+      "可信云 旗舰额度冲突",
+      "可信云 旗舰版两种流量标注如何处理",
+      "可信云 付款周期和刷新周期",
+      "可信云 资料更新时间",
+      "可信云 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-008",
+    "primaryUrl": "/brands/speedworld/",
+    "intent": "brand_lookup",
+    "count": 154,
+    "sampleKeywords": [
+      "速界 付款周期和刷新周期",
+      "速界 资料更新时间",
+      "速界 每期实际支出",
+      "速界 服务条款核查",
+      "速界 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-051",
+    "primaryUrl": "/brands/jc-051/",
+    "intent": "brand_lookup",
+    "count": 154,
+    "sampleKeywords": [
+      "大哥云 付款周期和刷新周期",
+      "大哥云 资料更新时间",
+      "大哥云 每期实际支出",
+      "大哥云 服务条款核查",
+      "大哥云 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-027",
+    "primaryUrl": "/brands/yunjiexian/",
+    "intent": "brand_lookup",
+    "count": 153,
+    "sampleKeywords": [
+      "云界线 首单与后续成本",
+      "云界线 为什么不能把首单价乘以十二",
+      "云界线 付款周期和刷新周期",
+      "云界线 资料更新时间",
+      "云界线 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-024",
+    "primaryUrl": "/brands/flashleap/",
+    "intent": "brand_lookup",
+    "count": 150,
+    "sampleKeywords": [
+      "闪跃 优惠适用档位",
+      "闪跃 付款周期和刷新周期",
+      "闪跃 资料更新时间",
+      "闪跃 每期实际支出",
+      "闪跃 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-029",
+    "primaryUrl": "/brands/shenxing/",
+    "intent": "brand_lookup",
+    "count": 150,
+    "sampleKeywords": [
+      "神行加速 付款周期和刷新周期",
+      "神行加速 资料更新时间",
+      "神行加速 每期实际支出",
+      "神行加速 服务条款核查",
+      "神行加速 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-004",
+    "primaryUrl": "/brands/breezenet/",
+    "intent": "brand_lookup",
+    "count": 149,
+    "sampleKeywords": [
+      "微风网络 相近首付与不同周期",
+      "微风网络 付款周期和刷新周期",
+      "微风网络 资料更新时间",
+      "微风网络 每期实际支出",
+      "微风网络 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-011",
+    "primaryUrl": "/brands/weitu/",
+    "intent": "brand_lookup",
+    "count": 149,
+    "sampleKeywords": [
+      "唯兔云 付款周期和刷新周期",
+      "唯兔云 资料更新时间",
+      "唯兔云 每期实际支出",
+      "唯兔云 服务条款核查",
+      "唯兔云 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-018",
+    "primaryUrl": "/brands/firefly/",
+    "intent": "brand_lookup",
+    "count": 149,
+    "sampleKeywords": [
+      "Firefly 付款周期和刷新周期",
+      "Firefly 资料更新时间",
+      "Firefly 每期实际支出",
+      "Firefly 服务条款核查",
+      "Firefly 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-019",
+    "primaryUrl": "/brands/yuzoucloud/",
+    "intent": "brand_lookup",
+    "count": 149,
+    "sampleKeywords": [
+      "宇宙云 付款周期和刷新周期",
+      "宇宙云 资料更新时间",
+      "宇宙云 每期实际支出",
+      "宇宙云 服务条款核查",
+      "宇宙云 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-034",
+    "primaryUrl": "/brands/edgenova/",
+    "intent": "brand_lookup",
+    "count": 148,
+    "sampleKeywords": [
+      "边缘节点 历史报价与在售状态",
+      "边缘节点 付款周期和刷新周期",
+      "边缘节点 资料更新时间",
+      "边缘节点 每期实际支出",
+      "边缘节点 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-042",
+    "primaryUrl": "/brands/jc-042/",
+    "intent": "brand_lookup",
+    "count": 143,
+    "sampleKeywords": [
+      "一分机场 日限与月总量",
+      "一分机场 月额度未耗尽时还会受日限影响吗",
+      "一分机场 付款周期和刷新周期",
+      "一分机场 资料更新时间",
+      "一分机场 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-054",
+    "primaryUrl": "/brands/jc-054/",
+    "intent": "brand_lookup",
+    "count": 143,
+    "sampleKeywords": [
+      "LiltPupu 千速喵 国内海外方案与设备说明",
+      "LiltPupu 千速喵 地区不同的权益可以合并吗",
+      "LiltPupu 千速喵 付款周期和刷新周期",
+      "LiltPupu 千速喵 资料更新时间",
+      "LiltPupu 千速喵 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-057",
+    "primaryUrl": "/brands/jc-057/",
+    "intent": "brand_lookup",
+    "count": 142,
+    "sampleKeywords": [
+      "小鲤鱼 多周期报价与手续费",
+      "小鲤鱼 付款周期和刷新周期",
+      "小鲤鱼 资料更新时间",
+      "小鲤鱼 每期实际支出",
+      "小鲤鱼 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-072",
+    "primaryUrl": "/brands/jc-072/",
+    "intent": "brand_lookup",
+    "count": 142,
+    "sampleKeywords": [
+      "狗狗加速 标称限速与团队权益",
+      "狗狗加速 付款周期和刷新周期",
+      "狗狗加速 资料更新时间",
+      "狗狗加速 每期实际支出",
+      "狗狗加速 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-078",
+    "primaryUrl": "/brands/jc-078/",
+    "intent": "brand_lookup",
+    "count": 142,
+    "sampleKeywords": [
+      "FATCAT 肥猫云 小包与企业档",
+      "FATCAT 肥猫云 付款周期和刷新周期",
+      "FATCAT 肥猫云 资料更新时间",
+      "FATCAT 肥猫云 每期实际支出",
+      "FATCAT 肥猫云 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-041",
+    "primaryUrl": "/brands/jc-041/",
+    "intent": "brand_lookup",
+    "count": 141,
+    "sampleKeywords": [
+      "COCODUCK 小黄鸭 77GB是全年总量还是每月发放",
+      "COCODUCK 小黄鸭 付款周期和刷新周期",
+      "COCODUCK 小黄鸭 资料更新时间",
+      "COCODUCK 小黄鸭 每期实际支出",
+      "COCODUCK 小黄鸭 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-067",
+    "primaryUrl": "/brands/jc-067/",
+    "intent": "brand_lookup",
+    "count": 141,
+    "sampleKeywords": [
+      "TAG Special年包与常规包",
+      "TAG 付款周期和刷新周期",
+      "TAG 资料更新时间",
+      "TAG 每期实际支出",
+      "TAG 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-050",
+    "primaryUrl": "/brands/jc-050/",
+    "intent": "brand_lookup",
+    "count": 140,
+    "sampleKeywords": [
+      "XFLTD 养鸡场 付款周期和刷新周期",
+      "XFLTD 养鸡场 资料更新时间",
+      "XFLTD 养鸡场 每期实际支出",
+      "XFLTD 养鸡场 服务条款核查",
+      "XFLTD 养鸡场 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-069",
+    "primaryUrl": "/brands/jc-069/",
+    "intent": "brand_lookup",
+    "count": 140,
+    "sampleKeywords": [
+      "青云梯 付款周期和刷新周期",
+      "青云梯 资料更新时间",
+      "青云梯 每期实际支出",
+      "青云梯 服务条款核查",
+      "青云梯 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-071",
+    "primaryUrl": "/brands/jc-071/",
+    "intent": "brand_lookup",
+    "count": 140,
+    "sampleKeywords": [
+      "AmyTelecom 不同档位起付周期",
+      "AmyTelecom Gold与其他档的起付周期是否相同",
+      "AmyTelecom 付款周期和刷新周期",
+      "AmyTelecom 资料更新时间",
+      "AmyTelecom 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-040",
+    "primaryUrl": "/brands/jc-040/",
+    "intent": "brand_lookup",
+    "count": 139,
+    "sampleKeywords": [
+      "飞鸟云 近似名称的资料为何要分开保存",
+      "飞鸟云 付款周期和刷新周期",
+      "飞鸟云 资料更新时间",
+      "飞鸟云 每期实际支出",
+      "飞鸟云 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-014",
+    "primaryUrl": "/brands/ermaoyun/",
+    "intent": "brand_lookup",
+    "count": 137,
+    "sampleKeywords": [
+      "二猫云 运营年份与30天刷新",
+      "二猫云 开业年份为何要保留两种记录",
+      "二猫云 付款周期和刷新周期",
+      "二猫云 资料更新时间",
+      "二猫云 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-020",
+    "primaryUrl": "/brands/civetnet/",
+    "intent": "brand_lookup",
+    "count": 132,
+    "sampleKeywords": [
+      "灵猫网络 同流量跨周期",
+      "灵猫网络 150GB与300GB方案如何按账期分组",
+      "灵猫网络 付款周期和刷新周期",
+      "灵猫网络 资料更新时间",
+      "灵猫网络 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-043",
+    "primaryUrl": "/brands/jc-043/",
+    "intent": "brand_lookup",
+    "count": 126,
+    "sampleKeywords": [
+      "Mitce 美元计价与工作空间",
+      "Mitce 一个工作空间内各节点如何共用额度",
+      "Mitce 付款周期和刷新周期",
+      "Mitce 资料更新时间",
+      "Mitce 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-073",
+    "primaryUrl": "/brands/jc-073/",
+    "intent": "brand_lookup",
+    "count": 126,
+    "sampleKeywords": [
+      "FlowerCloud GiB与GB换算",
+      "FlowerCloud 150GiB是否等于150GB",
+      "FlowerCloud 付款周期和刷新周期",
+      "FlowerCloud 资料更新时间",
+      "FlowerCloud 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-039",
+    "primaryUrl": "/brands/jc-039/",
+    "intent": "brand_lookup",
+    "count": 125,
+    "sampleKeywords": [
+      "GLaDOS 个人与团队档的在线条件如何核对",
+      "GLaDOS 付款周期和刷新周期",
+      "GLaDOS 资料更新时间",
+      "GLaDOS 每期实际支出",
+      "GLaDOS 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-062",
+    "primaryUrl": "/brands/jc-062/",
+    "intent": "brand_lookup",
+    "count": 125,
+    "sampleKeywords": [
+      "WgetCloud 90天付款与30天分配",
+      "WgetCloud 付款周期和刷新周期",
+      "WgetCloud 资料更新时间",
+      "WgetCloud 每期实际支出",
+      "WgetCloud 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-052",
+    "primaryUrl": "/brands/jc-052/",
+    "intent": "brand_lookup",
+    "count": 122,
+    "sampleKeywords": [
+      "Bitz+Net 入口与区域权限",
+      "Bitz+Net 付款周期和刷新周期",
+      "Bitz+Net 资料更新时间",
+      "Bitz+Net 每期实际支出",
+      "Bitz+Net 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-015",
+    "primaryUrl": "/brands/roxi/",
+    "intent": "brand_lookup",
+    "count": 112,
+    "sampleKeywords": [
+      "Roxi 付款周期和刷新周期",
+      "Roxi 资料更新时间",
+      "Roxi 每期实际支出",
+      "Roxi 服务条款核查",
+      "Roxi 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-016",
+    "primaryUrl": "/brands/xiaoming-cloud/",
+    "intent": "brand_lookup",
+    "count": 112,
+    "sampleKeywords": [
+      "小明Cloud 365天额度能否当作每月额度",
+      "小明Cloud 付款周期和刷新周期",
+      "小明Cloud 资料更新时间",
+      "小明Cloud 每期实际支出",
+      "小明Cloud 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-038",
+    "primaryUrl": "/brands/jc-038/",
+    "intent": "brand_lookup",
+    "count": 109,
+    "sampleKeywords": [
+      "iKuuu 单日与30天额度",
+      "iKuuu 一天的额度能否连续按月累加",
+      "iKuuu 付款周期和刷新周期",
+      "iKuuu 资料更新时间",
+      "iKuuu 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-066",
+    "primaryUrl": "/brands/jc-066/",
+    "intent": "brand_lookup",
+    "count": 108,
+    "sampleKeywords": [
+      "Nexitally 奶昔 186天和372天分别覆盖几个31天周期",
+      "Nexitally 奶昔 付款周期和刷新周期",
+      "Nexitally 奶昔 资料更新时间",
+      "Nexitally 奶昔 每期实际支出",
+      "Nexitally 奶昔 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-074",
+    "primaryUrl": "/brands/jc-074/",
+    "intent": "brand_lookup",
+    "count": 108,
+    "sampleKeywords": [
+      "SSRDOG 轻量与标准的速率",
+      "SSRDOG 付款周期和刷新周期",
+      "SSRDOG 资料更新时间",
+      "SSRDOG 每期实际支出",
+      "SSRDOG 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-047",
+    "primaryUrl": "/brands/jc-047/",
+    "intent": "brand_lookup",
+    "count": 107,
+    "sampleKeywords": [
+      "FSCloud 付款周期和刷新周期",
+      "FSCloud 资料更新时间",
+      "FSCloud 每期实际支出",
+      "FSCloud 服务条款核查",
+      "FSCloud 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-007",
+    "primaryUrl": "/brands/jilianyun/",
+    "intent": "brand_lookup",
+    "count": 85,
+    "sampleKeywords": [
+      "极连云 卡片与详情差异",
+      "极连云 付款周期和刷新周期",
+      "极连云 资料更新时间",
+      "极连云 每期实际支出",
+      "极连云 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-013",
+    "primaryUrl": "/brands/kuaili/",
+    "intent": "brand_lookup",
+    "count": 82,
+    "sampleKeywords": [
+      "快狸 付款周期和刷新周期",
+      "快狸 资料更新时间",
+      "快狸 每期实际支出",
+      "快狸 服务条款核查",
+      "快狸 支持哪些操作系统"
+    ]
+  },
+  {
+    "clusterId": "CL-tool:version-diff",
+    "primaryUrl": "/tools/version-diff/",
+    "intent": "version_lookup",
+    "count": 79,
+    "sampleKeywords": [
+      "Clash Verge Rev版本区别",
+      "客户端版本对比",
+      "Clash Verge Rev 版本区别对比 新手入门",
+      "Clash Verge Rev 版本区别对比 进阶配置",
+      "v2rayN 版本区别对比 新手入门"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-053",
+    "primaryUrl": "/brands/jc-053/",
+    "intent": "brand_lookup",
+    "count": 75,
+    "sampleKeywords": [
+      "CokeCloud 同名服务与单档证据",
+      "CokeCloud 只有一档有明确依据时能否推断其他档位",
+      "CokeCloud 付款周期和刷新周期",
+      "CokeCloud 资料更新时间",
+      "CokeCloud 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-055",
+    "primaryUrl": "/brands/jc-055/",
+    "intent": "brand_lookup",
+    "count": 75,
+    "sampleKeywords": [
+      "YkkCloud 零元显示与资格",
+      "YkkCloud 零元展示能否证明可免费使用",
+      "YkkCloud 付款周期和刷新周期",
+      "YkkCloud 资料更新时间",
+      "YkkCloud 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-056",
+    "primaryUrl": "/brands/jc-056/",
+    "intent": "brand_lookup",
+    "count": 75,
+    "sampleKeywords": [
+      "CatNet 同名风险与设备上限",
+      "CatNet 三档相同设备数能否推断运营状态",
+      "CatNet 付款周期和刷新周期",
+      "CatNet 资料更新时间",
+      "CatNet 每期实际支出"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-048",
+    "primaryUrl": "/brands/jc-048/",
+    "intent": "brand_lookup",
+    "count": 74,
+    "sampleKeywords": [
+      "一元机场 品牌名能否作为实际月价证据",
+      "一元机场 付款周期和刷新周期",
+      "一元机场 资料更新时间",
+      "一元机场 每期实际支出",
+      "一元机场 服务条款核查"
+    ]
+  },
+  {
+    "clusterId": "CL-brand:JC-065",
+    "primaryUrl": "/brands/jc-065/",
+    "intent": "brand_lookup",
+    "count": 73,
+    "sampleKeywords": [
+      "一枝红杏 付款周期和刷新周期",
+      "一枝红杏 资料更新时间",
+      "一枝红杏 每期实际支出",
+      "一枝红杏 服务条款核查",
+      "一枝红杏 支持哪些操作系统"
+    ]
+  }
+]

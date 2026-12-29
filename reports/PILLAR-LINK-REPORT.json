@@ -1,0 +1,201 @@
+{
+  "generatedAt": "2026-12-29",
+  "pillarRoute": "/research/client-compatibility/",
+  "inboundUniquePagesCount": 27,
+  "outboundUniquePagesCount": 46,
+  "shortestClicksFromHome": 1,
+  "topics24Coverage": [
+    {
+      "topicId": "A01",
+      "name": "机场推荐",
+      "route": "/recommend/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "A02",
+      "name": "机场评测",
+      "route": "/reviews/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "A03",
+      "name": "机场对比",
+      "route": "/compare/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "A04",
+      "name": "机场价格",
+      "route": "/pricing/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "A05",
+      "name": "月付机场",
+      "route": "/monthly/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "A06",
+      "name": "年付机场",
+      "route": "/annual/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "A07",
+      "name": "备用机场",
+      "route": "/backup/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "A08",
+      "name": "选购依据",
+      "route": "/methodology/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "B01",
+      "name": "Windows版",
+      "route": "/platform/windows/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "B02",
+      "name": "macOS版",
+      "route": "/platform/macos/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "B03",
+      "name": "安卓版",
+      "route": "/platform/android/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "B04",
+      "name": "iOS版",
+      "route": "/platform/ios/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "B05",
+      "name": "Linux版",
+      "route": "/platform/linux/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "B06",
+      "name": "路由器",
+      "route": "/platform/router/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "B07",
+      "name": "多设备",
+      "route": "/platform/multi-device/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "B08",
+      "name": "旧系统",
+      "route": "/platform/legacy/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "C01",
+      "name": "版本查询",
+      "route": "/versions/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "C02",
+      "name": "内核关系",
+      "route": "/kernels/",
+      "linksToPillar": true,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "C03",
+      "name": "升级记录",
+      "route": "/changelog/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "C04",
+      "name": "安装教程",
+      "route": "/guides/install/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "C05",
+      "name": "订阅导入",
+      "route": "/guides/import/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "C06",
+      "name": "订阅失败",
+      "route": "/fix/subscription/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "C07",
+      "name": "节点超时",
+      "route": "/fix/timeout/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    },
+    {
+      "topicId": "C08",
+      "name": "回退指南",
+      "route": "/guides/rollback/",
+      "linksToPillar": false,
+      "linkedFromPillar": true,
+      "shortestClicksFromHome": 1
+    }
+  ]
+}

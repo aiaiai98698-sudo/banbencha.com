@@ -1,0 +1,66 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../../components/TopicPageShell.astro';
+import { TOPIC_MATRIX_24 } from '../../lib/topic-registry';
+
+export function getStaticPaths() {
+  const specs = [
+    {
+      slug: 'subscription',
+      topicId: 'C06',
+      file: 'fix-subscription.md',
+      title: 'Clash 与代理订阅更新失败排障：6 步分支定位法 - 版本查',
+      h1: '订阅导入与更新失败分支诊断指南',
+      lead: '按「报错症状 → 账户与套餐状态 → 本地网络与代理回环 → 格式与 User-Agent 匹配 → 客户端/内核版本 → 上游服务状态」六步快速定位。',
+      answerFirst: '遇到订阅更新失败或导入报错，切勿反复盲目重装客户端：先在直连与代理切换下观察 HTTP 状态码（401/403 多为订阅重置或套餐到期，SSL/超时多为本地代理环路或域名拦截，YAML/JSON 语法报错多为格式与内核版本不匹配）。',
+      faq: [
+        { question: '更新客户端后必须重新复制机场订阅链接吗？', answer: '通常不需要，但跨大版本或更换不同客户端生态（如从 Clash 换到 sing-box）时，需确认原订阅链接是否输出目标内核兼容的格式。' },
+        { question: '提示 YAML 解析错误或 unknown field 应该查哪里？', answer: '优先核对客户端内置内核版本是否过旧（如旧版 Clash 遇到 Hysteria 2 字段），以及是否开启了损坏的自定义覆写脚本。' },
+      ],
+    },
+    {
+      slug: 'timeout',
+      topicId: 'C07',
+      file: 'fix-timeout.md',
+      title: 'Clash 节点全部超时排查：区分单个、部分与全部失联 - 版本查',
+      h1: '节点超时分级排查与诊断路径',
+      lead: '明确区分「单节点超时」「部分地区超时」与「全部节点超时」三种不同排障分支；单次连接异常绝不能直接推断服务商停运。',
+      answerFirst: '节点全部超时最常见的前三项本地根因是：系统时间与标准时间偏差超过 90 秒（导致 VMess/TLS 握手失败）、旧版订阅地址已过期未更新、以及本地 TUN/系统代理/杀毒防火墙冲突。请先排查本地环境，切忌凭单次测速超时推断机场跑路。',
+      faq: [
+        { question: '测速显示全部 Timeout 但网页却能勉强打开，是什么原因？', answer: '部分测速接口（如 gstatic generate_204）可能被本地 DNS 或中间链路干扰，导致延迟测试超时但实际 TCP 节点转发仍可工作，应切换测速地址并检查日志中的真实握手错误。' },
+        { question: '所有节点突然全部超时，是不是意味着这家机场已经停运了？', answer: '不能据此直接推断。单次或短时段全部超时可能源于套餐流量耗尽、订阅 Token 刷新、本地运营商路由抖动或本机系统时钟偏差，须先核对后台账户状态与官方通告。' },
+      ],
+    },
+  ];
+  return specs.map((spec) => ({
+    params: { slug: spec.slug },
+    props: { spec, topic: TOPIC_MATRIX_24.find((t) => t.topicId === spec.topicId)! },
+  }));
+}
+
+const { spec, topic } = Astro.props;
+const markdownBody = fs.readFileSync(path.resolve(`src/content/topics-deep/${spec.file}`), 'utf-8');
+---
+
+<TopicPageShell
+  title={spec.title}
+  description={spec.lead}
+  canonicalPath={topic.canonicalPath}
+  h1={spec.h1}
+  lead={spec.lead}
+  depthBadge={`${topic.depth} 故障排查`}
+  topicId={topic.topicId}
+  pageType="TechArticle"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '故障排障', href: '/guides/import/' }, { label: topic.name }]}
+  answerFirst={spec.answerFirst}
+  markdownBody={markdownBody}
+  faqItems={spec.faq}
+  relatedLinks={[
+    { label: '版本兼容性查询器', href: '/tools/compatibility/' },
+    { label: '订阅导入与格式差异', href: '/guides/import/' },
+    { label: '客户端安全回退指南', href: '/guides/rollback/' },
+    { label: '客户端与内核关系', href: '/kernels/' },
+    { label: '备用机场与防共因故障', href: '/backup/' },
+  ]}
+/>

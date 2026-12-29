@@ -1,0 +1,246 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS, PLANS } from '../lib/site-data';
+
+const compareData = BRANDS.map((b) => {
+  const bPlans = PLANS.filter((p) => p.brandId === b.brandId && !p.hasConflict && !p.isHistorical && !p.isCustom);
+  const offers = bPlans.flatMap((p) => p.offers);
+  const cnyMonth = offers.filter((o) => o.trueMonthlyEligible && o.currency === 'CNY' && o.amount !== null).map((o) => o.amount!);
+  const cnyYear = offers.filter((o) => o.billingCycle === 'year' && o.currency === 'CNY' && o.amount !== null).map((o) => o.amount!);
+  const cnyOnce = offers.filter((o) => o.billingCycle === 'one_time' && o.currency === 'CNY' && o.amount !== null).map((o) => o.amount!);
+  const currencies = Array.from(new Set(offers.map((o) => o.currency)));
+  return {
+    brandId: b.brandId,
+    name: b.name,
+    canonicalPath: b.canonicalPath,
+    promoLabel: b.promoGroup ? '推广组档案' : '中立非推广档案',
+    currencies: currencies.length ? currencies.join(' / ') : '待核验',
+    minMonthly: cnyMonth.length ? `${Math.min(...cnyMonth)} 元/月` : '无人民币月付或待核',
+    minAnnual: cnyYear.length ? `${Math.min(...cnyYear)} 元/年` : '无人民币年付或待核',
+    minOneTime: cnyOnce.length ? `${Math.min(...cnyOnce)} 元/次` : '无一次性包或待核',
+    rawPlans: `${b.rawPlanRowCount} 条`,
+    devices: b.devicesExcerpt || '未单独摘录（见原档）',
+    routes: b.routesProtocolsExcerpt || '未单独摘录（见原档）',
+    clients: b.clientSectionPresent ? '含独立客户端说明章节' : '缺少独立客户端章节（待核验）',
+    conflictStatus: b.conflictCount > 0 ? `存在 ${b.conflictCount} 项待核冲突` : '无登记双值冲突',
+    siteTest: '未测试',
+    confirmedOn: b.confirmedOn,
+  };
+});
+const compareJson = JSON.stringify(compareData);
+const showcaseIds = ['JC-001', 'JC-003', 'JC-007', 'JC-012', 'JC-035', 'JC-043', 'JC-044', 'JC-050', 'JC-060', 'JC-075'];
+const staticShowcase = showcaseIds
+  .map((id) => compareData.find((c) => c.brandId === id))
+  .filter((c): c is (typeof compareData)[number] => Boolean(c));
+---
+
+<BaseLayout
+  title="机场交互对比工具 - 付款周期、首付、设备限制与客户端兼容横向比较 | 版本查"
+  description="选择多家机场品牌横向对比付款周期、首付总额、设备限制、客户端说明与证据状态，支持只看差异、移除单列、清空与无匹配状态。"
+  canonicalPath="/compare/"
+  pageType="WebApplication"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场对比' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>机场对比</span>
+      </nav>
+      <h1>机场横向交互对比工具</h1>
+      <p class="page-hero-lead">
+        自由勾选 2 至 4 家品牌档案进行同屏对照，支持「只看差异」、单列取消选择、一键清空与关键词筛选；所有客观参数独立于商业推广状态。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="white-card" style="margin-bottom:24px;">
+        <h2 class="sec-heading">选择待对比品牌（最多 4 家）</h2>
+        <div class="tool-grid">
+          <div class="form-field">
+            <label for="cmp-search">按品牌名或编号检索</label>
+            <input id="cmp-search" type="search" placeholder="如 光速云、飞猫云、魔戒、JustMySocks" />
+          </div>
+          <div class="form-field">
+            <label for="cmp-add-select">快速加入对比栏</label>
+            <select id="cmp-add-select">
+              <option value="">-- 选择品牌加入对比 --</option>
+              {compareData.map((c) => (
+                <option value={c.brandId}>{c.brandId} · {c.name}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px;">
+          <button type="button" class="btn-lime-cta" id="cmp-add-btn">加入对比</button>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="cmp-diff-only" /> 只看差异行
+          </label>
+          <button type="button" class="btn-secondary" id="cmp-clear-btn">清空全部</button>
+          <button type="button" class="btn-secondary" id="cmp-preset-btn">恢复默认 3 家对照</button>
+        </div>
+
+        <div id="cmp-selected-pills" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;"></div>
+        <div id="cmp-table-host" aria-live="polite"></div>
+      </div>
+
+      <div class="white-card">
+        <h2 class="sec-heading">静态基准对比表（无脚本可读，跨分组多币种代表样本）</h2>
+        <div class="warning-box">
+          <strong>静态样本口径：</strong>以下 10 家代表档案横跨推广组与中立非推广组、人民币与美元币种以及含/缺独立客户端章节样本；全部档案核实基准日均为 2026-12-27，本站独立测速统一为「未测试」。
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>属性</th>
+                <th>币种</th>
+                <th>人民币月付起</th>
+                <th>人民币年付起</th>
+                <th>一次性包起</th>
+                <th>客户端说明</th>
+                <th>冲突与核查状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {staticShowcase.map((c) => (
+                <tr>
+                  <td><a href={c.canonicalPath}><strong>{c.name}</strong></a></td>
+                  <td>{c.promoLabel}</td>
+                  <td>{c.currencies}</td>
+                  <td class="num">{c.minMonthly}</td>
+                  <td class="num">{c.minAnnual}</td>
+                  <td class="num">{c.minOneTime}</td>
+                  <td>{c.clients}</td>
+                  <td>{c.conflictStatus}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ compareJson }}>
+    const DATA = JSON.parse(compareJson);
+    const byId = new Map(DATA.map((d) => [d.brandId, d]));
+    let selectedIds = ['JC-001', 'JC-003', 'JC-035'];
+
+    const searchIn = document.getElementById('cmp-search');
+    const addSel = document.getElementById('cmp-add-select');
+    const diffChk = document.getElementById('cmp-diff-only');
+    const pillsHost = document.getElementById('cmp-selected-pills');
+    const tableHost = document.getElementById('cmp-table-host');
+
+    const ROWS = [
+      { key: 'promoLabel', label: '商业属性（仅披露，不计分）' },
+      { key: 'currencies', label: '记录币种' },
+      { key: 'minMonthly', label: '真实月付起价（CNY）' },
+      { key: 'minAnnual', label: '年付首付起价（CNY）' },
+      { key: 'minOneTime', label: '一次性流量包起价（CNY）' },
+      { key: 'rawPlans', label: '收录原始套餐行' },
+      { key: 'devices', label: '设备与并发摘录' },
+      { key: 'routes', label: '线路与协议摘录' },
+      { key: 'clients', label: '客户端适配文档状态' },
+      { key: 'conflictStatus', label: '双值与字段冲突' },
+      { key: 'siteTest', label: '本站独立实测状态' },
+      { key: 'confirmedOn', label: '资料确认日期' },
+    ];
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function render() {
+      const items = selectedIds.map((id) => byId.get(id)).filter(Boolean);
+      pillsHost.innerHTML = items.length
+        ? items
+            .map(
+              (item) =>
+                `<span class="status-badge status-unverified" style="padding:6px 12px;">${esc(item.brandId)} ${esc(item.name)} <button type="button" data-remove-id="${esc(item.brandId)}" aria-label="移除 ${esc(item.name)}" style="border:0;background:transparent;cursor:pointer;font-weight:900;color:#b4232d;margin-left:4px;">×</button></span>`
+            )
+            .join('')
+        : '<span style="font-size:13.5px; color:var(--text-muted);">当前未选择任何品牌。请从上方下拉框加入 1–4 家品牌档案进行对照。</span>';
+
+      pillsHost.querySelectorAll('button[data-remove-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rid = btn.getAttribute('data-remove-id');
+          selectedIds = selectedIds.filter((x) => x !== rid);
+          render();
+        });
+      });
+
+      if (items.length === 0) {
+        tableHost.innerHTML = `<div class="answer-first-box">空状态：当前对比栏为空。点击「恢复默认 3 家对照」或从列表添加品牌即可开始对比。</div>`;
+        return;
+      }
+
+      const diffOnly = diffChk.checked;
+      const visibleRows = ROWS.filter((row) => {
+        if (!diffOnly || items.length < 2) return true;
+        const vals = new Set(items.map((it) => it[row.key]));
+        return vals.size > 1;
+      });
+
+      if (visibleRows.length === 0) {
+        tableHost.innerHTML = `<div class="answer-first-box">所选品牌在当前全部字段上完全一致（无差异项）。请取消勾选「只看差异行」查看全表。</div>`;
+        return;
+      }
+
+      tableHost.innerHTML = `
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                ${items.map((it) => `<th><a href="${esc(it.canonicalPath)}">${esc(it.name)}</a> <small>(${esc(it.brandId)})</small></th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${visibleRows
+                .map(
+                  (row) =>
+                    `<tr><td><strong>${esc(row.label)}</strong></td>${items.map((it) => `<td>${esc(it[row.key])}</td>`).join('')}</tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    searchIn.addEventListener('input', () => {
+      const q = searchIn.value.trim().toLowerCase();
+      Array.from(addSel.options).forEach((opt, idx) => {
+        if (idx === 0) return;
+        opt.hidden = q ? !opt.textContent.toLowerCase().includes(q) : false;
+      });
+    });
+
+    document.getElementById('cmp-add-btn').addEventListener('click', () => {
+      const val = addSel.value;
+      if (!val) return;
+      if (selectedIds.includes(val)) return;
+      if (selectedIds.length >= 4) {
+        alert('最多同时对比 4 家品牌，请先移除一家后再添加。');
+        return;
+      }
+      selectedIds.push(val);
+      render();
+    });
+    diffChk.addEventListener('change', render);
+    document.getElementById('cmp-clear-btn').addEventListener('click', () => {
+      selectedIds = [];
+      render();
+    });
+    document.getElementById('cmp-preset-btn').addEventListener('click', () => {
+      selectedIds = ['JC-001', 'JC-003', 'JC-035'];
+      diffChk.checked = false;
+      render();
+    });
+    render();
+  </script>
+</BaseLayout>

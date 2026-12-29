@@ -1,0 +1,310 @@
+---
+import '../styles/global.css';
+import {
+  SITE_CONFIG,
+  getVerificationMeta,
+  isBuildModeProduction,
+  isSiteIndexable,
+} from '../lib/site-config';
+import Icons from '../components/Icons.astro';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  pageType?: 'WebSite' | 'CollectionPage' | 'TechArticle' | 'Article' | 'WebApplication' | 'WebPage' | 'Dataset';
+  noindex?: boolean;
+  excludeFromSearch?: boolean;
+  datePublished?: string;
+  dateModified?: string;
+  ogImage?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqItems?: Array<{ question: string; answer: string }>;
+  extraJsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  pageType = 'WebPage',
+  noindex = false,
+  excludeFromSearch = false,
+  dateModified = SITE_CONFIG.buildDate,
+  datePublished = dateModified,
+  ogImage,
+  breadcrumbs = [],
+  faqItems = [],
+  extraJsonLd = [],
+} = Astro.props;
+
+const canonicalUrl = `${SITE_CONFIG.siteUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const resolvedOgImage =
+  ogImage ||
+  (canonicalPath === '/research/client-compatibility/' || canonicalPath === '/research/'
+    ? '/og/og-pillar.png'
+    : canonicalPath.startsWith('/tools/') || canonicalPath === '/compare/' || canonicalPath === '/versions/'
+      ? '/og/og-tools.png'
+      : canonicalPath.startsWith('/pricing') || canonicalPath.startsWith('/monthly') || canonicalPath.startsWith('/annual') || canonicalPath.startsWith('/backup') || canonicalPath.startsWith('/recommend') || canonicalPath.startsWith('/reviews') || canonicalPath.startsWith('/brands')
+        ? '/og/og-pricing.png'
+        : canonicalPath.startsWith('/articles') || canonicalPath.startsWith('/kernels') || canonicalPath.startsWith('/guides') || canonicalPath.startsWith('/fix') || canonicalPath.startsWith('/platform')
+          ? '/og/og-articles.png'
+          : '/og/og-home.png');
+const absoluteOgImage = resolvedOgImage.startsWith('http') ? resolvedOgImage : `${SITE_CONFIG.siteUrl}${resolvedOgImage}`;
+const productionMode = isBuildModeProduction();
+const indexable = !noindex && isSiteIndexable();
+const robotsContent = indexable ? 'index, follow' : 'noindex, nofollow';
+const verifyMeta = getVerificationMeta();
+
+const jsonLdGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+    name: `${SITE_CONFIG.brandZh} ${SITE_CONFIG.brandEn}`,
+    url: `${SITE_CONFIG.siteUrl}/`,
+    logo: `${SITE_CONFIG.siteUrl}/favicon.svg`,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE_CONFIG.siteUrl}/#website`,
+    url: `${SITE_CONFIG.siteUrl}/`,
+    name: SITE_CONFIG.brandZh,
+    alternateName: SITE_CONFIG.brandEn,
+    publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE_CONFIG.siteUrl}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+
+if (pageType !== 'WebSite') {
+  const mainNode: Record<string, unknown> = {
+    '@type': pageType,
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: 'zh-CN',
+    isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
+    dateModified,
+  };
+  if (pageType === 'TechArticle' || pageType === 'Article') {
+    mainNode.headline = title;
+    mainNode.datePublished = datePublished;
+    mainNode.author = { '@id': `${SITE_CONFIG.siteUrl}/#organization` };
+    mainNode.publisher = { '@id': `${SITE_CONFIG.siteUrl}/#organization` };
+  }
+  if (pageType === 'WebApplication') {
+    mainNode.applicationCategory = 'UtilitiesApplication';
+    mainNode.operatingSystem = 'Any';
+    mainNode.offers = { '@type': 'Offer', price: '0', priceCurrency: 'CNY' };
+  }
+  jsonLdGraph.push(mainNode);
+}
+
+if (breadcrumbs.length > 0) {
+  jsonLdGraph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.label,
+      item: b.href ? `${SITE_CONFIG.siteUrl}${b.href}` : canonicalUrl,
+    })),
+  });
+}
+
+if (faqItems.length > 0) {
+  jsonLdGraph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  });
+}
+
+for (const extra of extraJsonLd) {
+  jsonLdGraph.push(extra);
+}
+
+const schemaPayload = JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLdGraph });
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="版本查 VersionCheck 技术研究与版本更新 RSS" href={`${SITE_CONFIG.siteUrl}/rss.xml`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content={pageType === 'TechArticle' || pageType === 'Article' ? 'article' : 'website'} />
+    <meta property="og:site_name" content={SITE_CONFIG.brandZh} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+    {verifyMeta.map((m) => <meta name={m.name} content={m.content} />)}
+    <script type="application/ld+json" set:html={schemaPayload} />
+  </head>
+  <body>
+    {!productionMode && (
+      <div class="preview-banner" data-pagefind-ignore="all">
+        <strong>本地私有预览模式（127.0.0.1 / noindex）</strong> · 资料核验基准日 {SITE_CONFIG.confirmedDate} · 未执行公开部署或搜索引擎提交
+      </div>
+    )}
+
+    <header class="site-header" data-pagefind-ignore="all">
+      <div class="container header-inner">
+        <a href="/" class="brand-lockup" aria-label="版本查 banbencha.com 首页">
+          <svg class="brand-v-mark" viewBox="0 0 44 44" width="36" height="36" aria-hidden="true">
+            <path d="M4 8h9.5l8.5 21 8.5-21H40L26.2 38h-8.4L4 8z" fill="#C3FF20" />
+            <polygon points="31.5,8 40,8 35.8,18.2" fill="#89E810" />
+          </svg>
+          <span class="brand-text-col">
+            <span class="brand-zh">版本查</span>
+            <span class="brand-domain">banbencha.com</span>
+          </span>
+        </a>
+
+        <form class="header-search-form" action="/search/" method="get" role="search">
+          <span class="header-search-icon"><Icons name="search" size={18} /></span>
+          <label for="global-site-search" class="sr-only">站内搜索</label>
+          <input
+            id="global-site-search"
+            class="header-search-input"
+            type="search"
+            name="q"
+            placeholder="站内搜索（如 Clash Verge Rev、Mihomo、光速云、订阅失败）"
+            autocomplete="off"
+          />
+        </form>
+
+        <div class="header-actions">
+          <a href="/tools/cost/" class="header-cost-btn">
+            <Icons name="calc" size={17} />
+            <span>费用试算</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="header-nav-sub" aria-label="主站功能导航" data-pagefind-ignore="all">
+      <div class="container header-nav-links">
+        <a class="header-nav-link" href="/" aria-current={canonicalPath === '/' ? 'page' : undefined}>首页查询</a>
+        <a class="header-nav-link" href="/tools/compatibility/" aria-current={canonicalPath === '/tools/compatibility/' ? 'page' : undefined}>兼容性查询</a>
+        <a class="header-nav-link" href="/versions/" aria-current={canonicalPath === '/versions/' ? 'page' : undefined}>版本查询</a>
+        <a class="header-nav-link" href="/kernels/" aria-current={canonicalPath === '/kernels/' ? 'page' : undefined}>内核关系</a>
+        <a class="header-nav-link" href="/clients/" aria-current={canonicalPath.startsWith('/clients/') ? 'page' : undefined}>客户端库</a>
+        <a class="header-nav-link" href="/brands/" aria-current={canonicalPath.startsWith('/brands/') ? 'page' : undefined}>品牌档案</a>
+        <a class="header-nav-link" href="/pricing/" aria-current={canonicalPath === '/pricing/' ? 'page' : undefined}>机场价格</a>
+        <a class="header-nav-link" href="/compare/" aria-current={canonicalPath === '/compare/' ? 'page' : undefined}>机场对比</a>
+        <a class="header-nav-link" href="/research/" aria-current={canonicalPath.startsWith('/research/') ? 'page' : undefined}>原创研究</a>
+        <a class="header-nav-link" href="/tools/" aria-current={canonicalPath === '/tools/' ? 'page' : undefined}>全部工具</a>
+      </div>
+    </nav>
+
+    <main id="main-content" {...(excludeFromSearch ? { 'data-pagefind-ignore': 'all' } : { 'data-pagefind-body': '' })}>
+      <slot />
+    </main>
+
+    <footer class="site-footer" data-pagefind-ignore="all">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand-lockup">
+              <svg class="brand-v-mark" viewBox="0 0 44 44" width="32" height="32" aria-hidden="true">
+                <path d="M4 8h9.5l8.5 21 8.5-21H40L26.2 38h-8.4L4 8z" fill="#C3FF20" />
+              </svg>
+              <span class="brand-text-col">
+                <span class="brand-zh">版本查</span>
+                <span class="brand-domain">banbencha.com</span>
+              </span>
+            </a>
+            <p class="footer-brand-desc">
+              {SITE_CONFIG.slogan}<br />
+              数据核对与勘误联系站长 Telegram：{SITE_CONFIG.contactTg}（仅用于本站纠错，非任何品牌官方客服）。
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>热门推荐</h3>
+            <ul class="footer-links">
+              <li><a href="/recommend/">机场推荐</a></li>
+              <li><a href="/reviews/">机场评测</a></li>
+              <li><a href="/compare/">机场对比</a></li>
+              <li><a href="/pricing/">机场价格</a></li>
+              <li><a href="/brands/">品牌目录（79家）</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>购买方案</h3>
+            <ul class="footer-links">
+              <li><a href="/monthly/">月付机场</a></li>
+              <li><a href="/annual/">年付机场</a></li>
+              <li><a href="/backup/">备用机场</a></li>
+              <li><a href="/methodology/">选购依据与方法</a></li>
+              <li><a href="/tools/cost/">费用试算工具</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>使用与支持</h3>
+            <ul class="footer-links">
+              <li><a href="/versions/">版本查询</a></li>
+              <li><a href="/guides/install/">安装教程</a></li>
+              <li><a href="/guides/import/">订阅导入</a></li>
+              <li><a href="/guides/rollback/">回退指南</a></li>
+              <li><a href="/clients/">客户端目录（28款）</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>关于版本查</h3>
+            <ul class="footer-links">
+              <li><a href="/kernels/">内核关系</a></li>
+              <li><a href="/changelog/">升级记录</a></li>
+              <li><a href="/fix/subscription/">订阅失败排障</a></li>
+              <li><a href="/fix/timeout/">节点超时排障</a></li>
+              <li><a href="/about/">关于本站</a></li>
+              <li><a href="/disclosure/">推广披露</a></li>
+              <li><a href="/privacy/">隐私政策</a></li>
+              <li><a href="/editorial-policy/">编辑规范</a></li>
+              <li><a href="/contact/">联系与纠错</a></li>
+              <li><a href="/sitemap/">HTML 网站地图</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 版本查 VersionCheck (banbencha.com) · 独立版本兼容数据与消费研究平台</span>
+          <span>资料核实基准日：{SITE_CONFIG.confirmedDate} · 商业推广与客观排序严格分离</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

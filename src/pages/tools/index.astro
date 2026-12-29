@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icons from '../../components/Icons.astro';
+
+const tools = [
+  {
+    title: '版本兼容性查询器（旗舰核心）',
+    href: '/tools/compatibility/',
+    icon: 'layers',
+    badge: 'T 旗舰工具',
+    desc: '按操作系统、系统版本、处理器架构、客户端版本、内核版本、订阅格式与协议进行确定性规则核验，严格区分官方明确支持、已知限制、明确不支持、尚未核验与来源冲突。',
+  },
+  {
+    title: '客户端版本对比（Version Diff）',
+    href: '/tools/version-diff/',
+    icon: 'up',
+    badge: 'T 发布日志复算',
+    desc: '基于官方发布记录聚合两个版本间的新增功能、修复项、配置变更、内置内核变化与迁移不确定项，禁止仅凭版本号大小猜测升级结果。',
+  },
+  {
+    title: '机场费用与账期试算器',
+    href: '/tools/cost/',
+    icon: 'calc',
+    badge: 'T 消费核算',
+    desc: '严格区分首付实付、真实单月可购资格与年付月均折算，支持单位名义流量成本与一次性流量预计可用月数核算（含边界保护）。',
+  },
+  {
+    title: '流量倍率与计费量计算器',
+    href: '/tools/traffic/',
+    icon: 'clock',
+    badge: 'T 计费防错',
+    desc: '明确区分「实际传输量」与「已计费流量」两种输入口径，防止把账单已计费数值再次乘以节点倍率导致结果翻倍。',
+  },
+];
+---
+
+<BaseLayout
+  title="工具中心：兼容性查询、版本对比、费用试算与流量倍率计算 - 版本查"
+  description="版本查本地交互工具中心，全部计算在浏览器本地完成，禁止提交订阅链接或账号密码。"
+  canonicalPath="/tools/"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '工具中心' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>工具中心</span>
+      </nav>
+      <h1>版本查工具中心</h1>
+      <p class="page-hero-lead">
+        全部工具均基于统一结构化数据与本地确定性计算逻辑运行，零后端依赖、不收集订阅链接或个人凭据，且在禁用 JavaScript 时保留静态说明与对照表。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="cards-2">
+        {tools.map((t) => (
+          <article class="white-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <span style="color:var(--brand-blue);"><Icons name={t.icon} size={24} /></span>
+                <span class="platform-kind-tag">{t.badge}</span>
+              </div>
+              <h2 style="margin:0 0 8px; font-size:19px; color:var(--deep-blue);">{t.title}</h2>
+              <p style="font-size:14px; color:var(--text-secondary); margin:0 0 16px;">{t.desc}</p>
+            </div>
+            <a href={t.href} class="btn-royal-slash">立即使用 ›</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

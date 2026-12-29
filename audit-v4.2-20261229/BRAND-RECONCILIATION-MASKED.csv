@@ -1,0 +1,80 @@
+brandId,name,group,canonicalPath,rawPlanRows,parsedOfferBranches,sourcePromoUrlMasked,renderedPromoUrlMasked,hrefExactMatch,relTargetFormat,disclosureTextCheck
+JC-001,光速云,promo_group,/brands/guangsuyun/,7,7,https://sahude.gsyvipaff.com/#<15chars>,https://sahude.gsyvipaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-002,暮光加速,promo_group,/brands/twilight/,9,9,https://varnexa.twilightaff.com/#<15chars>,https://varnexa.twilightaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-003,飞猫云,promo_group,/brands/flycat/,7,7,https://guangs.flycataff.com/#<15chars>,https://guangs.flycataff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-004,微风网络,promo_group,/brands/breezenet/,7,7,https://edp01.breezenetaff.com/#<15chars>,https://edp01.breezenetaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-005,大佬云,promo_group,/brands/dalaoyun/,8,8,https://qwerty.dalaoyunaff.com/#<15chars>,https://qwerty.dalaoyunaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-006,星岛梦,promo_group,/brands/xingdaomeng/,9,9,https://guangs.xingdaomeng.com/#<15chars>,https://guangs.xingdaomeng.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-007,极连云,promo_group,/brands/jilianyun/,8,3,https://guangs.jlyvipaff.com/#<15chars>,https://guangs.jlyvipaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-008,速界,promo_group,/brands/speedworld/,5,3,https://guangs.speedworldaff.cc/#<23chars>,https://guangs.speedworldaff.cc/#<23chars>,EXACT_MATCH,PASS,PASS
+JC-009,隐形人,promo_group,/brands/invisible/,5,5,https://yinxingren1.invisibleaff.com/#<15chars>,https://yinxingren1.invisibleaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-010,U1s1,promo_group,/brands/u1s1/,7,7,https://guangs.vipaff.cc/#<15chars>,https://guangs.vipaff.cc/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-011,唯兔云,promo_group,/brands/weitu/,9,9,https://guangs.v2yunvipaff.com/#<15chars>,https://guangs.v2yunvipaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-012,光年梯,promo_group,/brands/guangnianti/,7,7,https://guangs.gntaff.com/#<15chars>,https://guangs.gntaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-013,快狸,promo_group,/brands/kuaili/,6,6,https://work.kuailicloud.cc/#<15chars>,https://work.kuailicloud.cc/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-014,二猫云,promo_group,/brands/ermaoyun/,4,4,https://guangs.2maoyunaff.cc/#<15chars>,https://guangs.2maoyunaff.cc/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-015,Roxi,promo_group,/brands/roxi/,7,6,https://www.roxi123.us/leon,https://www.roxi123.us/leon,EXACT_MATCH,PASS,PASS
+JC-016,小明Cloud,promo_group,/brands/xiaoming-cloud/,6,6,https://gs.xiaomingtg.com/,https://gs.xiaomingtg.com/,EXACT_MATCH,PASS,PASS
+JC-017,无忧链接,promo_group,/brands/worryfree/,7,6,https://wep01.worryfreeaff.com/#<15chars>,https://wep01.worryfreeaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-018,Firefly,promo_group,/brands/firefly/,6,6,https://vip02.fireflyaff.com/#<15chars>,https://vip02.fireflyaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-019,宇宙云,promo_group,/brands/yuzoucloud/,4,4,https://wzjc.yuzoucloud.cc/#<15chars>,https://wzjc.yuzoucloud.cc/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-020,灵猫网络,promo_group,/brands/civetnet/,10,10,https://vip01.civetnet.com/#<15chars>,https://vip01.civetnet.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-021,一翻云,promo_group,/brands/yifanyun/,9,21,https://guangs.1flyunaff.cc/#<23chars>,https://guangs.1flyunaff.cc/#<23chars>,EXACT_MATCH,PASS,PASS
+JC-022,SOGO云,promo_group,/brands/sogoyun/,10,8,https://guangs.sogoyunaff.cc/#<15chars>,https://guangs.sogoyunaff.cc/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-023,可信云,promo_group,/brands/kexinyun/,4,3,https://guangs.kosingaff.com/#<23chars>,https://guangs.kosingaff.com/#<23chars>,EXACT_MATCH,PASS,PASS
+JC-024,闪跃,promo_group,/brands/flashleap/,8,8,https://vip02.flashleapaff.com/#<15chars>,https://vip02.flashleapaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-025,全球云,promo_group,/brands/globalcloud/,9,8,https://guangs.gcvipaff.com/#<15chars>,https://guangs.gcvipaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-026,闪电鼠,promo_group,/brands/shandianshu/,8,8,https://qwerty.shandianshuaff.com/#<15chars>,https://qwerty.shandianshuaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-027,云界线,promo_group,/brands/yunjiexian/,9,9,https://qwerty.yunjiexianaff.com/?keys=[code],https://qwerty.yunjiexianaff.com/?keys=[code],EXACT_MATCH,PASS,PASS
+JC-028,榴莲云,promo_group,/brands/liulianyun/,8,20,https://qwerty.liulianyunaff.com/#<15chars>,https://qwerty.liulianyunaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-029,神行加速,promo_group,/brands/shenxing/,8,20,https://qwerty.shenxingaff.com/#<15chars>,https://qwerty.shenxingaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-030,环球梯,promo_group,/brands/huanqiuti/,11,8,https://qwerty.huanqiutiaff.com/?keys=[code],https://qwerty.huanqiutiaff.com/?keys=[code],EXACT_MATCH,PASS,PASS
+JC-031,梯子云,promo_group,/brands/tiziyun/,9,9,https://tiziyun3.ladderaff.com/#<15chars>,https://tiziyun3.ladderaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-032,灵动云,promo_group,/brands/lingdongcloud/,9,9,https://varnexa.lingdongaff.com/#<15chars>,https://varnexa.lingdongaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-033,浪网（WaveNet）,promo_group,/brands/wavenet/,9,9,https://varnexa.wavenetaff.com/#<15chars>,https://varnexa.wavenetaff.com/#<15chars>,EXACT_MATCH,PASS,PASS
+JC-034,边缘节点,promo_group,/brands/edgenova/,18,18,https://work.edgenovaaff.cc/#<23chars>,https://work.edgenovaaff.cc/#<23chars>,EXACT_MATCH,PASS,PASS
+JC-035,魔戒,non_promotional_neutral,/brands/jc-035/,7,7,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-036,良心云,non_promotional_neutral,/brands/jc-036/,12,12,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-037,SakuraCat,non_promotional_neutral,/brands/jc-037/,9,9,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-038,iKuuu,non_promotional_neutral,/brands/jc-038/,2,5,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-039,GLaDOS,non_promotional_neutral,/brands/jc-039/,3,3,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-040,飞鸟云,non_promotional_neutral,/brands/jc-040/,14,14,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-041,COCODUCK 小黄鸭,non_promotional_neutral,/brands/jc-041/,4,4,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-042,一分机场,non_promotional_neutral,/brands/jc-042/,7,7,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-043,Mitce,non_promotional_neutral,/brands/jc-043/,3,9,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-044,夜煞云 Night Furyx,non_promotional_neutral,/brands/jc-044/,6,6,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-045,Riolu 精灵学院,non_promotional_neutral,/brands/jc-045/,13,31,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-046,丛雨云,non_promotional_neutral,/brands/jc-046/,7,7,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-047,FSCloud,non_promotional_neutral,/brands/jc-047/,4,14,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-048,一元机场,non_promotional_neutral,/brands/jc-048/,4,4,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-049,MESL Cloud,non_promotional_neutral,/brands/jc-049/,6,6,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-050,XFLTD 养鸡场,non_promotional_neutral,/brands/jc-050/,7,7,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-051,大哥云,non_promotional_neutral,/brands/jc-051/,5,5,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-052,Bitz+Net,non_promotional_neutral,/brands/jc-052/,3,3,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-053,CokeCloud,non_promotional_neutral,/brands/jc-053/,1,1,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-054,LiltPupu 千速喵,non_promotional_neutral,/brands/jc-054/,7,15,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-055,YkkCloud,non_promotional_neutral,/brands/jc-055/,2,2,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-056,CatNet,non_promotional_neutral,/brands/jc-056/,3,3,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-057,小鲤鱼,non_promotional_neutral,/brands/jc-057/,4,12,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-058,雨燕云,non_promotional_neutral,/brands/jc-058/,11,11,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-059,BigME 大米机场,non_promotional_neutral,/brands/jc-059/,12,12,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-060,JustMySocks,non_promotional_neutral,/brands/jc-060/,19,19,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-061,TaiShan Net,non_promotional_neutral,/brands/jc-061/,5,9,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-062,WgetCloud,non_promotional_neutral,/brands/jc-062/,3,3,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-063,果粒橙,non_promotional_neutral,/brands/jc-063/,18,18,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-064,CyberGuard（CG 加速器）,non_promotional_neutral,/brands/jc-064/,7,18,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-065,一枝红杏,non_promotional_neutral,/brands/jc-065/,1,1,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-066,Nexitally 奶昔,non_promotional_neutral,/brands/jc-066/,2,6,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-067,TAG,non_promotional_neutral,/brands/jc-067/,4,12,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-068,次元链接 Cylink,non_promotional_neutral,/brands/jc-068/,15,15,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-069,青云梯,non_promotional_neutral,/brands/jc-069/,4,6,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-070,FastLink,non_promotional_neutral,/brands/jc-070/,12,24,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-071,AmyTelecom,non_promotional_neutral,/brands/jc-071/,4,4,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-072,狗狗加速,non_promotional_neutral,/brands/jc-072/,4,6,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-073,FlowerCloud,non_promotional_neutral,/brands/jc-073/,3,3,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-074,SSRDOG,non_promotional_neutral,/brands/jc-074/,2,4,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-075,悠兔,non_promotional_neutral,/brands/jc-075/,7,21,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-076,Infiniport,non_promotional_neutral,/brands/jc-076/,9,9,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-077,泡泡狗,non_promotional_neutral,/brands/jc-077/,7,19,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-078,FATCAT 肥猫云,non_promotional_neutral,/brands/jc-078/,5,5,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A
+JC-079,飞机云,non_promotional_neutral,/brands/jc-079/,6,18,N/A,NONE,ZERO_PROMO_PASS,PASS,N/A

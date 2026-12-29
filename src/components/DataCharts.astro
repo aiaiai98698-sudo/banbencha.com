@@ -1,0 +1,202 @@
+---
+// Reusable data-driven SVG charts adhering strictly to 机场品牌图表样式 V4.1
+// Dark Network Observatory tokens (#101827 / #172235 / #334155 / #54C6A0 / #E7B96B / #F08B94 / #A0AABC)
+// Zero-baseline bars, tabular-nums, explicit width/height, honest unknown/NOT_RUN labeling, dynamic watermark!
+
+export interface G12BarItem {
+  label: string;
+  percent: number | null;
+  detail: string;
+  tone: 'verified' | 'partial' | 'not_run';
+}
+
+export interface G13PriceItem {
+  label: string;
+  cycleTag: string;
+  initialCny: number;
+  monthlyEqCny: number;
+  trueMonthly: boolean;
+}
+
+export interface G07RowItem {
+  platformName: string;
+  supported: number;
+  limited: number;
+  unsupported: number;
+  conflict: number;
+  unverified: number;
+}
+
+interface Props {
+  variant: 'g12' | 'g13' | 'g07';
+  title: string;
+  subtitle: string;
+  observedAt?: string;
+  g12Items?: G12BarItem[];
+  g13Items?: G13PriceItem[];
+  g07Items?: G07RowItem[];
+}
+
+const {
+  variant,
+  title,
+  subtitle,
+  observedAt = '2026-12-29',
+  g12Items = [],
+  g13Items = [],
+  g07Items = [],
+} = Astro.props;
+
+const maxInitial = g13Items.length ? Math.max(...g13Items.map((x) => x.initialCny), 100) : 100;
+const maxMonthlyEq = g13Items.length ? Math.max(...g13Items.map((x) => x.monthlyEqCny), 30) : 30;
+const g12Height = Math.max(240, 96 + g12Items.length * 42);
+const g13Height = Math.max(260, 108 + g13Items.length * 42);
+const g07Height = Math.max(260, 108 + g07Items.length * 36);
+
+const g12Rows = g12Items.map((item, idx) => {
+  const y = 92 + idx * 42;
+  const barW = item.percent !== null ? Math.round((Math.min(100, Math.max(0, item.percent)) / 100) * 390) : 0;
+  const fill = item.tone === 'verified' ? '#54C6A0' : item.tone === 'partial' ? '#E7B96B' : '#A0AABC';
+  const valueLabel = item.percent !== null ? `${item.percent.toFixed(1)}% · ${item.detail}` : `NOT_RUN · ${item.detail}`;
+  return { ...item, y, barW, fill, valueLabel };
+});
+
+const g13Rows = g13Items.map((item, idx) => {
+  const y = 104 + idx * 42;
+  const w1 = Math.max(6, Math.round((item.initialCny / maxInitial) * 230));
+  const w2 = Math.max(6, Math.round((item.monthlyEqCny / maxMonthlyEq) * 165));
+  return { ...item, y, w1, w2 };
+});
+
+const g07Rows = g07Items.map((row, idx) => {
+  const y = 92 + idx * 36;
+  const unit = 44;
+  const rawSegs = [
+    { count: row.supported, color: '#54C6A0' },
+    { count: row.limited, color: '#E7B96B' },
+    { count: row.unsupported, color: '#F08B94' },
+    { count: row.conflict, color: '#C084FC' },
+    { count: row.unverified, color: '#A0AABC' },
+  ];
+  let xCursor = 190;
+  const rects: Array<{ x: number; w: number; cx: number; color: string; count: number }> = [];
+  for (const seg of rawSegs) {
+    if (seg.count <= 0) continue;
+    const avail = Math.max(24, 670 - xCursor);
+    const w = Math.max(24, Math.min(avail, seg.count * unit));
+    rects.push({ x: xCursor, w, cx: xCursor + w / 2, color: seg.color, count: seg.count });
+    xCursor += w + 4;
+  }
+  const total = row.supported + row.limited + row.unsupported + row.conflict + row.unverified;
+  const summary = `共 ${total} 条（支持 ${row.supported} / 限制 ${row.limited} / 不支持 ${row.unsupported}）`;
+  return { platformName: row.platformName, y, rects, summary };
+});
+---
+
+<figure class="chart-observatory-figure" style="margin:20px 0;">
+  {variant === 'g12' && (
+    <svg
+      viewBox={`0 0 880 ${g12Height}`}
+      width="880"
+      height={g12Height}
+      role="img"
+      aria-label={`${title} — ${subtitle}`}
+      style="display:block; width:100%; height:auto; border-radius:16px; border:1px solid #334155;"
+    >
+      <rect width="880" height={g12Height} rx="16" fill="#101827" />
+      <rect x="16" y="14" width="848" height="52" rx="10" fill="#172235" stroke="#29374B" />
+      <text x="32" y="37" fill="#F1F5F9" font-size="16" font-weight="800">{title}</text>
+      <text x="32" y="56" fill="#B3C0D1" font-size="12">{subtitle} · 冻结日期：{observedAt}（仅表示资料完整度，非推荐或网速评分）</text>
+
+      {g12Rows.map((item) => (
+        <g>
+          <text x="26" y={item.y + 16} fill="#F1F5F9" font-size="13" font-weight="700">{item.label}</text>
+          <rect x="240" y={item.y + 2} width="390" height="20" rx="6" fill="#1E2B40" stroke="#29374B" />
+          {item.barW > 0 && <rect x="240" y={item.y + 2} width={item.barW} height="20" rx="6" fill={item.fill} />}
+          <text x="646" y={item.y + 16} fill={item.fill} font-size="13" font-weight="800">{item.valueLabel}</text>
+        </g>
+      ))}
+
+      <text x="860" y={g12Height - 12} text-anchor="end" fill="#B3C0D1" fill-opacity="0.45" font-size="11">
+        G12 证据完整度 · 整理/制图：版本查 banbencha.com
+      </text>
+    </svg>
+  )}
+
+  {variant === 'g13' && (
+    <svg
+      viewBox={`0 0 880 ${g13Height}`}
+      width="880"
+      height={g13Height}
+      role="img"
+      aria-label={`${title} — ${subtitle}`}
+      style="display:block; width:100%; height:auto; border-radius:16px; border:1px solid #334155;"
+    >
+      <rect width="880" height={g13Height} rx="16" fill="#101827" />
+      <rect x="16" y="14" width="848" height="52" rx="10" fill="#172235" stroke="#29374B" />
+      <text x="32" y="37" fill="#F1F5F9" font-size="16" font-weight="800">{title}</text>
+      <text x="32" y="56" fill="#B3C0D1" font-size="12">{subtitle} · 左栏首次实际付款（元 CNY）｜ 右栏独立折算月均（非实付）</text>
+
+      <text x="235" y="88" fill="#8CA9D6" font-size="12" font-weight="700">首付实付（零基线，元 CNY）</text>
+      <text x="585" y="88" fill="#C3FF20" font-size="12" font-weight="700">折算月均（独立标尺，元/月）</text>
+
+      {g13Rows.map((item) => (
+        <g>
+          <text x="24" y={item.y + 15} fill="#F1F5F9" font-size="12.5" font-weight="700">{item.label}</text>
+          <text x="24" y={item.y + 30} fill={item.trueMonthly ? '#54C6A0' : '#E7B96B'} font-size="11">
+            {item.cycleTag} · {item.trueMonthly ? '可单月购买' : '不可单月购'}
+          </text>
+          <rect x="235" y={item.y + 4} width="230" height="18" rx="5" fill="#1E2B40" />
+          <rect x="235" y={item.y + 4} width={item.w1} height="18" rx="5" fill="#3B82F6" />
+          <text x="474" y={item.y + 17} fill="#F1F5F9" font-size="12.5" font-weight="800">{item.initialCny} 元</text>
+
+          <rect x="585" y={item.y + 4} width="165" height="18" rx="5" fill="#1E2B40" />
+          <rect x="585" y={item.y + 4} width={item.w2} height="18" rx="5" fill={item.trueMonthly ? '#54C6A0' : '#C3FF20'} />
+          <text x="760" y={item.y + 17} fill="#F1F5F9" font-size="12.5" font-weight="800">{item.monthlyEqCny.toFixed(2)} 元/月</text>
+        </g>
+      ))}
+
+      <text x="860" y={g13Height - 12} text-anchor="end" fill="#B3C0D1" fill-opacity="0.45" font-size="11">
+        G13 首付与折算月均对照 · 整理/制图：版本查 banbencha.com
+      </text>
+    </svg>
+  )}
+
+  {variant === 'g07' && (
+    <svg
+      viewBox={`0 0 880 ${g07Height}`}
+      width="880"
+      height={g07Height}
+      role="img"
+      aria-label={`${title} — ${subtitle}`}
+      style="display:block; width:100%; height:auto; border-radius:16px; border:1px solid #334155;"
+    >
+      <rect width="880" height={g07Height} rx="16" fill="#101827" />
+      <rect x="16" y="14" width="848" height="52" rx="10" fill="#172235" stroke="#29374B" />
+      <text x="32" y="37" fill="#F1F5F9" font-size="16" font-weight="800">{title}</text>
+      <text x="32" y="56" fill="#B3C0D1" font-size="12">{subtitle} · 绿=官方/项目支持｜黄=已知限制｜红=明确不支持｜紫=来源冲突｜灰=尚未核验</text>
+
+      {g07Rows.map((row) => (
+        <g>
+          <text x="26" y={row.y + 15} fill="#F1F5F9" font-size="13" font-weight="700">{row.platformName}</text>
+          {row.rects.map((seg) => (
+            <g>
+              <rect x={seg.x} y={row.y + 1} width={seg.w} height="20" rx="5" fill={seg.color} />
+              <text x={seg.cx} y={row.y + 15} text-anchor="middle" fill="#0B1324" font-size="11" font-weight="800">
+                {seg.count}
+              </text>
+            </g>
+          ))}
+          <text x="700" y={row.y + 15} fill="#B3C0D1" font-size="12">{row.summary}</text>
+        </g>
+      ))}
+
+      <text x="860" y={g07Height - 12} text-anchor="end" fill="#B3C0D1" fill-opacity="0.45" font-size="11">
+        G07 平台兼容规则分布 · 整理/制图：版本查 banbencha.com
+      </text>
+    </svg>
+  )}
+  <figcaption style="font-size:12.5px; color:var(--text-muted); margin-top:8px;">
+    图表依据当期冻结结构化数据自动渲染（日期：{observedAt}），所有未知与未测试状态单独标注，不作为网速或综合星级评分。
+  </figcaption>
+</figure>

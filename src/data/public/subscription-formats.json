@@ -1,0 +1,32 @@
+[
+  {
+    "formatId": "clash-yaml",
+    "name": "Clash YAML (传统基础格式)",
+    "fileExt": ".yaml",
+    "summary": "经典 proxies / proxy-groups / rules 结构，不支持 Hysteria2/VLESS 等新协议字段。"
+  },
+  {
+    "formatId": "mihomo-yaml",
+    "name": "Mihomo (Clash.Meta) YAML",
+    "fileExt": ".yaml",
+    "summary": "兼容传统 Clash 语法并扩展 VLESS、Hysteria2、TUIC、sniffer 与新 TUN 字段。"
+  },
+  {
+    "formatId": "sing-box-json",
+    "name": "sing-box JSON",
+    "fileExt": ".json",
+    "summary": "强类型 JSON 配置规范，1.10/1.11/1.12 跨版本间存在字段废弃与迁移要求。"
+  },
+  {
+    "formatId": "v2ray-base64",
+    "name": "通用 Base64 / URI 节点列表",
+    "fileExt": ".txt",
+    "summary": "由 vmess://、vless://、ss://、trojan:// 行组成的 Base64 订阅，缺少复杂分流规则。"
+  },
+  {
+    "formatId": "surge-conf",
+    "name": "Surge / Shadowrocket Conf",
+    "fileExt": ".conf",
+    "summary": "面向苹果生态的 INI 风格配置与模块规则格式。"
+  }
+]

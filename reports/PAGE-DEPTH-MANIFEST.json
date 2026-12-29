@@ -1,0 +1,1066 @@
+{
+  "generatedAt": "2026-12-29",
+  "totalPlannedCorePages": 133,
+  "plannedTopics24": 24,
+  "depthDistribution": {
+    "T": 5,
+    "S++": 1,
+    "S+": 3,
+    "S": 11,
+    "A": 35,
+    "B": 78
+  },
+  "topics24": [
+    {
+      "topicId": "A01",
+      "group": "A",
+      "groupName": "机场选购与比较",
+      "order": 1,
+      "name": "机场推荐",
+      "canonicalPath": "/recommend/",
+      "pageType": "CollectionPage",
+      "depth": "S+",
+      "priority": "P0",
+      "targetUser": "结合设备、客户端兼容与预算寻找合适机场服务的读者",
+      "intent": "商业选购与多维客观筛选",
+      "primaryKeyword": "机场推荐",
+      "secondaryKeywords": [
+        "机场推荐Clash",
+        "稳定机场",
+        "支持Mihomo的机场"
+      ],
+      "representativeQueries": [
+        "机场推荐",
+        "机场推荐Clash",
+        "支持Clash的机场"
+      ],
+      "evidenceIds": [
+        "src:brands-v4.1.1",
+        "EV-COMP-MATRIX"
+      ],
+      "entityScope": "79家品牌档案 + 28款客户端兼容矩阵",
+      "originalContribution": "按系统、客户端、订阅格式、月度用量与预算提供客观筛选依据，不将主推品牌自动置为客观第一",
+      "relatedTools": [
+        "/tools/compatibility/",
+        "/tools/cost/"
+      ],
+      "internalLinks": [
+        "/compare/",
+        "/pricing/",
+        "/reviews/",
+        "/methodology/",
+        "/brands/guangsuyun/"
+      ],
+      "commercialPath": "推广组与中立组分区标识，不改变客观筛选结果",
+      "desktopLocation": "首页 Row 3 左侧「选购依据 · 编辑推荐」+ Hero 快捷入口「怎么选」",
+      "mobileLocation": "移动端「机场选购与比较」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "静态可见链接 + 79家数据一致性 + 关闭推广无排序漂移回归"
+    },
+    {
+      "topicId": "A02",
+      "group": "A",
+      "groupName": "机场选购与比较",
+      "order": 2,
+      "name": "机场评测",
+      "canonicalPath": "/reviews/",
+      "pageType": "CollectionPage",
+      "depth": "S",
+      "priority": "P0",
+      "targetUser": "希望区分商家宣传、文字核对与本站独立实测的审慎读者",
+      "intent": "品牌评测与证据核查",
+      "primaryKeyword": "机场评测",
+      "secondaryKeywords": [
+        "机场怎么样",
+        "机场资料核对",
+        "机场实测标准"
+      ],
+      "representativeQueries": [
+        "机场评测",
+        "机场怎么评测靠谱"
+      ],
+      "evidenceIds": [
+        "src:brands-v4.1.1",
+        "src:chart-spec-v4.1"
+      ],
+      "entityScope": "79家品牌档案（全部标注实测状态：未测试）",
+      "originalContribution": "严格区分品牌档案、资料核对、编辑分析与本站实测四层状态，杜绝伪造测速图和虚假星级",
+      "relatedTools": [
+        "/tools/cost/",
+        "/tools/compatibility/"
+      ],
+      "internalLinks": [
+        "/methodology/",
+        "/brands/",
+        "/compare/",
+        "/pricing/"
+      ],
+      "commercialPath": "评测状态与是否推广完全独立",
+      "desktopLocation": "首页 Row 3 左侧 + Row 5 左侧「套餐与评测」主按钮",
+      "mobileLocation": "移动端「套餐与评测」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "无虚构实测数值断言 + 证据等级标注检查"
+    },
+    {
+      "topicId": "A03",
+      "group": "A",
+      "groupName": "机场选购与比较",
+      "order": 3,
+      "name": "机场对比",
+      "canonicalPath": "/compare/",
+      "pageType": "WebApplication",
+      "depth": "T",
+      "priority": "P0",
+      "targetUser": "在多款候选机场之间逐项核对首付、周期、流量与设备限制的用户",
+      "intent": "横向参数交互对比",
+      "primaryKeyword": "机场对比",
+      "secondaryKeywords": [
+        "机场套餐对比",
+        "机场横向比较"
+      ],
+      "representativeQueries": [
+        "机场对比",
+        "机场套餐怎么对比"
+      ],
+      "evidenceIds": [
+        "src:brands-v4.1.1"
+      ],
+      "entityScope": "79家品牌与 560 条原始套餐行",
+      "originalContribution": "支持多品牌交互勾选、只看差异、取消选择、清空与无匹配状态，严格按币种与周期分离比较",
+      "relatedTools": [
+        "/tools/cost/",
+        "/tools/traffic/"
+      ],
+      "internalLinks": [
+        "/pricing/",
+        "/monthly/",
+        "/annual/",
+        "/backup/",
+        "/brands/"
+      ],
+      "commercialPath": "客观参数表不含商业权重加分",
+      "desktopLocation": "首页 Row 3 左侧「选购依据 · 编辑推荐」+ 顶部副导航",
+      "mobileLocation": "移动端「机场选购与比较」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "Playwright 勾选/只看差异/清空/空状态交互验证"
+    },
+    {
+      "topicId": "A04",
+      "group": "A",
+      "groupName": "机场选购与比较",
+      "order": 4,
+      "name": "机场价格",
+      "canonicalPath": "/pricing/",
+      "pageType": "CollectionPage",
+      "depth": "T",
+      "priority": "P0",
+      "targetUser": "查核首付、真实月付、折算月均与报价时间的价格敏感读者",
+      "intent": "价格数据查询与分表核对",
+      "primaryKeyword": "机场价格",
+      "secondaryKeywords": [
+        "便宜机场",
+        "机场套餐价格",
+        "机场多少钱一个月"
+      ],
+      "representativeQueries": [
+        "机场价格",
+        "机场多少钱"
+      ],
+      "evidenceIds": [
+        "src:brands-v4.1.1"
+      ],
+      "entityScope": "560条套餐记录 / 716个报价分支",
+      "originalContribution": "周期套餐与一次性总量包物理分表，人民币与美元独立分组，双值冲突与历史快照隔离单列",
+      "relatedTools": [
+        "/tools/cost/",
+        "/tools/traffic/"
+      ],
+      "internalLinks": [
+        "/monthly/",
+        "/annual/",
+        "/backup/",
+        "/compare/"
+      ],
+      "commercialPath": "纯客观报价快照，报价日期 2026-12-27",
+      "desktopLocation": "首页 Row 3 左侧 + Hero 快捷入口「花多少钱」",
+      "mobileLocation": "移动端「机场选购与比较」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "币种隔离 + 周期/一次性分表 + 冲突隔离核查"
+    },
+    {
+      "topicId": "A05",
+      "group": "A",
+      "groupName": "机场选购与比较",
+      "order": 5,
+      "name": "月付机场",
+      "canonicalPath": "/monthly/",
+      "pageType": "CollectionPage",
+      "depth": "S",
+      "priority": "P0",
+      "targetUser": "预算有限、不愿一次性承担年付风险的按月购买读者",
+      "intent": "真实单月可购套餐筛选",
+      "primaryKeyword": "月付机场",
+      "secondaryKeywords": [
+        "可单月购买机场",
+        "低价月付机场"
+      ],
+      "representativeQueries": [
+        "月付机场",
+        "可以一个月一个月买的机场"
+      ],
+      "evidenceIds": [
+        "src:brands-v4.1.1"
+      ],
+      "entityScope": "仅含 billingCycle=month 且无冲突/非历史/非定制的真实月付档",
+      "originalContribution": "强制排除所有不可单月购买的年付折算低价（如 96元/年折8元/月），彻底杜绝伪月付榜单",
+      "relatedTools": [
+        "/tools/cost/"
+      ],
+      "internalLinks": [
+        "/annual/",
+        "/pricing/",
+        "/backup/",
+        "/compare/"
+      ],
+      "commercialPath": "仅展示客观单月实付档位",
+      "desktopLocation": "首页 Row 3 左侧「选购依据 · 编辑推荐」",
+      "mobileLocation": "移动端「机场选购与比较」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "单元测试 + 页面断言：年付折算价零混入"
+    },
+    {
+      "topicId": "A06",
+      "group": "A",
+      "groupName": "机场选购与比较",
+      "order": 6,
+      "name": "年付机场",
+      "canonicalPath": "/annual/",
+      "pageType": "CollectionPage",
+      "depth": "S",
+      "priority": "P1",
+      "targetUser": "评估长期固定用量并权衡年付总支出与预付风险的读者",
+      "intent": "长期成本核算与风险权衡",
+      "primaryKeyword": "年付机场",
+      "secondaryKeywords": [
+        "年付机场风险",
+        "轻量年付套餐"
+      ],
+      "representativeQueries": [
+        "年付机场",
+        "年付机场划算吗"
+      ],
+      "evidenceIds": [
+        "src:brands-v4.1.1"
+      ],
+      "entityScope": "全部已核实年付档位（含首付总额与折算月均双栏）",
+      "originalContribution": "并列展示年付实付总额、月均折算、刷新规则与预付风险清单，标注未注明重置周期的异常记录",
+      "relatedTools": [
+        "/tools/cost/"
+      ],
+      "internalLinks": [
+        "/monthly/",
+        "/backup/",
+        "/pricing/",
+        "/articles/monthly-vs-annual-cost/"
+      ],
+      "commercialPath": "清晰标注首付实付总额与续费待核验状态",
+      "desktopLocation": "首页 Row 3 左侧「选购依据 · 编辑推荐」",
+      "mobileLocation": "移动端「机场选购与比较」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "首付/月均双列核算检查"
+    },
+    {
+      "topicId": "A07",
+      "group": "A",
+      "groupName": "机场选购与比较",
+      "order": 7,
+      "name": "备用机场",
+      "canonicalPath": "/backup/",
+      "pageType": "CollectionPage",
+      "depth": "A",
+      "priority": "P1",
+      "targetUser": "需要按量备用或双通道灾备方案的用户",
+      "intent": "备用流量包筛选与共因故障规避",
+      "primaryKeyword": "备用机场",
+      "secondaryKeywords": [
+        "不限时机场",
+        "一次性流量包机场"
+      ],
+      "representativeQueries": [
+        "备用机场",
+        "不限时流量机场"
+      ],
+      "evidenceIds": [
+        "src:brands-v4.1.1"
+      ],
+      "entityScope": "全部已核实一次性流量包报价分支",
+      "originalContribution": "重点提示一次性总量扣减机制、上游共因故障风险与「不限时≠永久运营」边界",
+      "relatedTools": [
+        "/tools/cost/",
+        "/tools/traffic/"
+      ],
+      "internalLinks": [
+        "/pricing/",
+        "/monthly/",
+        "/articles/one-time-vs-recurring-plans/"
+      ],
+      "commercialPath": "不限时流量包独立单列",
+      "desktopLocation": "首页 Row 3 左侧「选购依据 · 编辑推荐」",
+      "mobileLocation": "移动端「机场选购与比较」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "一次性包独立分表与风险提示检查"
+    },
+    {
+      "topicId": "A08",
+      "group": "A",
+      "groupName": "机场选购与比较",
+      "order": 8,
+      "name": "选购依据",
+      "canonicalPath": "/methodology/",
+      "pageType": "TechArticle",
+      "depth": "S",
+      "priority": "P0",
+      "targetUser": "希望了解本站数据来源、冲突处理、推广独立性与纠错机制的读者",
+      "intent": "信任核验与研究方法透明披露",
+      "primaryKeyword": "机场选购依据",
+      "secondaryKeywords": [
+        "评测方法",
+        "商业推广独立性",
+        "数据核验口径"
+      ],
+      "representativeQueries": [
+        "机场选购依据",
+        "版本查数据来源"
+      ],
+      "evidenceIds": [
+        "src:brands-v4.1.1",
+        "src:master-guide-v4.4"
+      ],
+      "entityScope": "全站事实、证据等级 A/B/C/D、冲突规则与商业隔离机制",
+      "originalContribution": "公开四级证据口径、空值/未知处理、34推广与45非推广隔离及关闭推广一致性承诺",
+      "relatedTools": [
+        "/tools/compatibility/",
+        "/tools/cost/"
+      ],
+      "internalLinks": [
+        "/disclosure/",
+        "/editorial-policy/",
+        "/contact/",
+        "/reviews/"
+      ],
+      "commercialPath": "零推广链接，纯方法与合规披露",
+      "desktopLocation": "首页 Row 3 左侧 + Hero 快捷入口「看依据」",
+      "mobileLocation": "移动端「机场选购与比较」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "方法口径完整度 + 推广披露互链核查"
+    },
+    {
+      "topicId": "B01",
+      "group": "B",
+      "groupName": "系统与设备",
+      "order": 1,
+      "name": "Windows版",
+      "canonicalPath": "/platform/windows/",
+      "pageType": "TechArticle",
+      "depth": "S+",
+      "priority": "P0",
+      "targetUser": "Windows 10 / 11 (x64 & ARM64) 桌面用户",
+      "intent": "Windows 客户端选型、安装包架构区分与服务模式排障",
+      "primaryKeyword": "Windows机场客户端",
+      "secondaryKeywords": [
+        "Windows 11代理客户端",
+        "Windows 10机场软件",
+        "ARM64和x64安装包区别"
+      ],
+      "representativeQueries": [
+        "Windows机场客户端",
+        "Clash Verge Rev Windows安装包怎么选"
+      ],
+      "evidenceIds": [
+        "COMP-WIN-CVR-X64",
+        "COMP-WIN-CVR-ARM64",
+        "COMP-WIN-V2RAYN-X64"
+      ],
+      "entityScope": "Windows 操作系统 + x64/ARM64/x86 架构 + 桌面客户端",
+      "originalContribution": "逐段拆解 Windows 安装包命名规则、WebView2 依赖、服务模式与 TUN 权限验证流程",
+      "relatedTools": [
+        "/tools/compatibility/",
+        "/tools/version-diff/"
+      ],
+      "internalLinks": [
+        "/clients/clash-verge-rev/",
+        "/clients/v2rayn/",
+        "/clients/flclash/",
+        "/guides/install/",
+        "/platform/legacy/"
+      ],
+      "commercialPath": "技术中立，末尾链接兼容机场筛选",
+      "desktopLocation": "首页 Row 1 兼容矩阵 + Row 4 系统与使用指南",
+      "mobileLocation": "移动端「系统与设备」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "覆盖 x64/ARM64/x86 差异与官方入口链接检查"
+    },
+    {
+      "topicId": "B02",
+      "group": "B",
+      "groupName": "系统与设备",
+      "order": 2,
+      "name": "macOS版",
+      "canonicalPath": "/platform/macos/",
+      "pageType": "TechArticle",
+      "depth": "S",
+      "priority": "P0",
+      "targetUser": "Intel Mac 与 Apple Silicon (M1–M4) 用户",
+      "intent": "macOS 芯片架构判断、最低系统版本与 Gatekeeper 安装核对",
+      "primaryKeyword": "macOS机场客户端",
+      "secondaryKeywords": [
+        "Mac机场客户端",
+        "Apple Silicon代理客户端",
+        "Mac芯片架构查看"
+      ],
+      "representativeQueries": [
+        "macOS机场客户端",
+        "Mac电脑怎么选arm64还是x64安装包"
+      ],
+      "evidenceIds": [
+        "COMP-MAC-CVR-ARM64",
+        "COMP-MAC-CVR-X64"
+      ],
+      "entityScope": "macOS (arm64 / x64) + 桌面客户端",
+      "originalContribution": "提供 uname -m / 关于本机架构识别法、Rosetta 2 陷阱说明及开源/付费 macOS 客户端边界",
+      "relatedTools": [
+        "/tools/compatibility/"
+      ],
+      "internalLinks": [
+        "/clients/clash-verge-rev/",
+        "/clients/surge-mac/",
+        "/clients/sing-box-macos/",
+        "/guides/install/"
+      ],
+      "commercialPath": "技术中立",
+      "desktopLocation": "首页 Row 1 兼容矩阵 + Row 4 系统与使用指南",
+      "mobileLocation": "移动端「系统与设备」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "覆盖 Intel vs Apple Silicon 与最低系统版本检查"
+    },
+    {
+      "topicId": "B03",
+      "group": "B",
+      "groupName": "系统与设备",
+      "order": 3,
+      "name": "安卓版",
+      "canonicalPath": "/platform/android/",
+      "pageType": "TechArticle",
+      "depth": "S",
+      "priority": "P0",
+      "targetUser": "Android 手机与平板用户",
+      "intent": "安卓 APK ABI 架构选型、应用渠道核验与 VpnService 权限配置",
+      "primaryKeyword": "安卓机场客户端",
+      "secondaryKeywords": [
+        "Android代理客户端",
+        "arm64-v8a APK选择"
+      ],
+      "representativeQueries": [
+        "安卓机场客户端",
+        "安卓v2rayNG和FlClash怎么选"
+      ],
+      "evidenceIds": [
+        "COMP-ANDROID-V2RAYNG-ARM64",
+        "COMP-ANDROID-FLCLASH-ARM64"
+      ],
+      "entityScope": "Android + arm64-v8a / armeabi-v7a + 安卓客户端",
+      "originalContribution": "拆解 arm64-v8a 与 armeabi-v7a 区别、GitHub/F-Droid/Play 签名一致性与后台保活限制",
+      "relatedTools": [
+        "/tools/compatibility/"
+      ],
+      "internalLinks": [
+        "/clients/v2rayng/",
+        "/clients/flclash/",
+        "/clients/clash-meta-for-android/",
+        "/clients/nekobox-android/"
+      ],
+      "commercialPath": "技术中立",
+      "desktopLocation": "首页 Row 1 兼容矩阵 + Row 4 系统与使用指南",
+      "mobileLocation": "移动端「系统与设备」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "覆盖 ABI、渠道核验与权限说明检查"
+    },
+    {
+      "topicId": "B04",
+      "group": "B",
+      "groupName": "系统与设备",
+      "order": 4,
+      "name": "iOS版",
+      "canonicalPath": "/platform/ios/",
+      "pageType": "TechArticle",
+      "depth": "S",
+      "priority": "P0",
+      "targetUser": "iPhone 与 iPad 用户",
+      "intent": "iOS / iPadOS 系统要求、外区商店条件与客户端授权核查",
+      "primaryKeyword": "苹果机场客户端",
+      "secondaryKeywords": [
+        "iPhone机场客户端",
+        "iPad机场客户端",
+        "Shadowrocket系统要求"
+      ],
+      "representativeQueries": [
+        "苹果机场客户端",
+        "iPhone代理客户端系统要求"
+      ],
+      "evidenceIds": [
+        "COMP-IOS-SHADOWROCKET"
+      ],
+      "entityScope": "iOS / iPadOS + App Store 客户端",
+      "originalContribution": "区分应用本身一次性买断费与机场订阅服务费，强调开发者核对与企业签名安全风险",
+      "relatedTools": [
+        "/tools/compatibility/"
+      ],
+      "internalLinks": [
+        "/clients/shadowrocket/",
+        "/clients/stash/",
+        "/clients/quantumult-x/",
+        "/clients/surge-ios/"
+      ],
+      "commercialPath": "技术中立",
+      "desktopLocation": "首页 Row 1 兼容矩阵 + Row 4 系统与使用指南",
+      "mobileLocation": "移动端「系统与设备」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "覆盖商店区域、开发者核对与订阅格式差异检查"
+    },
+    {
+      "topicId": "B05",
+      "group": "B",
+      "groupName": "系统与设备",
+      "order": 5,
+      "name": "Linux版",
+      "canonicalPath": "/platform/linux/",
+      "pageType": "TechArticle",
+      "depth": "A",
+      "priority": "P1",
+      "targetUser": "Ubuntu、Debian、Fedora、Arch 等 Linux 桌面与终端用户",
+      "intent": "Linux 发行版软件包格式、架构及 TUN 权限配置",
+      "primaryKeyword": "Linux机场客户端",
+      "secondaryKeywords": [
+        "Ubuntu代理客户端",
+        "Linux软件包架构对应"
+      ],
+      "representativeQueries": [
+        "Linux机场客户端",
+        "Linux deb rpm AppImage怎么选"
+      ],
+      "evidenceIds": [
+        "COMP-LINUX-CVR-X64"
+      ],
+      "entityScope": "Linux 发行版 + x86_64/arm64 + GUI/CLI 内核",
+      "originalContribution": "明确 .deb/.rpm/AppImage/AUR 选择路径、CAP_NET_ADMIN 权限与 Wayland 托盘依赖",
+      "relatedTools": [
+        "/tools/compatibility/"
+      ],
+      "internalLinks": [
+        "/clients/clash-verge-rev/",
+        "/clients/v2raya/",
+        "/clients/mihomo/",
+        "/kernels/"
+      ],
+      "commercialPath": "技术中立",
+      "desktopLocation": "首页 Row 1 兼容矩阵 + Row 4 系统与使用指南",
+      "mobileLocation": "移动端「系统与设备」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "覆盖发行版、架构与权限说明检查"
+    },
+    {
+      "topicId": "B06",
+      "group": "B",
+      "groupName": "系统与设备",
+      "order": 6,
+      "name": "路由器",
+      "canonicalPath": "/platform/router/",
+      "pageType": "TechArticle",
+      "depth": "S",
+      "priority": "P0",
+      "targetUser": "OpenWrt 软路由与硬路由家庭网关用户",
+      "intent": "OpenWrt 架构、包管理器、内核模块与插件依赖核查",
+      "primaryKeyword": "路由器机场客户端",
+      "secondaryKeywords": [
+        "OpenWrt代理插件",
+        "OpenClash依赖要求"
+      ],
+      "representativeQueries": [
+        "路由器机场客户端",
+        "OpenWrt安装OpenClash需要什么条件"
+      ],
+      "evidenceIds": [
+        "COMP-ROUTER-OPENCLASH-X64",
+        "COMP-ROUTER-OPENCLASH-MIPSEL"
+      ],
+      "entityScope": "OpenWrt / OpenClash / PassWall2 / Nikki / HomeProxy",
+      "originalContribution": "拆解 fw3(iptables) 与 fw4(nftables)、opkg 与 apk、RAM/Flash 硬性下限与内核分离更新",
+      "relatedTools": [
+        "/tools/compatibility/",
+        "/tools/version-diff/"
+      ],
+      "internalLinks": [
+        "/clients/openclash/",
+        "/clients/passwall2/",
+        "/clients/nikki/",
+        "/clients/homeproxy/"
+      ],
+      "commercialPath": "技术中立",
+      "desktopLocation": "首页 Row 1 兼容矩阵 + Row 4 系统与使用指南",
+      "mobileLocation": "移动端「系统与设备」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "覆盖架构/存储/依赖/内核独立更新检查"
+    },
+    {
+      "topicId": "B07",
+      "group": "B",
+      "groupName": "系统与设备",
+      "order": 7,
+      "name": "多设备",
+      "canonicalPath": "/platform/multi-device/",
+      "pageType": "TechArticle",
+      "depth": "A",
+      "priority": "P1",
+      "targetUser": "同时在电脑、手机、平板和路由器使用同一订阅的用户",
+      "intent": "区分设备数、同时在线 IP 数、并发连接数与跨端订阅兼容",
+      "primaryKeyword": "多设备机场",
+      "secondaryKeywords": [
+        "设备限制",
+        "并发限制",
+        "不同客户端能共用订阅吗"
+      ],
+      "representativeQueries": [
+        "多设备机场",
+        "多设备同时在线限制怎么看"
+      ],
+      "evidenceIds": [
+        "COMP-MULTI-DEVICE-CHECK",
+        "src:brands-v4.1.1"
+      ],
+      "entityScope": "使用条件（非操作系统）+ 79家品牌设备条款口径",
+      "originalContribution": "厘清「不限设备数 ≠ 不限在线 IP ≠ 允许共享账号」以及跨系统订阅格式兼容核查表",
+      "relatedTools": [
+        "/tools/compatibility/",
+        "/tools/cost/"
+      ],
+      "internalLinks": [
+        "/recommend/",
+        "/compare/",
+        "/guides/import/",
+        "/brands/guangsuyun/"
+      ],
+      "commercialPath": "技术决策导向，链接客观套餐对比",
+      "desktopLocation": "首页 Row 1 兼容矩阵（标注使用条件）+ Row 4 系统与使用指南",
+      "mobileLocation": "移动端「系统与设备」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "数据模型明确 kind=usage_condition + 概念区分检查"
+    },
+    {
+      "topicId": "B08",
+      "group": "B",
+      "groupName": "系统与设备",
+      "order": 8,
+      "name": "旧系统",
+      "canonicalPath": "/platform/legacy/",
+      "pageType": "TechArticle",
+      "depth": "S",
+      "priority": "P0",
+      "targetUser": "仍在使用 Windows 7/8、老旧 macOS 或 32 位设备的读者",
+      "intent": "核查旧系统最低运行条件、停更软件风险与安全替代边界",
+      "primaryKeyword": "旧系统客户端兼容性",
+      "secondaryKeywords": [
+        "Windows 7代理客户端",
+        "停止维护客户端风险"
+      ],
+      "representativeQueries": [
+        "旧系统客户端兼容性",
+        "Win7还能用Clash Verge Rev吗"
+      ],
+      "evidenceIds": [
+        "COMP-LEGACY-WIN7-CVR",
+        "COMP-WIN-CVR-X86"
+      ],
+      "entityScope": "使用条件（非操作系统）+ 已停更软件风险说明",
+      "originalContribution": "明确列出停更软件（如原版 Clash/CFW）的 TLS 与安全漏洞风险，严禁默认推荐不安全旧版",
+      "relatedTools": [
+        "/tools/compatibility/",
+        "/tools/version-diff/"
+      ],
+      "internalLinks": [
+        "/platform/windows/",
+        "/guides/rollback/",
+        "/research/client-compatibility/"
+      ],
+      "commercialPath": "纯安全与兼容性警示",
+      "desktopLocation": "首页 Row 1 兼容矩阵（标注使用条件）+ Row 4 系统与使用指南",
+      "mobileLocation": "移动端「系统与设备」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "数据模型明确 kind=usage_condition + 无不安全旧版默认推荐检查"
+    },
+    {
+      "topicId": "C01",
+      "group": "C",
+      "groupName": "版本与技术知识",
+      "order": 1,
+      "name": "版本查询",
+      "canonicalPath": "/versions/",
+      "pageType": "CollectionPage",
+      "depth": "T",
+      "priority": "P0",
+      "targetUser": "核对客户端与内核历史版本号、发布日期与官方出处的用户",
+      "intent": "客户端与内核版本数据库查询",
+      "primaryKeyword": "Clash版本查询",
+      "secondaryKeywords": [
+        "Clash历史版本",
+        "Mihomo内核版本",
+        "客户端版本查询"
+      ],
+      "representativeQueries": [
+        "Clash版本查询",
+        "Clash Verge Rev历史版本"
+      ],
+      "evidenceIds": [
+        "REL-CVR-2.2.3",
+        "REL-MIHOMO-1.19.2",
+        "REL-SINGBOX-1.11.4"
+      ],
+      "entityScope": "clientVersions + kernelVersions 全量入库记录",
+      "originalContribution": "按客户端与内核分表展示版本号、发布日、内置内核映射与官方 Releases 溯源链接",
+      "relatedTools": [
+        "/tools/version-diff/",
+        "/tools/compatibility/"
+      ],
+      "internalLinks": [
+        "/changelog/",
+        "/kernels/",
+        "/clients/",
+        "/guides/rollback/"
+      ],
+      "commercialPath": "纯技术版本库",
+      "desktopLocation": "首页 Row 2 左侧「知识目录」+ 顶部副导航",
+      "mobileLocation": "移动端「版本与知识」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "交互筛选 + 静态表 + 官方出处链接校验"
+    },
+    {
+      "topicId": "C02",
+      "group": "C",
+      "groupName": "版本与技术知识",
+      "order": 2,
+      "name": "内核关系",
+      "canonicalPath": "/kernels/",
+      "pageType": "TechArticle",
+      "depth": "S+",
+      "priority": "P0",
+      "targetUser": "经常混淆 Clash、Mihomo、sing-box、Xray 与客户端软件关系的读者",
+      "intent": "理解客户端、内核、协议、订阅格式与操作系统五层关系",
+      "primaryKeyword": "Mihomo内核版本",
+      "secondaryKeywords": [
+        "Clash和Mihomo关系",
+        "sing-box内核区别",
+        "客户端和内核区别"
+      ],
+      "representativeQueries": [
+        "Clash和Mihomo有什么区别",
+        "客户端和内核的关系"
+      ],
+      "evidenceIds": [
+        "REL-MIHOMO-1.19.2",
+        "REL-SINGBOX-1.11.4"
+      ],
+      "entityScope": "Mihomo / sing-box / Xray-core / Clash Legacy 四类内核",
+      "originalContribution": "给出客户端-内核-协议-订阅-系统映射矩阵，说明为何相同界面切换不同内核会导致节点兼容变化",
+      "relatedTools": [
+        "/tools/compatibility/",
+        "/tools/version-diff/"
+      ],
+      "internalLinks": [
+        "/clients/mihomo/",
+        "/clients/sing-box/",
+        "/clients/clash-verge-rev/",
+        "/research/client-compatibility/"
+      ],
+      "commercialPath": "纯技术知识支柱",
+      "desktopLocation": "首页 Row 2 左侧「知识目录」+ 顶部副导航",
+      "mobileLocation": "移动端「版本与知识」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "内核独立建模 + 与 /clients/mihomo/ 父子分工无正文重复检查"
+    },
+    {
+      "topicId": "C03",
+      "group": "C",
+      "groupName": "版本与技术知识",
+      "order": 3,
+      "name": "升级记录",
+      "canonicalPath": "/changelog/",
+      "pageType": "CollectionPage",
+      "depth": "T",
+      "priority": "P1",
+      "targetUser": "在点击更新前查看具体新增、修复与破坏性配置变化的读者",
+      "intent": "软件与内核变更档案查询",
+      "primaryKeyword": "客户端升级记录",
+      "secondaryKeywords": [
+        "sing-box版本迁移",
+        "Clash Verge Rev版本区别"
+      ],
+      "representativeQueries": [
+        "sing-box版本迁移注意事项",
+        "Clash Verge Rev升级记录"
+      ],
+      "evidenceIds": [
+        "REL-CVR-2.0.3",
+        "REL-SINGBOX-1.11.4"
+      ],
+      "entityScope": "全站版本变更日志与破坏性改动记录",
+      "originalContribution": "标明新增功能、修复、破坏性变更与已知限制，并提供直达版本对比工具的入口",
+      "relatedTools": [
+        "/tools/version-diff/"
+      ],
+      "internalLinks": [
+        "/versions/",
+        "/guides/rollback/",
+        "/clients/clash-verge-rev/",
+        "/clients/sing-box/"
+      ],
+      "commercialPath": "纯技术变更档案",
+      "desktopLocation": "首页 Row 2 左侧「知识目录」",
+      "mobileLocation": "移动端「版本与知识」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "时间线完整度与官方出处检查"
+    },
+    {
+      "topicId": "C04",
+      "group": "C",
+      "groupName": "版本与技术知识",
+      "order": 4,
+      "name": "安装教程",
+      "canonicalPath": "/guides/install/",
+      "pageType": "TechArticle",
+      "depth": "S",
+      "priority": "P0",
+      "targetUser": "首次安装代理客户端并希望核对官方源、校验值与成功标志的用户",
+      "intent": "全平台安全安装前检查、步骤、验收与回滚",
+      "primaryKeyword": "机场客户端安装教程",
+      "secondaryKeywords": [
+        "Clash Verge Rev安装",
+        "代理软件下载校验"
+      ],
+      "representativeQueries": [
+        "Clash Verge Rev怎么安装",
+        "代理客户端安装前检查"
+      ],
+      "evidenceIds": [
+        "COMP-WIN-CVR-X64",
+        "COMP-MAC-CVR-ARM64"
+      ],
+      "entityScope": "六大平台通用安装规范与官方渠道核验",
+      "originalContribution": "先说明适用版本、前置条件与官方渠道，再给出校验方法、成功标志、常见报错与恢复路径",
+      "relatedTools": [
+        "/tools/compatibility/"
+      ],
+      "internalLinks": [
+        "/platform/windows/",
+        "/platform/macos/",
+        "/platform/android/",
+        "/guides/import/",
+        "/guides/rollback/"
+      ],
+      "commercialPath": "技术中立，绝不提供未经核实的第三方镜像包",
+      "desktopLocation": "首页 Row 2 左侧「知识目录」",
+      "mobileLocation": "移动端「版本与知识」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "包含适用版本/前提/成功标志/错误/恢复五要素检查"
+    },
+    {
+      "topicId": "C05",
+      "group": "C",
+      "groupName": "版本与技术知识",
+      "order": 5,
+      "name": "订阅导入",
+      "canonicalPath": "/guides/import/",
+      "pageType": "TechArticle",
+      "depth": "A",
+      "priority": "P0",
+      "targetUser": "购买机场后首次导入订阅或切换不同客户端格式的用户",
+      "intent": "识别订阅格式差异、导入流程与订阅隐私安全防护",
+      "primaryKeyword": "机场订阅导入",
+      "secondaryKeywords": [
+        "机场订阅格式",
+        "Clash YAML与sing-box JSON区别",
+        "不同客户端能共用订阅吗"
+      ],
+      "representativeQueries": [
+        "订阅导入失败怎么看格式",
+        "机场订阅格式区别"
+      ],
+      "evidenceIds": [
+        "src:clients-v4.1"
+      ],
+      "entityScope": "5类主流订阅格式 + 隐私安全规范",
+      "originalContribution": "逐一解析 YAML/JSON/Base64/Conf 差异，并明确隐私红线（严禁向任何在线页面泄露真实订阅链接）",
+      "relatedTools": [
+        "/tools/compatibility/"
+      ],
+      "internalLinks": [
+        "/fix/subscription/",
+        "/kernels/",
+        "/guides/install/",
+        "/privacy/"
+      ],
+      "commercialPath": "技术中立",
+      "desktopLocation": "首页 Row 2 左侧「知识目录」",
+      "mobileLocation": "移动端「版本与知识」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "无敏感订阅输入框断言 + 格式对照表检查"
+    },
+    {
+      "topicId": "C06",
+      "group": "C",
+      "groupName": "版本与技术知识",
+      "order": 6,
+      "name": "订阅失败",
+      "canonicalPath": "/fix/subscription/",
+      "pageType": "TechArticle",
+      "depth": "A",
+      "priority": "P0",
+      "targetUser": "遇到订阅更新报错、解析失败或导入空白的排障读者",
+      "intent": "快速分支定位订阅失败根因并恢复连接",
+      "primaryKeyword": "Clash订阅更新失败",
+      "secondaryKeywords": [
+        "Clash导入失败",
+        "订阅格式不兼容",
+        "更新客户端需要重新订阅吗"
+      ],
+      "representativeQueries": [
+        "Clash订阅更新失败怎么办",
+        "Clash导入订阅报错"
+      ],
+      "evidenceIds": [
+        "src:clients-v4.1"
+      ],
+      "entityScope": "症状→账户→网络→格式→版本→服务状态六步排障树",
+      "originalContribution": "短答直击的 6 分支诊断树，明确每一步成功/停止判定条件与日志关键字核对方法",
+      "relatedTools": [
+        "/tools/compatibility/",
+        "/tools/version-diff/"
+      ],
+      "internalLinks": [
+        "/guides/import/",
+        "/fix/timeout/",
+        "/guides/rollback/",
+        "/kernels/"
+      ],
+      "commercialPath": "纯排障解题，优先效率不灌水",
+      "desktopLocation": "首页 Row 2 左侧「知识目录」",
+      "mobileLocation": "移动端「版本与知识」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "反例 28 验证：短故障页完整覆盖 6 分支排查路径"
+    },
+    {
+      "topicId": "C07",
+      "group": "C",
+      "groupName": "版本与技术知识",
+      "order": 7,
+      "name": "节点超时",
+      "canonicalPath": "/fix/timeout/",
+      "pageType": "TechArticle",
+      "depth": "A",
+      "priority": "P0",
+      "targetUser": "遇到测速全部超时、部分节点失联或系统时间偏移的用户",
+      "intent": "区分单个/部分/全部超时的不同排查路径",
+      "primaryKeyword": "Clash节点全部超时",
+      "secondaryKeywords": [
+        "机场突然不能用了",
+        "代理超时怎么排查"
+      ],
+      "representativeQueries": [
+        "Clash节点全部超时怎么解决",
+        "机场节点突然全部超时"
+      ],
+      "evidenceIds": [
+        "src:clients-v4.1"
+      ],
+      "entityScope": "单节点 / 部分节点 / 全部节点三类超时分支",
+      "originalContribution": "明确区分本地时钟、DNS/TUN 冲突、套餐到期与线路波动；强调单次超时不得推断服务商停运",
+      "relatedTools": [
+        "/tools/compatibility/"
+      ],
+      "internalLinks": [
+        "/fix/subscription/",
+        "/guides/rollback/",
+        "/backup/"
+      ],
+      "commercialPath": "纯排障解题",
+      "desktopLocation": "首页 Row 2 左侧「知识目录」",
+      "mobileLocation": "移动端「版本与知识」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "反例 28 验证：三类超时分支完整 + 无单次异常推断停运"
+    },
+    {
+      "topicId": "C08",
+      "group": "C",
+      "groupName": "版本与技术知识",
+      "order": 8,
+      "name": "回退指南",
+      "canonicalPath": "/guides/rollback/",
+      "pageType": "TechArticle",
+      "depth": "A",
+      "priority": "P1",
+      "targetUser": "升级客户端后无法启动、配置失效或内核冲突需要安全降级的用户",
+      "intent": "备份配置、核对历史版本与安全回退操作",
+      "primaryKeyword": "客户端回退指南",
+      "secondaryKeywords": [
+        "Clash更新后无法使用",
+        "软件升级后配置还在吗"
+      ],
+      "representativeQueries": [
+        "Clash Verge Rev更新后打不开怎么回退",
+        "客户端降级前要备份什么"
+      ],
+      "evidenceIds": [
+        "REL-CVR-2.0.3",
+        "REL-SINGBOX-1.11.4"
+      ],
+      "entityScope": "配置备份 + 官方历史版本核验 + 停止操作条件",
+      "originalContribution": "按「先备份 → 查配置兼容 → 核对官方历史发行页 → 设定停止条件 → 回退后验证」五步执行",
+      "relatedTools": [
+        "/tools/version-diff/"
+      ],
+      "internalLinks": [
+        "/versions/",
+        "/changelog/",
+        "/platform/legacy/",
+        "/fix/subscription/"
+      ],
+      "commercialPath": "纯技术安全恢复指导",
+      "desktopLocation": "首页 Row 2 左侧「知识目录」",
+      "mobileLocation": "移动端「版本与知识」区块",
+      "reviewStatus": "NEEDS_HUMAN_REVIEW",
+      "reviewDueAt": "2027-03-29",
+      "acceptanceMethod": "包含备份、兼容检查、安全风险与停止条件核查"
+    }
+  ]
+}

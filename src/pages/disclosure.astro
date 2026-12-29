@@ -1,0 +1,37 @@
+---
+import TopicPageShell from '../components/TopicPageShell.astro';
+import { SITE_CONFIG } from '../lib/site-config';
+---
+
+<TopicPageShell
+  title="商业推广披露与排序独立性声明 - 版本查"
+  description="完整公开版本查的商业推广标识、佣金说明、主推品牌光速云与 45 家中立非推广品牌的严格隔离政策。"
+  canonicalPath="/disclosure/"
+  h1="商业推广披露与独立排序声明"
+  lead="所有含推广链接的展示位均明确标注佣金披露与 nofollow sponsored 属性；商业合作与客观兼容判定、费用试算及榜单排序完全独立。"
+  depthBadge="合规声明"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '推广披露' }]}
+  answerFirst="版本查（banbencha.com）主推商业合作品牌为光速云（JC-001），并收录 34 家获授权推广组品牌（JC-001 至 JC-034）与 45 家中立非推广品牌（JC-035 至 JC-079）。通过推广链接注册或购买可能为本站带来佣金，但不向读者收取额外费用，且绝不影响客观兼容性查询、费用计算或榜单排序。"
+  relatedLinks={[
+    { label: '选购依据与方法论', href: '/methodology/' },
+    { label: '编辑规范', href: '/editorial-policy/' },
+    { label: '全部 79 家品牌档案', href: '/brands/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>一、推广标识与链接属性规范</h2>
+    <ul>
+      <li><strong>首页独立商业推广位</strong>：位于知识目录之后、与选购模块并列，醒目标注「商业推广 · 可能获得佣金」。</li>
+      <li><strong>链接临近披露</strong>：每一处有效推广链接附近均标注「含推广链接，通过链接注册可能为本站带来佣金」，并强制携带 HTML 属性 <code>target="_blank" rel="nofollow sponsored noopener"</code>。</li>
+      <li><strong>优惠码适用条件</strong>：商业优惠码按原授权信息展示，不自动预填虚假折扣比例；例如光速云优惠码 <code>AMM</code> 明确排除「致敬斯诺克147永久C套餐」与「光速云 · 轻量B版」。</li>
+    </ul>
+
+    <h2>二、非推广组与无推广回归承诺</h2>
+    <p>
+      JC-035 至 JC-079 共 45 家品牌为强制中立非推广档案（<code>nonPromotional = true</code>），永不补造推广码、注册导流链接或变相商业按钮，亦不因缺乏推广合作而压低其客观呈现。通过环境变量 <code>PROMO_ENABLED=false</code> 关闭全站商业推广后，兼容性判定、费用试算、客观月付/年付排序以及全部技术知识页面均保持 100% 一致。
+    </p>
+    <p>
+      如有商业披露争议或链接核查问题，请通过站长 Telegram <code>{SITE_CONFIG.contactTg}</code> 联系勘误。
+    </p>
+  </div>
+</TopicPageShell>

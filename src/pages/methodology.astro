@@ -1,0 +1,73 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../components/TopicPageShell.astro';
+import { SITE_CONFIG } from '../lib/site-config';
+
+const methodologyMd = fs.readFileSync(path.resolve('src/content/topics-deep/buy-methodology.md'), 'utf-8');
+
+const faqItems = [
+  {
+    question: '版本查如何处理不同来源之间相互冲突的价格或兼容结论？',
+    answer: '系统同时保留双方来源与观察日期，先核对币种、套餐周期、软件版本与优惠条件；若冲突无法消除，则强制冻结该字段的确定性支持判定或自动排序资格，绝不静默覆盖。',
+  },
+  {
+    question: '关闭商业推广后，版本查的兼容查询与客观榜单会发生变化吗？',
+    answer: '完全不会。本站通过独立自动化回归测试验证 PROMO_ENABLED=false 与默认构建的兼容性结论、费用试算结果和客观榜单排序 100% 一致。',
+  },
+];
+---
+
+<TopicPageShell
+  title="选购依据与研究方法：数据来源、证据分级、缺失处理与商业独立性 - 版本查"
+  description="公开版本查的数据治理标准、A/B/C/D 四级证据体系、空值与冲突处理、更新复核规则、商业推广隔离与用户纠错渠道。"
+  canonicalPath="/methodology/"
+  h1="选购依据与研究方法论"
+  lead="所有技术结论与价格数据均须可追溯至具体版本、来源与观察日期。本页公开版本查的事实治理、冲突冻结、商业隔离与纠错机制。"
+  depthBadge="S 方法论支柱"
+  topicId="A08"
+  pageType="TechArticle"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '选购依据与方法' }]}
+  answerFirst="版本查坚持「真实性优先于数量与外观」：未知值一律保存为 null（绝不用 0 或空串冒充），未测试明确标注「未测试」（绝不伪造测速图），项目方确认与本站实测物理分列，商业推广位与客观兼容、费用及榜单逻辑完全解耦。"
+  markdownBody={methodologyMd}
+  faqItems={faqItems}
+  relatedLinks={[
+    { label: '推广披露声明', href: '/disclosure/' },
+    { label: '编辑规范与审核流程', href: '/editorial-policy/' },
+    { label: '联系与纠错入口', href: '/contact/' },
+    { label: '万字客户端兼容性研究指南', href: '/research/client-compatibility/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>一、四级证据与事实来源分类</h2>
+    <p>本站所有研究数据与兼容规则均分别标注「证据等级」与「来源类型」，两者互不混淆：</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>证据等级</th><th>定义</th><th>当前项目状态</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A 级</strong></td><td>自有站长控制台数据（GSC / Bing Webmaster 实测曝光与点击）</td><td>未接入（离线导入器已就绪，指标严格保留 null）</td></tr>
+          <tr><td><strong>B 级</strong></td><td>可比市场、设备与语言口径的真实分市场搜索快照</td><td>尚未取得指定地区快照（标记 BLOCKED，不宣称排名）</td></tr>
+          <tr><td><strong>C 级</strong></td><td>公开官方发行文档、GitHub Releases、项目方核实数据库（2026-12-27）与社区公开议题</td><td>本期主力依据（79 家品牌、28 款客户端、4 类内核）</td></tr>
+          <tr><td><strong>D 级</strong></td><td>待验证的人工研究假设与候选关键词组合</td><td>仅进入研究队列，不作为确定性结论发布</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>二、空值、未测试与冲突的硬性处理规则</h2>
+    <ul>
+      <li><strong>未知即未知（null）</strong>：缺少首付、流量刷新周期、系统最低版本或内核支持记录时，保持 <code>null</code> 并展示「尚未核验 / 待核验」，禁止填 0、禁止将缺失等同于「明确不支持」。</li>
+      <li><strong>成功率统计口径</strong>：仅针对有效执行过的测试样本计算 <code>成功数 ÷（成功数 + 失败数）</code>，未执行项单列而不进入分母（例如 8 成功、2 失败、3 未测试时成功率为 80%，绝非 8/13）；无执行记录时显示未知。</li>
+      <li><strong>双值冲突冻结</strong>：凡同一套餐在卡片与详情页价格或流量口径不一致（共 14 档），自动移出客观比价排序并保留双方原文供人工复核。</li>
+    </ul>
+
+    <h2>三、商业推广独立性与信息更新机制</h2>
+    <p>
+      版本查主推商业合作品牌为光速云（JC-001），并收录 34 家获授权推广组品牌与 45 家中立非推广品牌。所有商业推广链接均紧邻明确佣金披露文本，并强制附加 <code>target="_blank" rel="nofollow sponsored noopener"</code>。非推广品牌绝不补造推广码或购买引导，客观排序与兼容性查询在关闭全部推广后保持完全一致。
+    </p>
+    <p>
+      如您发现任何客户端版本变更、官方仓库迁移或套餐价格变动，欢迎通过<a href="/contact/">联系与纠错页</a>或站长 Telegram <code>{SITE_CONFIG.contactTg}</code> 提交出处与截图线索（请勿发送个人订阅链接或密码）。
+    </p>
+  </div>
+</TopicPageShell>

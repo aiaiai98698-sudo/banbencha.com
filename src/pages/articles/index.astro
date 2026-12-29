@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const standaloneArticles = [
+  {
+    title: '机场客户端版本与兼容性完整指南（S++ 万字支柱）',
+    href: '/research/client-compatibility/',
+    tag: 'S++ 旗舰支柱',
+    thumb: '/images/visuals/thumb-windows-compat.svg',
+    summary: '16 章完整拆解操作系统、处理器架构、Clash/Mihomo/sing-box 内核、订阅格式、升级回退与可复算资料覆盖研究。',
+  },
+  {
+    title: 'Clash 客户端与 Mihomo 内核的本质区别与版本对应',
+    href: '/articles/clash-vs-mihomo-kernel/',
+    tag: '核心技术解析',
+    thumb: '/images/visuals/thumb-kernel-chip.svg',
+    summary: '厘清图形客户端外壳与代理内核的关系，解释为何升级外壳不等于更新内核以及新协议兼容依赖。',
+  },
+  {
+    title: '月付与年付真实支出、折算口径与预付风险比较',
+    href: '/articles/monthly-vs-annual-cost/',
+    tag: '消费决策研究',
+    thumb: '/images/visuals/thumb-network-nodes.svg',
+    summary: '从首付现金流、单月可购资格、刷新周期与续费不透明风险出发，拆解如何避免被“折算低月价”误导。',
+  },
+  {
+    title: '不限时总量与周期刷新套餐的区别与临界月用量核算',
+    href: '/articles/one-time-vs-recurring-plans/',
+    tag: '消费决策研究',
+    thumb: '/images/visuals/thumb-network-nodes.svg',
+    summary: '对比一次性总量扣减与按月刷新清零机制，明确“不限时”不代表永久运营的消费边界。',
+  },
+  {
+    title: '如何识别当前使用的客户端版本与底层代理内核版本',
+    href: '/articles/identify-client-version/',
+    tag: '实操核查',
+    thumb: '/images/visuals/thumb-windows-compat.svg',
+    summary: '覆盖 Clash Verge Rev、v2rayN、FlClash、v2rayNG、OpenClash 与 Shadowrocket 的双版本号核对方法。',
+  },
+  {
+    title: '付费前如何验证机场套餐是否真正支持指定客户端',
+    href: '/articles/verify-client-compatibility/',
+    tag: '避坑核查',
+    thumb: '/images/visuals/thumb-kernel-chip.svg',
+    summary: '核查第三方订阅权限、订阅格式、协议版本要求与多设备限制，避免付款后才发现不兼容。',
+  },
+  {
+    title: 'Mihomo 与 sing-box 代理内核全面对比：语法、规则集与客户端选型',
+    href: '/articles/mihomo-vs-sing-box/',
+    tag: '内核选型对比',
+    thumb: '/images/visuals/thumb-kernel-chip.svg',
+    summary: '系统对比 YAML 与严格 JSON 语法、MRS/SRS 规则集、跨版本破坏性变更策略、内存占用与客户端生态。',
+  },
+  {
+    title: '全平台客户端安装包架构选型：x64、ARM64 与 arm64-v8a 对照指南',
+    href: '/articles/x64-vs-arm64-client-packages/',
+    tag: '架构核查实操',
+    thumb: '/images/visuals/thumb-windows-compat.svg',
+    summary: '覆盖 Windows、macOS、Android、Linux 与 OpenWrt 架构识别命令、错装报错特征与官方 SHA-256 核验清单。',
+  },
+  {
+    title: '机场订阅格式全解析：Clash YAML、sing-box JSON 与 Base64/URI 边界',
+    href: '/articles/subscription-formats-yaml-json-base64/',
+    tag: '订阅协议规范',
+    thumb: '/images/visuals/thumb-network-nodes.svg',
+    summary: '解析三大订阅文件结构、HTTP User-Agent 动态返回机制以及公共在线订阅转换服务的隐私泄露风险。',
+  },
+  {
+    title: '系统代理与 TUN 虚拟网卡模式区别：服务权限、终端转发与 DNS 排查',
+    href: '/articles/tun-mode-vs-system-proxy/',
+    tag: '网络栈排障',
+    thumb: '/images/visuals/thumb-windows-compat.svg',
+    summary: '厘清应用层代理与三层虚拟网卡工作原理，解决 CLI 终端、WSL2、游戏分流与 Fake-IP 内网 DNS 冲突。',
+  },
+  {
+    title: '主流代理协议与内核版本支持对照：SS、VMess、Trojan、VLESS Reality 与 Hysteria2',
+    href: '/articles/proxy-protocols-vless-trojan-hysteria2-ss/',
+    tag: '协议兼容矩阵',
+    thumb: '/images/visuals/thumb-kernel-chip.svg',
+    summary: '对照主流传输协议在原版 Clash、Mihomo、sing-box 与 Xray-core 中的版本边界，诊断旧客户端静默丢节点。',
+  },
+  {
+    title: '从停更 Clash for Windows 平滑迁移至 Clash Verge Rev 与 sing-box 检查表',
+    href: '/articles/cfw-to-mihomo-singbox-migration/',
+    tag: '停更迁移实操',
+    thumb: '/images/visuals/thumb-network-nodes.svg',
+    summary: '提供零数据丢失配置迁移步骤、Parsers/Mixins 覆写映射、旧服务模式彻底卸载与 Win7 老机止损方案。',
+  },
+];
+
+// Explicit mapping of all 20 priority research/article topics from Section 13 (no duplicate thin URLs!)
+const twentyTopicMap = [
+  ['01', '机场客户端版本与兼容性完整指南', '/research/client-compatibility/', '独立 S++ 万字支柱'],
+  ['02', '如何识别当前使用的客户端版本', '/articles/identify-client-version/', '独立实操指南'],
+  ['03', 'Clash 客户端与 Mihomo 内核的区别', '/articles/clash-vs-mihomo-kernel/', '独立深度解析'],
+  ['04', '如何选择 Windows 客户端安装包', '/platform/windows/', '合并至 B01 规范专题'],
+  ['05', 'Mac 电脑如何判断芯片架构', '/platform/macos/', '合并至 B02 规范专题'],
+  ['06', '安卓客户端安装来源与版本选择', '/platform/android/', '合并至 B03 规范专题'],
+  ['07', 'iPhone 客户端的系统要求怎么看', '/platform/ios/', '合并至 B04 规范专题'],
+  ['08', 'Linux 软件包与架构的对应关系', '/platform/linux/', '合并至 B05 规范专题'],
+  ['09', 'OpenWrt 安装包与设备适配检查', '/platform/router/', '合并至 B06 规范专题'],
+  ['10', '旧系统还能使用哪些客户端', '/platform/legacy/', '合并至 B08 规范专题'],
+  ['11', '客户端更新之前需要保存什么', '/guides/rollback/', '合并至 C08 规范专题'],
+  ['12', '如何阅读软件版本更新记录', '/changelog/', '合并至 C03 变更档案'],
+  ['13', '订阅导入失败的判断步骤', '/fix/subscription/', '合并至 C06 故障专题'],
+  ['14', '节点全部超时意味着什么', '/fix/timeout/', '合并至 C07 故障专题'],
+  ['15', '软件版本变化与订阅格式问题', '/guides/import/', '合并至 C05 订阅导入'],
+  ['16', '多设备使用需要确认哪些限制', '/platform/multi-device/', '合并至 B07 多设备专题'],
+  ['17', '月付与年付真实支出如何比较', '/articles/monthly-vs-annual-cost/', '独立消费研究'],
+  ['18', '不限时总量与周期套餐的区别', '/articles/one-time-vs-recurring-plans/', '独立消费研究'],
+  ['19', '机场套餐倍率如何计算', '/tools/traffic/', '合并至流量倍率工具页'],
+  ['20', '如何验证机场是否支持指定客户端', '/articles/verify-client-compatibility/', '独立购前核查指南'],
+];
+---
+
+<BaseLayout
+  title="研究与文章中心：客户端兼容性、内核关系与消费决策指南 - 版本查"
+  description="版本查原创研究与深度文章总览，涵盖 20 项优先研究主题的规范归属与零重复 URL 规划。"
+  canonicalPath="/articles/"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '研究与文章' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>研究与文章</span>
+      </nav>
+      <h1>研究与文章中心</h1>
+      <p class="page-hero-lead">
+        所有内容坚持「同意图归并至唯一规范 URL」，避免批量换词套壳建页。下方同时呈现独立深度研究及 20 项本期优先选题的完整承接映射。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="cards-2" style="margin-bottom:24px;">
+        {standaloneArticles.map((a) => (
+          <article class="white-card" style="display:flex; flex-direction:column; gap:10px;">
+            <img src={a.thumb} alt={a.title} width="320" height="180" style="width:100%; height:140px; object-fit:cover; border-radius:12px;" loading="lazy" />
+            <div><span class="platform-kind-tag">{a.tag}</span></div>
+            <h2 style="margin:0; font-size:18px; line-height:1.35;">
+              <a href={a.href} style="color:var(--deep-blue);">{a.title}</a>
+            </h2>
+            <p style="margin:0; font-size:14px; color:var(--text-secondary);">{a.summary}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="white-card" style="margin-bottom:24px;">
+        <h2 class="sec-heading">本期 20 项优先研究与文章归属总表</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>序号</th><th>研究主题</th><th>规范承接 URL</th><th>归并策略</th></tr>
+            </thead>
+            <tbody>
+              {twentyTopicMap.map(([no, title, url, note]) => (
+                <tr>
+                  <td class="num"><code>{no}</code></td>
+                  <td><strong>{title}</strong></td>
+                  <td><a href={url}>{url}</a></td>
+                  <td>{note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="white-card prose-card">
+        <h2>一、版本查的「单一规范归属」编辑架构与反套壳原则</h2>
+        <p>
+          在中文代理工具与机场评测领域，许多内容站点习惯把同一个技术问题按年份、系统版本号或品牌名称批量替换标题，堆砌出数十篇高度雷同的浅薄文章。这种做法不仅制造严重的站内关键词自相残杀（Keyword Cannibalization），更会让读者在排查版本故障或比较套餐支出时迷失在过时且相互矛盾的片段结论中。
+        </p>
+        <p>
+          版本查文章中心从建站第一天起就执行严格的「一意图一规范 URL」归并治理：本期规划的 20 项高频核心研究课题，并非机械拆成 20 篇字数单薄的资讯短文，而是依据用户任务的独立性精准落位——其中具备独立跨平台深度研究价值、需要完整决策模型或实操排查流程的 6 项核心课题（含 1 篇 <a href="/research/client-compatibility/">S++ 万字旗舰兼容支柱</a>与 5 篇独立深度指南）保留独立规范地址；其余 14 项与具体操作系统安装包、路由器依赖、订阅导入、节点排障或倍率工具高度重合的课题，全部作为独立核心章节深度融合进对应专题枢纽与交互工具页，确保每一条入库链接都承载不可替代的技术增量。
+        </p>
+
+        <h2>二、面向四类典型读者的推荐阅读路径</h2>
+        <p>
+          为了帮助不同技术背景的访客最快定位所需资料，文章中心按使用阶段拆出四条循序渐进的阅读路线：
+        </p>
+        <p>
+          <strong>路线一：首次排查版本与架构的桌面或移动用户。</strong>建议先阅读<a href="/articles/identify-client-version/">《如何识别当前使用的客户端版本与底层代理内核版本》</a>，在 3 分钟内查清自己手头正在运行的图形外壳版本号与实际挂载内核版本；随后按设备进入 <a href="/platform/windows/">Windows</a>、<a href="/platform/macos/">macOS</a>、<a href="/platform/android/">Android</a> 或 <a href="/platform/ios/">iOS</a> 系统专题核对安装包架构与系统最低版本。
+        </p>
+        <p>
+          <strong>路线二：困惑于 Clash、Mihomo 与 sing-box 演进的技术进阶者。</strong>可直接从<a href="/articles/clash-vs-mihomo-kernel/">《Clash 客户端与 Mihomo 内核的本质区别与版本对应》</a>切入，再系统精读 <a href="/research/client-compatibility/">16 章万字兼容性指南</a>，彻底理解配置文件语法升级、Fake-IP DNS 冲突与 OpenWrt 路由器的内核替换风险。
+        </p>
+        <p>
+          <strong>路线三：准备下单或续费前的理性消费决策者。</strong>建议将<a href="/articles/verify-client-compatibility/">《付费前如何验证机场套餐是否真正支持指定客户端》</a>、<a href="/articles/monthly-vs-annual-cost/">《月付与年付真实支出与预付风险比较》</a>以及<a href="/articles/one-time-vs-recurring-plans/">《不限时总量与周期刷新套餐的区别》</a>三篇指南连续读完，结合<a href="/tools/cost/">费用试算器</a>算出真实首付门槛与临界月用量后再做决定。
+        </p>
+        <p>
+          <strong>路线四：遇到更新报错或节点失联的紧急排障用户。</strong>请优先进入<a href="/fix/subscription/">订阅更新失败分支排障</a>、<a href="/fix/timeout/">节点全部超时诊断路径</a>与<a href="/guides/rollback/">客户端回退指南</a>，在保留原始配置备份的前提下按最小变更原则定位故障，切勿在不了解配置兼容性的情况下盲目覆盖旧版客户端。
+        </p>
+
+        <h2>三、事实引证、边界标注与定期复查纪律</h2>
+        <p>
+          本中心发布的每一篇研究与教程均与站内统一事实库联动：文中引用的客户端版本号与架构要求必须对应官方 GitHub Releases、官方文档或经核验的知识档案；涉及 79 家品牌套餐数据与 716 个报价分支的示例均标注快照日期（2026-12-27）并遵守「无实测不编造测速、无证据不妄断不支持」底线。读者若发现上游软件发布破坏性新版本或某项操作界面已发生变化，可通过<a href="/editorial-policy/">编辑规范与审校流程</a>查看复查周期并向维护者反馈修订线索。
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,68 @@
+{
+  "envInfo": {
+    "platform": "darwin",
+    "release": "22.6.0",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Core(TM) i7-7820HQ CPU @ 2.90GHz",
+    "cpuCores": 8,
+    "totalMemGb": 16,
+    "nodeVersion": "v24.11.1"
+  },
+  "results": [
+    {
+      "rowCount": 1000,
+      "payloadBytes": 206944,
+      "pipelineMs": 17.35,
+      "sqliteInsertMs": 10.5,
+      "sqliteQueryMs": 0.039,
+      "incrementalRerunMs": 6.71,
+      "incrementalNewRows": 0,
+      "acceptedRows": 990,
+      "duplicateRows": 0,
+      "aviationExcludedRows": 10,
+      "clusterCount": 14,
+      "peakRssMb": 70.9,
+      "peakHeapMb": 10.97,
+      "silentTruncation": false,
+      "rollbackVerified": true,
+      "withinBudget": true
+    },
+    {
+      "rowCount": 10000,
+      "payloadBytes": 2084944,
+      "pipelineMs": 125.56,
+      "sqliteInsertMs": 120.61,
+      "sqliteQueryMs": 0.055,
+      "incrementalRerunMs": 52.21,
+      "incrementalNewRows": 0,
+      "acceptedRows": 9900,
+      "duplicateRows": 0,
+      "aviationExcludedRows": 100,
+      "clusterCount": 14,
+      "peakRssMb": 102.3,
+      "peakHeapMb": 24.87,
+      "silentTruncation": false,
+      "rollbackVerified": true,
+      "withinBudget": true
+    },
+    {
+      "rowCount": 50000,
+      "payloadBytes": 10471284,
+      "pipelineMs": 1154.37,
+      "sqliteInsertMs": 653.85,
+      "sqliteQueryMs": 0.072,
+      "incrementalRerunMs": 259.31,
+      "incrementalNewRows": 0,
+      "acceptedRows": 49500,
+      "duplicateRows": 0,
+      "aviationExcludedRows": 500,
+      "clusterCount": 14,
+      "peakRssMb": 263.36,
+      "peakHeapMb": 97.94,
+      "silentTruncation": false,
+      "rollbackVerified": true,
+      "withinBudget": true
+    }
+  ],
+  "allPass": true
+}

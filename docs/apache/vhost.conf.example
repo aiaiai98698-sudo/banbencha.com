@@ -1,0 +1,29 @@
+# Apache 2.4 VirtualHost Example for banbencha.com (VersionCheck)
+# Adapt ServerAdmin, DocumentRoot, and TLS certificate paths to target host before enabling.
+
+<VirtualHost *:80>
+    ServerName banbencha.com
+    ServerAlias www.banbencha.com
+    Redirect 301 / https://banbencha.com/
+</VirtualHost>
+
+<VirtualHost *:443>
+    ServerName banbencha.com
+    ServerAlias www.banbencha.com
+    DocumentRoot /var/www/banbencha.com/public_html
+
+    SSLEngine on
+    # SSLCertificateFile /etc/letsencrypt/live/banbencha.com/fullchain.pem
+    # SSLCertificateKeyFile /etc/letsencrypt/live/banbencha.com/privkey.pem
+
+    <Directory /var/www/banbencha.com/public_html>
+        Options -Indexes -MultiViews
+        AllowOverride FileInfo Indexes Options=MultiViews
+        Require all granted
+        DirectoryIndex index.html
+    </Directory>
+
+    ErrorDocument 404 /404.html
+    ErrorLog ${APACHE_LOG_DIR}/banbencha-error.log
+    CustomLog ${APACHE_LOG_DIR}/banbencha-access.log combined
+</VirtualHost>

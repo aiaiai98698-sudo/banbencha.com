@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-12-29",
+  "studies": [
+    {
+      "studyId": "STUDY-001",
+      "title": "机场客户端版本与兼容性完整指南（16章 S++ 独立支柱）",
+      "canonicalUrl": "https://banbencha.com/research/client-compatibility/",
+      "evidenceLevel": "C",
+      "recalculateCommand": "npm run research:recalculate",
+      "status": "PASS_TECH_NEEDS_HUMAN_REVIEW"
+    },
+    {
+      "studyId": "STUDY-002",
+      "title": "28款代理客户端与79家品牌档案证据覆盖率研究",
+      "canonicalUrl": "https://banbencha.com/research/",
+      "evidenceLevel": "C",
+      "recalculateCommand": "npm run research:recalculate",
+      "dataFile": "src/data/public/evidence-coverage.json",
+      "status": "PASS_TECH_NEEDS_HUMAN_REVIEW"
+    },
+    {
+      "studyId": "STUDY-003",
+      "title": "自有授权网络实测与节点连通性实验",
+      "canonicalUrl": "https://banbencha.com/reviews/",
+      "evidenceLevel": "NOT_RUN",
+      "status": "NOT_RUN",
+      "reason": "缺少自有跨运营商授权测试账号与测试环境，严禁虚构"
+    }
+  ]
+}

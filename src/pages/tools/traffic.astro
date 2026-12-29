@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="流量倍率与计费量计算器 - 区分实际传输与已计费流量 | 版本查"
+  description="按节点倍率计算计费消耗量，严格区分实际传输量与已计费流量，防止重复相乘导致估算失真。"
+  canonicalPath="/tools/traffic/"
+  pageType="WebApplication"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '工具中心', href: '/tools/' }, { label: '流量倍率计算' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">工具中心</a><span>/</span><span>流量倍率计算</span>
+      </nav>
+      <h1>流量倍率与计费量计算器</h1>
+      <p class="page-hero-lead">
+        强制区分「实际网络传输量」与「机场后台已经计费的用量」：仅前者乘以节点倍率，后者禁用倍率、绝不二次相乘。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="white-card" style="margin-bottom:24px;">
+        <h2 class="sec-heading">倍率计费核算</h2>
+        <form id="traffic-form" novalidate>
+          <div class="tool-grid">
+            <div class="form-field">
+              <label for="t-mode">输入数据口径</label>
+              <select id="t-mode">
+                <option value="actual_transfer" selected>实际传输量（需乘以节点倍率）</option>
+                <option value="already_billed">已计费流量（面板已扣量，禁止再乘倍率）</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="t-amount">流量数值（GB）</label>
+              <input id="t-amount" type="number" step="0.01" value="10" placeholder="如 10" />
+            </div>
+            <div class="form-field">
+              <label for="t-mult">节点倍率（如 0.5、1、1.5、2）</label>
+              <input id="t-mult" type="number" step="0.1" value="2" placeholder="如 2" />
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="submit" class="btn-lime-cta" id="t-calc-btn">计算计费流量</button>
+            <button type="button" class="btn-secondary" id="t-reset-btn">重置</button>
+          </div>
+        </form>
+        <div id="traffic-out" style="margin-top:20px;" aria-live="polite"></div>
+      </div>
+
+      <div class="white-card">
+        <h2 class="sec-heading">倍率计费对照示例（无脚本可读）</h2>
+        <ul>
+          <li><strong>实际传输 10 GB × 倍率 2</strong> → 计费扣除 <strong>20 GB</strong>。</li>
+          <li><strong>后台账单已显示消耗 20 GB（已计费口径）</strong> → 禁用倍率计算，计费结果仍为 <strong>20 GB</strong>，切勿再次乘以 2 误算成 40 GB。</li>
+          <li><strong>倍率未知时</strong>：系统拒绝假设为 1 倍，须在对应套餐条款或节点名称标注中核对实际倍率。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+    const form = document.getElementById('traffic-form');
+    const modeSel = document.getElementById('t-mode');
+    const amtIn = document.getElementById('t-amount');
+    const multIn = document.getElementById('t-mult');
+    const out = document.getElementById('traffic-out');
+
+    function syncDisabled() {
+      const billedMode = modeSel.value === 'already_billed';
+      multIn.disabled = billedMode;
+      multIn.style.opacity = billedMode ? '0.55' : '1';
+    }
+
+    function calcTraffic() {
+      syncDisabled();
+      const mode = modeSel.value;
+      const amtRaw = amtIn.value.trim();
+      const multRaw = multIn.value.trim();
+      if (!amtRaw) {
+        out.innerHTML = `<div class="warning-box">请输入流量数值（GB）。</div>`;
+        return;
+      }
+      const amt = Number(amtRaw);
+      if (!Number.isFinite(amt) || amt < 0 || amt > 1000000) {
+        out.innerHTML = `<div class="warning-box">流量数值不能为负数或超出合理范围。</div>`;
+        return;
+      }
+      if (mode === 'already_billed') {
+        const res = round2(amt);
+        out.innerHTML = `<div class="answer-first-box"><strong>计费结果：${res} GB</strong><p style="margin:6px 0 0; font-size:13.5px;">当前为「已计费流量」口径，已自动禁用倍率乘法，防止二次重复计费。</p></div>`;
+        return;
+      }
+      if (!multRaw) {
+        out.innerHTML = `<div class="warning-box">节点倍率未填写（未知），请核对节点或套餐标注倍率后再计算。</div>`;
+        return;
+      }
+      const mult = Number(multRaw);
+      if (!Number.isFinite(mult) || mult < 0 || mult > 100) {
+        out.innerHTML = `<div class="warning-box">倍率输入无效（须为 0 至 100 之间的合法数字）。</div>`;
+        return;
+      }
+      const billed = round2(amt * mult);
+      out.innerHTML = `<div class="answer-first-box"><strong>计费流量：${billed} GB</strong><p style="margin:6px 0 0; font-size:13.5px;">算式：实际传输 ${amt} GB × 倍率 ${mult} = 计费扣除 ${billed} GB。</p></div>`;
+    }
+
+    modeSel.addEventListener('change', calcTraffic);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calcTraffic();
+    });
+    document.getElementById('t-reset-btn').addEventListener('click', () => {
+      form.reset();
+      syncDisabled();
+      out.innerHTML = '';
+    });
+    calcTraffic();
+  </script>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import TopicPageShell from '../components/TopicPageShell.astro';
+---
+
+<TopicPageShell
+  title="编辑规范与事实核验审核流程 - 版本查"
+  description="公开版本查十阶段内容审核流、事实来源标注标准、反虚构原则与定期复核机制。"
+  canonicalPath="/editorial-policy/"
+  h1="编辑规范与十阶段审核机制"
+  lead="任何 AI 辅助整理或自动化校验都不能替代真人审批；所有关键结论须绑定版本、来源、日期与适用边界。"
+  depthBadge="编辑治理"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '编辑规范' }]}
+  answerFirst="版本查实行「候选 → 研究 → 草稿 → 事实核验 → 技术检查 → 待真人审核 → 获准版本 → 发布 → 需更新 → 归档」十阶段审核流。严禁复制竞品正文、批量换词套壳建页、虚构网络测速或将未知信息写成支持。"
+  relatedLinks={[
+    { label: '研究方法与证据分级', href: '/methodology/' },
+    { label: '推广披露声明', href: '/disclosure/' },
+    { label: '关于本站', href: '/about/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>一、六条不可逾越的编辑红线</h2>
+    <ol>
+      <li><strong>禁止虚构实测</strong>：无完整测试时间、地区、运营商、节点与原始记录时，一律标注「未测试」，禁止生成假延迟、假带宽或假解锁矩阵。</li>
+      <li><strong>禁止混淆未知与不支持</strong>：未查到官方或项目方支持证据时返回「尚未核验」，不将其等同于「明确不支持」。</li>
+      <li><strong>禁止伪造月付低价</strong>：不可单月独立购买的年付套餐绝不混入月付榜。</li>
+      <li><strong>禁止推荐已停更不安全软件</strong>：对停止维护的旧版客户端明确标注安全风险，不设为默认安全推荐。</li>
+      <li><strong>禁止机械套壳与重复建页</strong>：相近问题优先合并为规范页面章节，不为不同年份或关键词批量生成空壳页。</li>
+      <li><strong>禁止绕过真人审批发布</strong>：生产构建脚本内置审批闸门，未获准版本不得进入公开生产包与正式 Sitemap。</li>
+    </ol>
+
+    <h2>二、客户端新版本变更复核流程</h2>
+    <p>
+      当上游客户端或内核发布新版本时，须依次经过「新版本入候选 → 复核官方 Releases → 核对内核与最低系统变化 → 更新事实库 → 反向定位受影响页面 → 重跑兼容性回归测试 → 输出差异报告 → 等待真人审核」，严禁无人值守自动上线。
+    </p>
+  </div>
+</TopicPageShell>

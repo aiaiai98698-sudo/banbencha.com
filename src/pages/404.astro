@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 页面未找到 - 版本查"
+  description="您访问的地址不存在或已迁移，请返回版本查首页或使用站内搜索查找目标客户端与品牌档案。"
+  canonicalPath="/404.html"
+  pageType="WebPage"
+  noindex={true}
+  excludeFromSearch={true}
+>
+  <section class="page-main">
+    <div class="container">
+      <div class="white-card" style="text-align:center; padding:48px 24px; max-width:680px; margin:20px auto;">
+        <div style="font-size:56px; font-weight:900; color:var(--brand-blue); line-height:1;">404</div>
+        <h1 style="margin:12px 0 10px; font-size:24px; color:var(--deep-blue);">未找到您访问的页面</h1>
+        <p style="color:var(--text-secondary); margin:0 0 24px;">
+          该地址不存在或暂未发布。版本查严格返回真实 404 状态，不会将不存在的 URL 强制跳转回首页。
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+          <a href="/" class="btn-lime-cta">返回首页查询 ›</a>
+          <a href="/tools/compatibility/" class="btn-secondary">版本兼容性查询器</a>
+          <a href="/sitemap/" class="btn-secondary">浏览 HTML 网站地图</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

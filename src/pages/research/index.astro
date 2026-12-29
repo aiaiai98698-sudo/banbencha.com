@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DataCharts from '../../components/DataCharts.astro';
+import evidenceStudy from '../../data/public/evidence-coverage.json';
+import { COMPATIBILITY_RULES, PLATFORMS } from '../../lib/site-data';
+
+const g12Items = [
+  {
+    label: '客户端官方源覆盖 (28款)',
+    percent: evidenceStudy.samples.clients.officialSourceCoveragePercent,
+    detail: `${evidenceStudy.samples.clients.withOfficialSourceUrl}/${evidenceStudy.samples.clients.frozenSampleCount}`,
+    tone: 'verified' as const,
+  },
+  {
+    label: '客户端结构化兼容规则覆盖',
+    percent: evidenceStudy.samples.clients.structuredRuleCoveragePercent,
+    detail: `${evidenceStudy.samples.clients.withStructuredCompatibilityRule}/${evidenceStudy.samples.clients.frozenSampleCount}`,
+    tone: 'verified' as const,
+  },
+  {
+    label: '品牌独立客户端说明章节',
+    percent: evidenceStudy.samples.brands.clientSectionCoveragePercent,
+    detail: `${evidenceStudy.samples.brands.withIndependentClientSection}/${evidenceStudy.samples.brands.frozenSampleCount}（缺6家）`,
+    tone: 'partial' as const,
+  },
+  {
+    label: '客户端/内核独立版本时间线',
+    percent: evidenceStudy.samples.clients.releaseTimelineCoveragePercent,
+    detail: `${evidenceStudy.samples.clients.withDocumentedReleaseTimeline}/${evidenceStudy.samples.clients.frozenSampleCount} 核心款`,
+    tone: 'partial' as const,
+  },
+  {
+    label: '本站独立网络测速实测',
+    percent: null,
+    detail: '0/79（未测试）',
+    tone: 'not_run' as const,
+  },
+];
+
+const g07Items = PLATFORMS.map((p) => {
+  const rs = COMPATIBILITY_RULES.filter((r) => r.osId === p.id);
+  return {
+    platformName: p.name,
+    supported: rs.filter((r) => r.result === 'official_supported' || r.result === 'project_supported' || r.result === 'site_verified').length,
+    limited: rs.filter((r) => r.result === 'known_limitations').length,
+    unsupported: rs.filter((r) => r.result === 'explicitly_unsupported').length,
+    conflict: rs.filter((r) => r.result === 'source_conflict').length,
+    unverified: rs.filter((r) => r.result === 'unverified').length,
+  };
+});
+---
+
+<BaseLayout
+  title="原创研究中心 - 版本兼容性证据覆盖研究与可复算数据集 | 版本查"
+  description="版本查原创研究中心：收录独立万字旗舰支柱研究、28款客户端与79家品牌资料覆盖率可复算统计表与方法局限说明。"
+  canonicalPath="/research/"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '原创研究中心' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>原创研究中心</span>
+      </nav>
+      <h1>版本查原创研究中心</h1>
+      <p class="page-hero-lead">
+        所有统计指标均可由本地复算脚本（<code>npm run research:recalculate</code>）从冻结样本重新生成；缺失样本与未执行实测明确单列，绝不伪造趋势或测速结论。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <article class="white-card" style="margin-bottom:24px;">
+        <span class="status-badge status-official_supported" style="margin-bottom:10px;">S++ 旗舰独立万字支柱</span>
+        <h2 style="margin:0 0 10px; font-size:23px; color:var(--deep-blue);">
+          <a href="/research/client-compatibility/">
+            机场客户端版本与兼容性完整指南：从操作系统、软件架构到内核与订阅格式
+          </a>
+        </h2>
+        <p style="font-size:14.5px; color:var(--text-secondary); margin:0 0 14px;">
+          共 16 个完整独立章节，系统剖析客户端界面、代理内核、处理器架构（x86/x64/ARM64/MIPS）、六大平台、Mihomo 与 sing-box 版本迁移、订阅隐私边界及 79 家品牌与 28 款客户端的资料覆盖实证研究。
+        </p>
+        <a href="/research/client-compatibility/" class="btn-lime-cta">阅读万字完整研究支柱 ›</a>
+      </article>
+
+      <div class="white-card">
+        <h2 class="sec-heading">当期冻结样本证据覆盖统计（{evidenceStudy.frozenAt}）</h2>
+        <div class="cards-3" style="margin-bottom:16px;">
+          <div class="plan-metric-tile">
+            <span class="plan-metric-k">客户端官方源覆盖</span>
+            <span class="plan-metric-v num">
+              {evidenceStudy.samples.clients.withOfficialSourceUrl} / {evidenceStudy.samples.clients.frozenSampleCount} ({evidenceStudy.samples.clients.officialSourceCoveragePercent}%)
+            </span>
+          </div>
+          <div class="plan-metric-tile">
+            <span class="plan-metric-k">品牌独立客户端章节</span>
+            <span class="plan-metric-v num">
+              {evidenceStudy.samples.brands.withIndependentClientSection} / {evidenceStudy.samples.brands.frozenSampleCount} ({evidenceStudy.samples.brands.clientSectionCoveragePercent}%)
+            </span>
+          </div>
+          <div class="plan-metric-tile">
+            <span class="plan-metric-k">本站网络实测实验</span>
+            <span class="plan-metric-v">{evidenceStudy.siteMeasuredExperiments.status}（0 场）</span>
+          </div>
+        </div>
+
+        <DataCharts
+          variant="g12"
+          title="G12 事实证据完整度总览（冻结样本实测口径）"
+          subtitle="覆盖 28 款客户端与 79 家品牌档案"
+          observedAt={evidenceStudy.frozenAt}
+          g12Items={g12Items}
+        />
+
+        <DataCharts
+          variant="g07"
+          title="G07 八大平台与使用条件兼容性规则分布"
+          subtitle={`共 ${COMPATIBILITY_RULES.length} 条结构化规则（覆盖 28/28 客户端实体）`}
+          observedAt={evidenceStudy.frozenAt}
+          g07Items={g07Items}
+        />
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>平台 / 使用条件</th>
+                <th>类别</th>
+                <th>适用客户端样本数</th>
+                <th>具备结构化规则数</th>
+                <th>规则覆盖率</th>
+                <th>总规则数</th>
+              </tr>
+            </thead>
+            <tbody>
+              {evidenceStudy.byPlatform.map((row) => (
+                <tr>
+                  <td><strong>{row.platformName}</strong></td>
+                  <td>{row.kind === 'operating_system' ? '操作系统' : '使用条件'}</td>
+                  <td class="num">{row.eligibleClientCount}</td>
+                  <td class="num">{row.coveredClientCount}</td>
+                  <td class="num">{row.evidenceCoveragePercent}%</td>
+                  <td class="num">{row.ruleBreakdown.totalRules}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="white-card prose-card" style="margin-top:24px;">
+        <h2>一、可复算证据覆盖研究的设计逻辑与样本冻结口径</h2>
+        <p>
+          版本查原创研究中心的核心使命，是用公开透明、可本地重复验算的数据工程替代代理软件评测行业长期盛行的主观口号与模糊打分。本中心当期交付的《客户端版本与兼容性资料覆盖研究》基于 2026-12-29 冻结的适用实体样本集构建，涵盖全部 28 款代理客户端与路由器插件、4 类核心代理内核以及 79 家项目方核实品牌档案。所有百分比、分子、分母以及八大平台/使用条件分布图（G12 与 G07）并非手写静态文案，而是直接由本地复算引擎（<code>npm run research:recalculate</code>）从权威 JSON 与 SQLite 事实库自动推导并输出到前台页面。
+        </p>
+        <p>
+          在样本边界设定上，本研究严格区分「操作系统（Windows、macOS、Android、iOS、Linux、OpenWrt 路由器）」与「跨系统使用条件（多设备并发场景、旧系统遗留环境）」，绝不在数据模型中把使用条件误标为操作系统。每当新增一条客户端兼容规则或发现新的上游冲突证据时，重新执行复算命令即可自动同步更新覆盖率统计并刷新反向受影响页面清单，杜绝文章数据与查询工具结论脱节。
+        </p>
+
+        <h2>二、为什么「缺失记录」与「未执行实测」必须严格单列</h2>
+        <p>
+          在消费电子与网络软件评测中，最隐蔽的统计误导来自偷换分母与混淆未知值。版本查研究规范强制实施三项不可妥协的数据纪律：首先，当某款客户端在某一处理器架构上缺少官方发布声明，或某家品牌档案缺少独立客户端适配章节（当期冻结样本中为 6/79 家）时，系统严格记为「尚未核验（<code>unverified</code>）」或 <code>null</code>，绝不把缺失证据等价为「明确不支持」，也不允许用 0 或空字符串掩盖未知事实。
+        </p>
+        <p>
+          其次，在计算实际环境测试成功率时，本站严格执行「成功率 ＝ 成功次数 ÷ 有效执行次数（成功 ＋ 失败）」口径，所有因缺少对应硬件、系统版本或授权测试账号而尚未执行的用例（<code>not_run</code>）必须剥离出分母单独列示。例如面对 8 次成功、2 次失败、3 次未执行的测试矩阵，真实执行成功率为 80%，严禁错误稀释为 8 ÷ 13；而在当期未具备跨运营商真实节点测试授权的前提下，本站独立网络实测覆盖率明确标注为 <code>NOT_RUN（0 场）</code>，绝不借第三方截图或历史主观印象伪造延迟、解锁或在线率图表。
+        </p>
+
+        <h2>三、旗舰万字研究支柱与全站交互工具的数据闭环</h2>
+        <p>
+          本中心最具代表性的学术化技术成果是单页超过两万七千纯正文汉字的 <a href="/research/client-compatibility/">《机场客户端版本与兼容性完整指南》</a>。该支柱文章用 16 个结构化章节完整贯穿「代理服务与内核边界 → 语义化版本号识别 → x86/x64/ARM64/MIPS 架构差异 → 六大运行平台部署核查 → Mihomo 与 sing-box 协议迁移 → 订阅格式隐私边界 → 升级回退与安全止损 → 样本方法论与局限性」全链路。
+        </p>
+        <p>
+          为了让研究结论不止停留在阅读层面，研究中心将所有结构化规则与版本时间线直接注入了全站工具矩阵：读者可以在<a href="/tools/compatibility/">版本兼容性查询器</a>中按系统、架构与订阅格式执行实时本地匹配，在<a href="/tools/version-diff/">版本对比工具</a>中查验官方发布记录中的配置破坏项，或前往<a href="/methodology/">选购依据与方法披露页</a>核对证据等级（A/B/C/D 级）划分标准。未来在获得自有硬件设备与明确授权测试环境后，本中心将按既定实验模板增量追加可复现的实测记录，并始终保留历史冻结版本以供公开审计。
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

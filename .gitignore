@@ -1,0 +1,22 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-preview/
+dist-production/
+dist-nopromo/
+.astro/
+
+# Private Raw Sources, Local SQLite DBs, 134k Offline Keyword Master & Release Archives
+private/
+private-release/
+
+# Local Binary Screenshots, Test Artifacts & OS Noise
+reports/screenshots/
+screenshots/
+test-results/
+playwright-report/
+.DS_Store
+*.log
+*.zip
+.env
+.env.*

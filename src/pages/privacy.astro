@@ -1,0 +1,33 @@
+---
+import TopicPageShell from '../components/TopicPageShell.astro';
+---
+
+<TopicPageShell
+  title="隐私政策与零敏感信息收集声明 - 版本查"
+  description="版本查静态运行架构说明：本地计算不上传订阅 URL、Token 或个人账号凭据，无隐藏追踪脚本。"
+  canonicalPath="/privacy/"
+  h1="隐私政策与订阅安全红线"
+  lead="所有兼容性查询、版本对比、费用试算与站内搜索均在您的本地浏览器完成，本站不要求也不收集任何订阅链接、节点密钥或个人账号凭据。"
+  depthBadge="隐私合规"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '隐私政策' }]}
+  answerFirst="版本查为纯静态架构网站，不依赖持续运行的后端用户数据库。兼容性查询器、费用试算器、流量倍率计算器与 Pagefind 站内搜索全部在浏览器本地执行；输入框已内置规则拦阻订阅 URL、节点 URI 与 Token 提交。"
+  relatedLinks={[
+    { label: '订阅导入与格式安全指南', href: '/guides/import/' },
+    { label: '联系与纠错', href: '/contact/' },
+    { label: '推广披露声明', href: '/disclosure/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>一、本地工具数据流说明</h2>
+    <ul>
+      <li><strong>零后端收集</strong>：在兼容性查询器、费用试算器、版本对比与机场对比中输入的条件不会发送到任何远程服务器。</li>
+      <li><strong>主动敏感内容拦截</strong>：兼容性查询器主动检测 <code>http(s)://...token=</code>、<code>vmess://</code>、<code>vless://</code>、<code>trojan://</code> 等特征，一旦检测到即本地阻断并提醒用户保护订阅隐私。</li>
+      <li><strong>禁止在线订阅转换泄露</strong>：本站永不提供要求粘贴真实订阅 URL 的在线转换服务，并在<a href="/guides/import/">订阅导入指南</a>中明确告知泄露订阅链接的流量盗刷与节点封禁风险。</li>
+    </ul>
+
+    <h2>二、构建产物与原始资料隔离</h2>
+    <p>
+      本站自动化隐私审计（<code>npm run privacy:audit</code>）会在每次构建后扫描全部静态 HTML、JSON、JS、Sitemap 与 Pagefind 索引，确保不包含密钥、私人订阅凭据、未审核草稿、原始私有品牌 TXT 原件、测试数据或本机绝对路径。
+    </p>
+  </div>
+</TopicPageShell>

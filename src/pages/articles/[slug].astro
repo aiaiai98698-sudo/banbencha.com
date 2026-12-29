@@ -1,0 +1,165 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../../components/TopicPageShell.astro';
+
+export function getStaticPaths() {
+  const articles = [
+    {
+      slug: 'clash-vs-mihomo-kernel',
+      file: 'clash-vs-mihomo-kernel.md',
+      title: 'Clash 客户端与 Mihomo 内核的区别：版本、协议与实际影响 - 版本查',
+      h1: 'Clash 客户端与 Mihomo 内核的本质区别',
+      lead: '厘清图形客户端外壳与底层 Mihomo 代理内核的分工，解释为何只升界面不核对内核仍会遇到新协议无法识别。',
+      answerFirst: 'Clash 生态中的图形程序（Clash Verge Rev、FlClash、Clash Party 等）仅负责界面与配置管理，而 Mihomo（原 Clash.Meta）才是执行协议握手与规则分流的独立代理内核。遇到 VLESS Reality、Hysteria 2 或 TUN 异常时，必须核对内核版本号。',
+      faq: [
+        { question: 'Clash 原版停更后，为什么新版订阅仍常被称为 Clash 订阅？', answer: '行业习惯沿用了 YAML 配置语法名称，但实际包含 VLESS、Hysteria 2 等新字段的订阅大多面向 Mihomo（Clash.Meta）内核。' },
+      ],
+    },
+    {
+      slug: 'monthly-vs-annual-cost',
+      file: 'monthly-vs-annual-cost.md',
+      title: '月付与年付真实支出如何比较：首付、折算口径与预付风险 - 版本查',
+      h1: '月付与年付真实支出比较与预付风险拆解',
+      lead: '用清晰的首付现金流、真实月付资格与续费边界框架，避开“8 元/月伪月付”宣传陷阱。',
+      answerFirst: '比较月付与年付必须同时列出「今日实付总现金」「是否支持单月购买」「月均折算」与「续费原价状态」。年付虽然拉低折算月均，但一次性锁定了全年现金流并承担更高的服务波动风险。',
+      faq: [
+        { question: '为什么版本查禁止把 96 元/年且不可单月购买的套餐排进月付榜？', answer: '因为实际首次掏钱是 96 元而不是 8 元，将其混入月付榜会严重误导预算仅够单月试用的读者。' },
+      ],
+    },
+    {
+      slug: 'one-time-vs-recurring-plans',
+      file: 'one-time-vs-recurring-plans.md',
+      title: '不限时总量与周期刷新套餐的区别：临界月用量与运营边界 - 版本查',
+      h1: '不限时总流量与周期刷新套餐的本质区别',
+      lead: '对比一次性总量池扣减与按月刷新清零机制，建立可复算的临界月用量模型，并厘清不限时≠永久运营的边界。',
+      answerFirst: '周期刷新套餐适合每月消耗稳定的高频用户（未用完通常不结转），一次性总流量包则适合用量波动大、低频出差或作为主力备用的用户；但「不限时」仅针对计费规则，绝不构成服务商永久存续承诺。',
+      faq: [
+        { question: '一次性流量包的预计可用月数怎么算才合理？', answer: '仅当用户输入大于 0 的预计月用量时，按「总流量 ÷ 预计月用量」估算参考月数，并叠加节点倍率与服务存续风险综合判断。' },
+      ],
+    },
+    {
+      slug: 'identify-client-version',
+      file: 'identify-client-version.md',
+      title: '如何识别当前使用的客户端版本与底层代理内核版本 - 版本查',
+      h1: '如何准确识别客户端版本与代理内核版本',
+      lead: '覆盖 Clash Verge Rev、v2rayN、FlClash、v2rayNG、OpenClash 与 Shadowrocket 的版本号核对步骤与排障日志读取。',
+      answerFirst: '排查任何兼容性或升级问题前，都必须同时记下四项信息：操作系统及版本号、处理器架构（x64/ARM64/ABI）、图形客户端版本号，以及软件设置页中当前实际激活的底层内核名称与版本号。',
+      faq: [
+        { question: '为什么有时候客户端界面版本号很高，但内核版本却停留在旧版？', answer: '部分支持多内核切换的客户端允许用户自定义或锁定旧版核心文件，更新外壳程序时未必自动替换已固定的核心二进制。' },
+      ],
+    },
+    {
+      slug: 'verify-client-compatibility',
+      file: 'verify-client-compatibility.md',
+      title: '付费前如何验证机场套餐是否支持指定客户端与内核 - 版本查',
+      h1: '购前核查清单：如何验证机场支持你的目标客户端',
+      lead: '在下单前核实第三方订阅权限、YAML/JSON 格式支持、新协议内核要求与多设备限制，避免付费后无法导入。',
+      answerFirst: '验证机场与目标客户端兼容性不能只看宣传语里的“全平台支持”，必须逐项核实：是否开放第三方通用订阅链接、输出格式是否匹配你的内核（Mihomo YAML / sing-box JSON / Base64）、单套餐设备数与在线 IP 上限以及是否存在双值条款分歧。',
+      faq: [
+        { question: '机场写着“全平台客户端支持”，是不是一定支持 Clash Verge Rev 和 OpenClash？', answer: '不一定。部分品牌仅提供自有闭源客户端而不向低价档位开放第三方订阅导出，必须在购买前核查对应套餐的订阅权限条款。' },
+      ],
+    },
+    {
+      slug: 'mihomo-vs-sing-box',
+      file: 'mihomo-vs-sing-box.md',
+      title: 'Mihomo 与 sing-box 内核全面对比：语法、规则集与客户端选型 - 版本查',
+      h1: 'Mihomo 与 sing-box 代理内核全面对比',
+      lead: '从 YAML 与严格 JSON 配置体系、MRS 与 SRS 二进制规则集、版本迭代破坏性政策到路由器内存占用，系统拆解两大主流内核如何选择。',
+      answerFirst: 'Mihomo（原 Clash.Meta）胜在高度兼容现有机场 YAML 订阅生态与图形客户端易用性，适合多数桌面与 OpenClash 用户；sing-box 胜在模块化统一架构、严格 JSON 校验与低内存占用，适合关注配置规范化、HomeProxy/官方多端客户端或精细路由控制的技术用户，但跨次版本（1.9→1.10→1.11）更需关注废弃字段迁移。',
+      faq: [
+        { question: '大多数机场默认提供 Clash 订阅，能直接导入 sing-box 内核使用吗？', answer: '不能原样直接导入。sing-box 采用严格的 JSON 出站与路由结构，必须使用支持多格式输出的订阅地址、受信任本地转换器或原生支持双内核的客户端进行转换核验。' },
+        { question: 'Mihomo 的 MRS 规则集和 sing-box 的 SRS 规则集可以互相通用吗？', answer: '不能通用。MRS 与 SRS 分别是两个内核各自编译的二进制规则集格式，仅在对应内核版本中生效，跨内核迁移时需同步更换规则源链接。' },
+      ],
+    },
+    {
+      slug: 'x64-vs-arm64-client-packages',
+      file: 'x64-vs-arm64-client-packages.md',
+      title: '代理客户端 x64、ARM64 与 arm64-v8a 安装包选型对照指南 - 版本查',
+      h1: '全平台客户端安装包架构选型：x64、ARM64 与 arm64-v8a',
+      lead: '涵盖 Windows、macOS、Android、Linux 与 OpenWrt 架构识别命令、错装报错特征与 SHA-256 校验方法，彻底告别下错安装包。',
+      answerFirst: '选购客户端安装包的第一原则是严格匹配宿主 CPU 指令集：主流 Intel/AMD 桌面 PC 选 x64（amd64/x86_64），Apple Silicon（M1–M4）与骁龙笔记本选 ARM64（aarch64），近六年主流安卓手机选 arm64-v8a，OpenWrt 路由器则须先执行 opkg/apk 架构命令核对后再选对应包。',
+      faq: [
+        { question: '在 Apple Silicon（M 系列芯片）Mac 上装了 Intel x64 版本客户端会怎样？', answer: '即便借助 Rosetta 2 可以勉强启动界面，也会带来额外内存与电量开销，且在开启 TUN 系统扩展或加载底层代理内核时更容易触发架构冲突，应优先选择官方 arm64 原生包。' },
+        { question: '安卓手机不知道选 arm64-v8a 还是 armeabi-v7a 怎么办？', answer: '绝大多数 2019 年后发布的主流 64 位安卓手机均优先选择 arm64-v8a（体积更小且性能更佳）；仅老旧 32 位设备需选 armeabi-v7a，不确定时可先核对设备 CPU 信息或选用官方 universal 通用包。' },
+      ],
+    },
+    {
+      slug: 'subscription-formats-yaml-json-base64',
+      file: 'subscription-formats-yaml-json-base64.md',
+      title: '机场订阅格式解析：Clash YAML、sing-box JSON 与 Base64 边界 - 版本查',
+      h1: '机场订阅格式全解析：YAML、JSON 与 Base64/URI 兼容边界',
+      lead: '拆解三大主流订阅文件结构、HTTP User-Agent 动态协商机制、字段不兼容原因以及公共在线订阅转换服务的隐私泄露风险。',
+      answerFirst: 'Base64/URI 列表仅包含节点连接参数（不含规则），Clash/Mihomo YAML 打包了节点、策略组、分流规则与 DNS 配置，sing-box JSON 则采用强类型结构化出站与路由定义。切勿将含个人鉴权 Token 的真实订阅地址粘贴进不受信任的公共在线转换网站。',
+      faq: [
+        { question: '为什么同一个机场订阅链接，在浏览器打开和在 Clash 客户端更新返回的内容不一样？', answer: '许多机场订阅接口会根据请求头中的 HTTP User-Agent 动态识别客户端类型，向 Clash/Mihomo 返回 YAML 完整配置、向 v2rayNG 返回 Base64 节点列表、向 sing-box 返回 JSON 模板。' },
+        { question: '使用第三方公共在线订阅转换网站会带来什么安全风险？', answer: '提交真实订阅 URL 意味着将个人专属账户 Token 暴露给第三方服务器日志，可能导致流量被盗刷、设备并发数被占满或节点信息泄露；确需转换应优先采用客户端内置覆写或本地自建转换工具。' },
+      ],
+    },
+    {
+      slug: 'tun-mode-vs-system-proxy',
+      file: 'tun-mode-vs-system-proxy.md',
+      title: '系统代理与 TUN 虚拟网卡模式区别：服务权限、终端转发与 DNS 排查 - 版本查',
+      h1: '系统代理与 TUN 虚拟网卡模式深度对比与排障',
+      lead: '详解应用层代理与网络层虚拟网卡转发的架构差异，说明为何终端命令、WSL2 与游戏不走系统代理，以及服务权限与 Fake-IP DNS 冲突解法。',
+      answerFirst: '系统代理仅向遵守系统设置的浏览器等应用通告本地 HTTP/SOCKS 端口，权限要求低且对局域网干扰最小；TUN 模式则在操作系统网络栈注册虚拟网卡接管三层/四层流量，可自动覆盖命令行终端、开发工具与 UDP 应用，但依赖服务模式管理员权限并需妥善处理 DNS 与企业 VPN 冲突。',
+      faq: [
+        { question: '为什么浏览器已经能正常访问海外网页，但终端里的 git、npm 或 curl 依然连接超时？', answer: '因为大多数命令行工具默认不读取操作系统图形界面的「系统代理」设置；可以通过在终端显式导出 HTTP_PROXY/HTTPS_PROXY 环境变量，或开启客户端 TUN 虚拟网卡模式解决。' },
+        { question: '开启 TUN 模式后公司内网、校园网认证页或局域网 NAS 打不开怎么办？', answer: '通常是虚拟网卡接管了私有网段路由或 Fake-IP DNS 劫持了内网域名所致；应将私有网段（10.0.0.0/8、172.16.0.0/12、192.168.0.0/16）及内网域名后缀加入直连与 Fake-IP 过滤白名单。' },
+      ],
+    },
+    {
+      slug: 'proxy-protocols-vless-trojan-hysteria2-ss',
+      file: 'proxy-protocols-vless-trojan-hysteria2-ss.md',
+      title: '代理协议与内核版本对照：SS、VMess、Trojan、VLESS Reality 与 Hysteria2 - 版本查',
+      h1: '主流代理协议与代理内核版本支持对照表',
+      lead: '梳理 Shadowsocks/SS-2022、VMess、Trojan、VLESS Reality、Hysteria2、TUIC v5 与 AnyTLS 的内核支持边界，避免旧客户端导入静默丢节点。',
+      answerFirst: '机场套餐是否能在设备上正常跑通，直接取决于节点所用传输协议是否落在当前内核支持范围内：原版归档 Clash 内核停留在 SS/VMess/Trojan 时代，遇到 VLESS Reality、Hysteria2、TUIC v5 或 AnyTLS 节点时，必须升级至对应版本的 Mihomo、sing-box 或 Xray-core 生态客户端。',
+      faq: [
+        { question: '为什么同一份机场订阅在新版 Clash Verge Rev 里有 40 个节点，在旧客户端里只剩不到一半？', answer: '旧版客户端或原版 Clash 内核不认识订阅中新增的 hysteria2、vless（含 reality-opts）或 tuic 协议类型，解析阶段往往会静默跳过不识别的节点甚至整份配置报错。' },
+        { question: 'Hysteria2 和 VLESS Reality 在底层传输层上有什么本质区别？', answer: 'VLESS Reality 基于 TCP 传输与真实站点 TLS 握手特征，在限制 UDP 的企业/校园网络环境下适应性更广；Hysteria2 基于 UDP/QUIC 协议与自定义拥塞控制，若本地运营商对 UDP 限速或阻断则需回退至 TCP 类节点。' },
+      ],
+    },
+    {
+      slug: 'cfw-to-mihomo-singbox-migration',
+      file: 'cfw-to-mihomo-singbox-migration.md',
+      title: '从停更 Clash for Windows 迁移至 Clash Verge Rev 与 sing-box 检查表 - 版本查',
+      h1: '停更 Clash for Windows 平滑迁移至 Mihomo 与 sing-box 检查表',
+      lead: '完整拆解旧配置导出、Parsers/Mixins 到全局覆写的规则映射、旧服务模式与系统代理清理，以及 Windows 7 老机器的止损替代路径。',
+      answerFirst: '原版 Clash for Windows（CFW）与 Clash Core 早已停止安全更新，继续沿用不仅面临旧版 Electron 安全风险，也无法解析现代 VLESS Reality 与 Hysteria2 订阅。迁移时切勿直接复制旧程序二进制内核文件，只需备份原始订阅 URL 与自定义分流规则，卸载旧服务模式后导入现代 Mihomo 或 sing-box 客户端即可。',
+      faq: [
+        { question: '从 Clash for Windows 迁移到 Clash Verge Rev 需要重新购买机场或重置订阅吗？', answer: '不需要重新购买套餐。绝大多数原 CFW 订阅链接可直接导入基于 Mihomo 内核的 Clash Verge Rev，仅需在确认新客户端连通正常后清理旧版 CFW 的自启与系统服务。' },
+        { question: '原本在 CFW 里写的 Parsers 或 Mixin 规则怎么迁到新版客户端？', answer: '不要直接覆盖整个配置文件目录；应先提取原 Parsers/Mixin 中的自定义分流规则与 DNS 段落，在 Clash Verge Rev 中通过「全局扩展配置（Merge）」或「全局扩展脚本」按模块逐项迁入并验证语法。' },
+      ],
+    },
+  ];
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const markdownBody = fs.readFileSync(path.resolve(`src/content/articles-deep/${article.file}`), 'utf-8');
+---
+
+<TopicPageShell
+  title={article.title}
+  description={article.lead}
+  canonicalPath={`/articles/${article.slug}/`}
+  h1={article.h1}
+  lead={article.lead}
+  depthBadge="深度研究文章"
+  pageType="Article"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '研究与文章', href: '/articles/' }, { label: article.h1 }]}
+  answerFirst={article.answerFirst}
+  markdownBody={markdownBody}
+  faqItems={article.faq}
+  relatedLinks={[
+    { label: 'S++ 万字客户端兼容性完整指南', href: '/research/client-compatibility/' },
+    { label: '版本兼容性查询器', href: '/tools/compatibility/' },
+    { label: '机场费用试算器', href: '/tools/cost/' },
+    { label: '流量倍率计算器', href: '/tools/traffic/' },
+    { label: '全部研究与 20 题映射表', href: '/articles/' },
+  ]}
+/>

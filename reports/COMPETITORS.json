@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-29",
+  "evidenceLevel": "C",
+  "aviationExcludedCount": 0,
+  "note": "基于 9 个公开复核来源主机名去重统计（同一主机同一查询多页仅计 1 次命中）；不含未取得的分市场排名权重。",
+  "hosts": [
+    {
+      "hostname": "github.com",
+      "queryHits": 2,
+      "urlCount": 2,
+      "matchedQueries": [
+        "clash verge rev版本区别",
+        "路由器机场客户端"
+      ]
+    },
+    {
+      "hostname": "jichanglab.pro",
+      "queryHits": 2,
+      "urlCount": 2,
+      "matchedQueries": [
+        "clash订阅更新失败",
+        "机场价格"
+      ]
+    },
+    {
+      "hostname": "clashverge.dev",
+      "queryHits": 1,
+      "urlCount": 1,
+      "matchedQueries": [
+        "clash verge rev下载"
+      ]
+    },
+    {
+      "hostname": "jichangkira.top",
+      "queryHits": 1,
+      "urlCount": 1,
+      "matchedQueries": [
+        "机场推荐clash"
+      ]
+    },
+    {
+      "hostname": "sing-box.sagernet.org",
+      "queryHits": 1,
+      "urlCount": 1,
+      "matchedQueries": [
+        "sing-box版本迁移"
+      ]
+    },
+    {
+      "hostname": "tizi-boke.cc",
+      "queryHits": 1,
+      "urlCount": 1,
+      "matchedQueries": [
+        "机场评测"
+      ]
+    },
+    {
+      "hostname": "wiki.metacubex.one",
+      "queryHits": 1,
+      "urlCount": 1,
+      "matchedQueries": [
+        "mihomo内核版本"
+      ]
+    }
+  ]
+}

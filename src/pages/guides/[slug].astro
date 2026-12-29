@@ -1,0 +1,82 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../../components/TopicPageShell.astro';
+import { TOPIC_MATRIX_24 } from '../../lib/topic-registry';
+
+export function getStaticPaths() {
+  const specs = [
+    {
+      slug: 'install',
+      topicId: 'C04',
+      file: 'guides-install.md',
+      title: '机场代理客户端安全安装教程：版本核对、官方渠道校验与成功标志 - 版本查',
+      h1: '代理客户端官方安装前检查与验收教程',
+      lead: '先核对系统架构、最低版本与官方发布源，再执行安装、校验成功标志与准备异常恢复路径，远离第三方魔改包。',
+      answerFirst: '安全安装任何代理客户端均须遵守五步闭环：确认 CPU 架构与系统版本 → 核对 GitHub 官方仓库或正版 App Store 开发者 → 校验文件后缀与 SHA-256 → 核查内核启动与端口监听成功标志 → 保留卸载或回退恢复路径。',
+      faq: [
+        { question: '从搜索引擎结果直接下载的“中文破解版”客户端有哪些风险？', answer: '非官方二次打包可能夹带窃取订阅链接、劫持系统代理或静默替换内核的恶意代码，本站仅指引至上游官方仓库或官方应用商店。' },
+        { question: '安装完成能打开界面就说明代理内核已经正常启动了吗？', answer: '不是。界面壳进程与底层 Mihomo/sing-box/Xray 内核分离，必须确认控制面板内核版本显示正常、端口处于监听状态且日志无权限报错。' },
+      ],
+    },
+    {
+      slug: 'import',
+      topicId: 'C05',
+      file: 'guides-import.md',
+      title: '机场订阅导入与格式差异指南：YAML、JSON、Base64 与隐私保护 - 版本查',
+      h1: '订阅格式差异、导入核查与隐私安全边界',
+      lead: '分清 Clash YAML、Mihomo YAML、sing-box JSON、Base64 URI 与 Surge Conf 的结构区别，严守不泄露真实订阅 URL 的安全红线。',
+      answerFirst: '导入订阅前必须确保客户端所用内核与订阅格式匹配：Clash/Mihomo 类客户端对应 YAML，sing-box 对应强类型 JSON，v2rayN/v2rayNG 常用 Base64/URI。严禁将包含个人 Token 的真实订阅地址粘贴到未知网页工具。',
+      faq: [
+        { question: '为什么同一条订阅链接导入不同客户端后，显示的节点数量不一样？', answer: '不同客户端或旧版内核遇到无法识别的新协议（如 VLESS Reality、Hysteria 2 或 AnyTLS）时会静默跳过对应节点，表现为节点总数缩水或列表空白。' },
+        { question: '版本查网站支持粘贴我的机场订阅链接在线检测兼容性吗？', answer: '绝对不支持。订阅链接等同于您的账号流量通行证，本站兼容性工具仅接受软件枚举与版本号，并主动拦阻任何含订阅 URL 或 Token 的输入。' },
+      ],
+    },
+    {
+      slug: 'rollback',
+      topicId: 'C08',
+      file: 'guides-rollback.md',
+      title: '客户端升级失败安全回退指南：备份配置、历史版本核验与恢复 - 版本查',
+      h1: '客户端与内核安全回退恢复指南',
+      lead: '升级后打不开、服务模式报错或配置不兼容？按「先备份 → 查配置兼容 → 核对官方历史版本 → 设定停止条件 → 回退验收」五步安全操作。',
+      answerFirst: '执行客户端降级回退的第一原则是「先完整备份配置与覆写脚本目录，再从官方历史 Releases 下载对应架构旧版」，并核对新版写入的数据库或配置字段是否向下兼容，绝不盲目退回已停止安全维护的远古版本。',
+      faq: [
+        { question: '直接覆盖安装旧版本客户端会清空我保存的配置文件吗？', answer: '部分跨大版本升级（如 1.x 与 2.x 之间）会改写配置文件结构或索引数据库，直接降级覆盖可能导致启动报错甚至重置配置，操作前务必手动备份整个配置文件夹。' },
+        { question: '什么时候应当停止回退操作而不是继续退向更老的版本？', answer: '一旦目标旧版本已停止上游维护、不支持当前机场使用的必需协议（如 Hysteria 2），或存在已知安全漏洞时，应立即停止降级并排查配置迁移或更换维护中的客户端。' },
+      ],
+    },
+  ];
+  return specs.map((spec) => ({
+    params: { slug: spec.slug },
+    props: { spec, topic: TOPIC_MATRIX_24.find((t) => t.topicId === spec.topicId)! },
+  }));
+}
+
+const { spec, topic } = Astro.props;
+const markdownBody = fs.readFileSync(path.resolve(`src/content/topics-deep/${spec.file}`), 'utf-8');
+---
+
+<TopicPageShell
+  title={spec.title}
+  description={spec.lead}
+  canonicalPath={topic.canonicalPath}
+  h1={spec.h1}
+  lead={spec.lead}
+  depthBadge={`${topic.depth} 技术教程`}
+  topicId={topic.topicId}
+  pageType="TechArticle"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '知识目录', href: '/versions/' }, { label: topic.name }]}
+  answerFirst={spec.answerFirst}
+  markdownBody={markdownBody}
+  faqItems={spec.faq}
+  relatedLinks={[
+    { label: '版本兼容性查询器', href: '/tools/compatibility/' },
+    { label: '全平台 x64/ARM64 安装包选型指南', href: '/articles/x64-vs-arm64-client-packages/' },
+    { label: 'YAML / JSON / Base64 订阅格式解析', href: '/articles/subscription-formats-yaml-json-base64/' },
+    { label: '停更 CFW 平滑迁移至 Mihomo / sing-box 检查表', href: '/articles/cfw-to-mihomo-singbox-migration/' },
+    { label: '客户端版本对比（Version Diff）', href: '/tools/version-diff/' },
+    { label: '订阅更新失败排障', href: '/fix/subscription/' },
+    { label: '节点超时排障指南', href: '/fix/timeout/' },
+    { label: '客户端版本查询库', href: '/versions/' },
+  ]}
+/>

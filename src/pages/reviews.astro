@@ -1,0 +1,153 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../components/TopicPageShell.astro';
+import DataCharts from '../components/DataCharts.astro';
+import evidenceStudy from '../data/public/evidence-coverage.json';
+import { BRANDS, CONFLICTS, OFFERS, PLANS } from '../lib/site-data';
+
+const reviewsMd = fs.readFileSync(path.resolve('src/content/topics-deep/buy-reviews.md'), 'utf-8');
+const g12Items = [
+  {
+    label: '客户端官方源核对 (28款)',
+    percent: evidenceStudy.samples.clients.officialSourceCoveragePercent,
+    detail: `${evidenceStudy.samples.clients.withOfficialSourceUrl}/${evidenceStudy.samples.clients.frozenSampleCount}`,
+    tone: 'verified' as const,
+  },
+  {
+    label: '客户端结构化规则覆盖',
+    percent: evidenceStudy.samples.clients.structuredRuleCoveragePercent,
+    detail: `${evidenceStudy.samples.clients.withStructuredCompatibilityRule}/${evidenceStudy.samples.clients.frozenSampleCount}`,
+    tone: 'verified' as const,
+  },
+  {
+    label: '品牌独立客户端章节覆盖',
+    percent: evidenceStudy.samples.brands.clientSectionCoveragePercent,
+    detail: `${evidenceStudy.samples.brands.withIndependentClientSection}/${evidenceStudy.samples.brands.frozenSampleCount}`,
+    tone: 'partial' as const,
+  },
+  {
+    label: '本站独立测速与解锁实测',
+    percent: null,
+    detail: '0/79（未测试）',
+    tone: 'not_run' as const,
+  },
+];
+
+const promoCount = BRANDS.filter((b) => b.promoGroup).length;
+const neutralCount = BRANDS.filter((b) => b.nonPromotional).length;
+const clientDocCount = BRANDS.filter((b) => b.clientSectionPresent).length;
+const faqItems = [
+  {
+    question: '为什么版本查所有 79 家机场档案的实测栏都显示「未测试」？',
+    answer: '根据本站数据真实性红线，只有由本站或明确授权环境执行、并保留完整时间、运营商、节点、样本量与原始证据记录的测量才能标为已实测。在尚未执行独立网络实测前，绝不伪造晚高峰速度、延迟或流媒体解锁结果。',
+  },
+  {
+    question: '品牌档案核实通过（2026-12-27）是否等于长期稳定或当前一定可购？',
+    answer: '不等于。2026-12-27 的核实状态代表项目方已确认本批文字与价格快照完成整理导入，不代表商家实时运营状态、未来续费价格或退款承诺。',
+  },
+];
+---
+
+<TopicPageShell
+  title="机场评测中心：品牌档案、资料核对、编辑分析与实测边界 - 版本查"
+  description="区分品牌档案、资料核对、编辑分析与本站实测四层状态，公开 79 家机场证据覆盖度、字段冲突与测试局限。"
+  canonicalPath="/reviews/"
+  h1="机场评测与证据核验中心"
+  lead="严格区分「品牌档案」「资料核对」「编辑分析」与「本站实测」，所有页面均标明证据等级、核验日期与适用限制，拒绝伪造测速图与综合星级。"
+  depthBadge="S 评测中心"
+  topicId="A02"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场评测' }]}
+  answerFirst="截至 2026-12-29，版本查已完整导入 79 家品牌档案（推广组 34 家、非推广中立组 45 家）、560 条原始套餐记录与 716 个报价分支，核验基准日 2026-12-27。当前全部 79 家品牌的网络测速与流媒体解锁实测状态均为「未测试（NOT_RUN）」，本评测中心以条款拆解、计费口径验证与客户端兼容性资料审查为核心贡献。"
+  markdownBody={reviewsMd}
+  faqItems={faqItems}
+  relatedLinks={[
+    { label: '全部 79 家品牌档案目录', href: '/brands/' },
+    { label: '机场交互横向对比', href: '/compare/' },
+    { label: '机场价格数据中心', href: '/pricing/' },
+    { label: '选购依据与评测方法', href: '/methodology/' },
+    { label: '光速云品牌档案（JC-001）', href: '/brands/guangsuyun/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>一、四层评测与证据状态划分</h2>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>状态层级</th>
+            <th>含义与范围</th>
+            <th>当前完成规模</th>
+            <th>不可推断的结论</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 品牌档案（Brand Archive）</strong></td>
+            <td>整理品牌标识、套餐原名、原价、周期、额度原文及商家描述字段</td>
+            <td class="num">{BRANDS.length} 家 / {PLANS.length} 档</td>
+            <td>不等同于长期稳定运营或高性价比排名</td>
+          </tr>
+          <tr>
+            <td><strong>2. 资料核对（Data Verification）</strong></td>
+            <td>拆解报价分支、隔离双值冲突、核对月付资格与推广链接完整性</td>
+            <td class="num">{OFFERS.length} 分支 / {CONFLICTS.length} 项冲突登记</td>
+            <td>不等同于商家实时结算页可用性</td>
+          </tr>
+          <tr>
+            <td><strong>3. 编辑分析（Editorial Analysis）</strong></td>
+            <td>结合设备架构、客户端内核、多设备限制与预付风险给出决策路径</td>
+            <td class="num">24 个正式专题 + 1 篇万字支柱</td>
+            <td>不替代个人所在地区和运营商的真实体验</td>
+          </tr>
+          <tr>
+            <td><strong>4. 本站实测（Site Measured）</strong></td>
+            <td>需在授权环境记录时间、时区、运营商、节点、工具版本与原始日志</td>
+            <td class="num">0 场（未测试 / NOT_RUN）</td>
+            <td>缺失实测时严禁生成虚假速度条或 0% 丢包标签</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>二、全库证据完整度统计（G12 口径）</h2>
+    <DataCharts
+      variant="g12"
+      title="G12 评测证据完整度面板（仅统计资料覆盖，不含主观评分）"
+      subtitle="区分项目方文字档案、客户端规则与本站未执行实测"
+      observedAt={evidenceStudy.frozenAt}
+      g12Items={g12Items}
+    />
+    <p>
+      按 G12 事实证据完整度口径，覆盖率仅反映档案字段的资料完整程度，绝不代表品牌安全度、网速或推荐评级：
+    </p>
+    <ul>
+      <li><strong>品牌商业分组隔离</strong>：推广资料组 {promoCount} 家（JC-001 至 JC-034），中立非推广组 {neutralCount} 家（JC-035 至 JC-079），两者共享同一套客观价格与冲突审核标准。</li>
+      <li><strong>客户端独立章节覆盖率</strong>：{clientDocCount} / {BRANDS.length}（{((clientDocCount / BRANDS.length) * 100).toFixed(2)}%）。缺失独立客户端章节的 6 家品牌（JC-044、JC-047、JC-053、JC-058、JC-063、JC-065）均在各自档案页显式提示待核验。</li>
+      <li><strong>双值冲突隔离</strong>：共冻结 14 条卡片/详情双值套餐、1 项开业年份冲突（JC-014）、1 项未注明刷新周期年付档（JC-013）及 1 家全历史快照品牌（JC-034），避免错误数值进入自动比价。</li>
+    </ul>
+
+    <h2>三、重点品牌深度档案入口</h2>
+    <div class="cards-3">
+      {BRANDS.slice(0, 12).map((b) => (
+        <article class="white-card" style="padding:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="platform-kind-tag">{b.brandId}</span>
+            <span class="status-badge status-unverified">? 未测试</span>
+          </div>
+          <h3 style="margin:0 0 6px; font-size:16px;"><a href={b.canonicalPath}>{b.name}</a></h3>
+          <p style="font-size:13px; color:var(--text-secondary); margin:0 0 8px;">
+            {b.brandId} 评测核验摘要：共整理 {b.rawPlanRowCount} 条原始套餐与 {b.parsedOfferCount} 个独立报价分支，当前重点审查方向为「{b.researchFocus}」，{b.conflictCount > 0 ? `已隔离 ${b.conflictCount} 项待核双值冲突。` : '暂未登记卡片与详情数值冲突。'}
+          </p>
+          <div style="font-size:12px; color:var(--text-muted);">
+            核实日：{b.confirmedOn} · 完整摘录见<a href={b.canonicalPath}>{b.name} 独立档案 ›</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p style="margin-top:16px;">
+      需要检索其余中立与推广档案？请浏览<a href="/brands/">全部 79 家品牌目录 ›</a> 或使用<a href="/compare/">多品牌交互对比工具 ›</a>。
+    </p>
+  </div>
+</TopicPageShell>

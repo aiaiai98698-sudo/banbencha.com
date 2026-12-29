@@ -1,0 +1,73 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../components/TopicPageShell.astro';
+import { getOneTimeOffers } from '../lib/site-data';
+
+const backupMd = fs.readFileSync(path.resolve('src/content/topics-deep/buy-backup.md'), 'utf-8');
+
+const oneTimeAll = getOneTimeOffers();
+const faqItems = [
+  {
+    question: '一次性不限时流量包是不是买一次就能永久用？',
+    answer: '不是。「不限时」仅表示标称流量本身没有按月清零的时间倒计时，但使用前提是服务商持续正常运营且未变更条款，绝不构成永久运营保证。',
+  },
+  {
+    question: '选备用机场时为什么要注意「共同故障风险」？',
+    answer: '若主力机场与备用机场采用同一家上游中转入口、同一种传输协议或仅依赖同一款易崩溃的客户端内核版本，一旦该入口波动或本地配置出错，两者可能同时失联。',
+  },
+];
+---
+
+<TopicPageShell
+  title="备用机场与一次性流量包专题：切换条件、成本与共因故障规避 - 版本查"
+  description="汇总已核实一次性流量包档位，分析备用成本核算、设备客户端快速切换条件及潜在共同故障风险。"
+  canonicalPath="/backup/"
+  h1="备用机场与一次性流量包指南"
+  lead="针对低频出差、临时查资料与主力故障容灾需求，独立单列一次性总量套餐，明确切换前提与共因风险。"
+  depthBadge="A 专题"
+  topicId="A07"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场价格', href: '/pricing/' }, { label: '备用机场' }]}
+  answerFirst={`全库共汇总 ${oneTimeAll.length} 档无冲突人民币一次性总量套餐。选备用服务的核心标准不是堆砌高额总流量，而是「低沉没门槛 + 与主力使用不同订阅链路 + 兼容现有客户端一键切换」，并牢记不限时流量不等于服务商永久存续。`}
+  markdownBody={backupMd}
+  faqItems={faqItems}
+  relatedLinks={[
+    { label: '不限时总量与周期套餐区别', href: '/articles/one-time-vs-recurring-plans/' },
+    { label: '机场费用试算器（支持估算可用月数）', href: '/tools/cost/' },
+    { label: '节点超时排障指南', href: '/fix/timeout/' },
+    { label: '订阅导入与格式兼容', href: '/guides/import/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>一、备用机场的三项核心评估维度</h2>
+    <ul>
+      <li><strong>单 GB 名义成本与沉没上限平衡</strong>：一次性大包往往单价更低，但首付高、承担更长的服务存续风险；作为纯备用建议优先选择低首付、总流量在 100 GB 至 300 GB 之间的档位。</li>
+      <li><strong>客户端无缝切换能力</strong>：如果主力已部署在 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a> 或 <a href="/clients/openclash/">OpenClash</a>，备用机场优先确认是否提供标准 Mihomo YAML 订阅，确保无需额外安装第二套软件即可在配置文件列表内一键切换。</li>
+      <li><strong>避免共同故障点（Single Point of Failure）</strong>：尽量避免将主力与备用押注在同一运营商入口、单一协议或未经测试的同一套自定义覆写脚本上。</li>
+    </ul>
+
+    <h2>二、人民币一次性总量套餐独立分表（前 45 档）</h2>
+    <div class="warning-box">
+      <strong>一次性流量包快照口径：</strong>本分表 45 档一次性总量包均来自 2026-12-27 核实记录（本站未做网络测速），下单前请点击品牌档案核对客户端支持与最新官网条款。
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐原名</th><th>一次性首付</th><th>总流量原文</th><th>报价分支编号</th></tr>
+        </thead>
+        <tbody>
+          {oneTimeAll.slice(0, 45).map(({ offer, plan, brand }) => (
+            <tr>
+              <td><a href={brand.canonicalPath}><strong>{brand.name}</strong></a></td>
+              <td>{plan.rawName}</td>
+              <td class="num"><strong>{offer.amount} 元/次</strong></td>
+              <td>{plan.quotaRaw}</td>
+              <td class="num"><code>{offer.offerId}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</TopicPageShell>

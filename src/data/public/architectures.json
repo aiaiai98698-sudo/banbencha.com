@@ -1,0 +1,69 @@
+[
+  {
+    "archId": "x64",
+    "name": "x86_64 / amd64 (64位桌面与软路由)",
+    "bitWidth": 64,
+    "commonAliases": [
+      "x86_64",
+      "amd64",
+      "x64",
+      "win64"
+    ],
+    "notes": "Windows/Linux/Intel Mac 与 x86 软路由主流架构。"
+  },
+  {
+    "archId": "arm64",
+    "name": "ARM64 / aarch64 (Apple Silicon & ARM 设备)",
+    "bitWidth": 64,
+    "commonAliases": [
+      "aarch64",
+      "arm64",
+      "apple-silicon",
+      "m1/m2/m3/m4"
+    ],
+    "notes": "Apple Silicon Mac、Windows on ARM 与 ARM64 Linux/软路由。"
+  },
+  {
+    "archId": "arm64-v8a",
+    "name": "Android arm64-v8a (现代 64 位安卓)",
+    "bitWidth": 64,
+    "commonAliases": [
+      "arm64-v8a",
+      "aarch64-android"
+    ],
+    "notes": "2018 年后绝大多数安卓手机与平板的标准 ABI。"
+  },
+  {
+    "archId": "armeabi-v7a",
+    "name": "Android armeabi-v7a (旧款 32 位安卓)",
+    "bitWidth": 32,
+    "commonAliases": [
+      "armeabi-v7a",
+      "armv7"
+    ],
+    "notes": "老旧 32 位安卓设备或部分电视盒子使用。"
+  },
+  {
+    "archId": "x86",
+    "name": "x86 / i386 (32位旧桌面架构)",
+    "bitWidth": 32,
+    "commonAliases": [
+      "i386",
+      "i686",
+      "win32",
+      "x86"
+    ],
+    "notes": "多数基于 Tauri/Electron 的现代桌面客户端已不再提供 32 位构建。"
+  },
+  {
+    "archId": "mipsel",
+    "name": "MIPS / mipsel (传统硬路由架构)",
+    "bitWidth": 32,
+    "commonAliases": [
+      "mipsel_24kc",
+      "mips",
+      "mipsle"
+    ],
+    "notes": "常见于旧款 MT7621 等硬路由，通常受闪存与内存容量限制，运行完整 Mihomo/sing-box 压力较大。"
+  }
+]

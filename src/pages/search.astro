@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="站内搜索 - 检索客户端、版本、品牌档案与故障教程 | 版本查"
+  description="基于 Pagefind 静态索引的站内全文检索，支持中英文关键词、客户端别名、具体版本号与品牌名称。"
+  canonicalPath="/search/"
+  pageType="WebPage"
+  noindex={true}
+  excludeFromSearch={true}
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '站内搜索' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>站内搜索</span>
+      </nav>
+      <h1>站内全文检索</h1>
+      <p class="page-hero-lead">
+        支持检索 Clash Verge Rev、Mihomo、sing-box、Windows、Android、光速云、订阅失败、具体版本号等词条；索引已排除私有原件、草稿与测试数据。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="white-card">
+        <form id="pagefind-search-form" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px;" role="search">
+          <label for="pf-query" class="sr-only">输入检索词</label>
+          <input
+            id="pf-query"
+            type="search"
+            placeholder="输入中文、英文、别名或版本号（如 Mihomo、光速云、2.2.3、订阅失败）"
+            style="flex:1; min-width:220px; height:44px; padding:0 14px; border-radius:11px; border:1.5px solid #c3d5fa; font-size:15px;"
+          />
+          <select id="pf-cat" aria-label="按内容类型筛选" style="height:44px; padding:0 12px; border-radius:11px; border:1.5px solid #c3d5fa; font-size:14px;">
+            <option value="all">全部分类</option>
+            <option value="/clients/">客户端与内核</option>
+            <option value="/brands/">品牌档案</option>
+            <option value="/platform/">系统与使用指南</option>
+            <option value="/guides/">安装与教程</option>
+            <option value="/fix/">故障排查</option>
+            <option value="/research/">原创研究</option>
+          </select>
+          <button type="submit" class="btn-lime-cta">搜索</button>
+          <button type="button" id="pf-clear" class="btn-secondary">清空</button>
+        </form>
+
+        <div id="pf-meta" style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;" aria-live="polite">
+          正在初始化本地 Pagefind 索引...
+        </div>
+        <div id="pf-results"></div>
+
+        <noscript>
+          <div class="warning-box">
+            当前浏览器未启用 JavaScript，站内全文搜索需要脚本加载本地 Pagefind 索引。您可直接通过
+            <a href="/sitemap/">HTML 网站地图</a>、<a href="/clients/">客户端目录</a>或<a href="/brands/">品牌目录</a>浏览全部静态页面。
+          </div>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (async function initSearch() {
+      const form = document.getElementById('pagefind-search-form');
+      const input = document.getElementById('pf-query');
+      const catSel = document.getElementById('pf-cat');
+      const clearBtn = document.getElementById('pf-clear');
+      const metaEl = document.getElementById('pf-meta');
+      const resEl = document.getElementById('pf-results');
+
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+      let pagefind = null;
+      try {
+        pagefind = await import('/pagefind/pagefind.js');
+        await pagefind.options({ excerptLength: 24 });
+        metaEl.textContent = 'Pagefind 静态索引已就绪，请输入关键词开始检索。';
+      } catch (err) {
+        metaEl.textContent = '本地搜索索引尚未生成（请先执行 npm run build:preview && npm run search:index）。';
+        return;
+      }
+
+      async function doSearch() {
+        const raw = input.value.trim();
+        const cat = catSel.value;
+        if (!raw) {
+          metaEl.textContent = '请输入关键词（支持 Clash Verge Rev、Mihomo、sing-box、Windows、Android、光速云、订阅失败、2.2.3 等）。';
+          resEl.innerHTML = '';
+          return;
+        }
+        const search = await pagefind.search(raw);
+        const loaded = await Promise.all(search.results.slice(0, 40).map((r) => r.data()));
+        const filtered = cat === 'all' ? loaded : loaded.filter((item) => item.url && item.url.startsWith(cat));
+
+        if (filtered.length === 0) {
+          metaEl.textContent = `未找到与「${raw}」匹配的页面。建议尝试更短的关键词或切换全部分类。`;
+          resEl.innerHTML = `<div class="answer-first-box">空结果提示：请检查拼写，或直接前往 <a href="/tools/compatibility/">兼容性查询器</a> 与 <a href="/sitemap/">HTML 网站地图</a>。</div>`;
+          return;
+        }
+
+        metaEl.textContent = `共找到 ${filtered.length} 条匹配结果（关键词：${raw}）。`;
+        resEl.innerHTML = filtered
+          .map(
+            (item) => `
+            <article style="padding:14px 0; border-bottom:1px solid #e6eeff;">
+              <h2 style="margin:0 0 6px; font-size:17px;">
+                <a href="${esc(item.url)}">${esc(item.meta?.title || item.url)}</a>
+              </h2>
+              <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:6px;">${esc(item.url)}</div>
+              <p style="margin:0; font-size:14px; color:var(--text-secondary);">${item.excerpt || ''}</p>
+            </article>`
+          )
+          .join('');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('q')) {
+        input.value = params.get('q');
+        await doSearch();
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        doSearch();
+      });
+      catSel.addEventListener('change', doSearch);
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        catSel.value = 'all';
+        resEl.innerHTML = '';
+        metaEl.textContent = '已清空检索条件。';
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.activeElement === input) {
+          input.value = '';
+          resEl.innerHTML = '';
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

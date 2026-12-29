@@ -1,0 +1,619 @@
+[
+  {
+    "releaseId": "REL-CVR-1.7.7",
+    "entityId": "clash-verge-rev",
+    "entityKind": "client",
+    "version": "1.7.7",
+    "isPrerelease": false,
+    "releaseDate": "2024-09-12",
+    "bundledKernelId": "mihomo",
+    "bundledKernelVersion": "1.18.8",
+    "added": [
+      "内置 Mihomo 1.18.8 稳定内核与独立 Alpha 切换选项",
+      "改进 Windows 服务模式安装状态提示"
+    ],
+    "fixed": [
+      "修复部分 Windows 环境下退出后系统代理未恢复的问题"
+    ],
+    "configChanges": [
+      "保持标准 Mihomo YAML 合并逻辑（Merge/Script 预处理）"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "基于 Tauri v1 架构，部分旧版 Linux WebKitGTK 环境可能出现界面空白"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-CVR-2.0.3",
+    "entityId": "clash-verge-rev",
+    "entityKind": "client",
+    "version": "2.0.3",
+    "isPrerelease": false,
+    "releaseDate": "2024-12-18",
+    "bundledKernelId": "mihomo",
+    "bundledKernelVersion": "1.19.0",
+    "added": [
+      "升级底层应用框架至 Tauri v2",
+      "内置 Mihomo 1.19.x 序列内核并增强 TUN 权限检测"
+    ],
+    "fixed": [
+      "修复多显示器高分屏缩放与托盘状态同步问题"
+    ],
+    "configChanges": [
+      "部分旧版本地配置文件目录迁移与权限校验收紧"
+    ],
+    "breakingChanges": [
+      "不再适配老旧未安装 WebView2 的 Windows 系统环境"
+    ],
+    "knownLimitations": [
+      "从 1.x 跨大版本升级前建议手动备份配置目录与覆写脚本"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-CVR-2.2.3",
+    "entityId": "clash-verge-rev",
+    "entityKind": "client",
+    "version": "2.2.3",
+    "isPrerelease": false,
+    "releaseDate": "2025-04-20",
+    "bundledKernelId": "mihomo",
+    "bundledKernelVersion": "1.19.2",
+    "added": [
+      "优化 Windows 服务模式安装、卸载与内核重启流程",
+      "增强订阅解析错误提示与日志定位"
+    ],
+    "fixed": [
+      "修复特定场景下 TUN 模式与系统代理切换冲突问题",
+      "修正 ARM64 发行包签名与启动路径问题"
+    ],
+    "configChanges": [
+      "与 Mihomo 1.19.2 TUN/DNS 配置字段保持一致"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "部分杀毒软件或旧版系统服务残留可能导致服务模式启动失败（参考官方 Issue #9014 排查方向）"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-MIHOMO-1.18.10",
+    "entityId": "mihomo",
+    "entityKind": "kernel",
+    "version": "1.18.10",
+    "isPrerelease": false,
+    "releaseDate": "2024-10-28",
+    "bundledKernelId": null,
+    "bundledKernelVersion": null,
+    "added": [
+      "完善 VLESS Reality、Hysteria 2 与 TUIC v5 稳定性"
+    ],
+    "fixed": [
+      "修复部分 DNS fallback 与 fake-ip 边界问题"
+    ],
+    "configChanges": [
+      "支持标准 Meta YAML 规则集（rule-providers）与 geodata"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "不含后续 1.19.x 新增协议扩展"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux",
+      "android",
+      "router"
+    ],
+    "sourceUrl": "https://github.com/MetaCubeX/mihomo/releases",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-MIHOMO-1.19.2",
+    "entityId": "mihomo",
+    "entityKind": "kernel",
+    "version": "1.19.2",
+    "isPrerelease": false,
+    "releaseDate": "2025-03-15",
+    "bundledKernelId": null,
+    "bundledKernelVersion": null,
+    "added": [
+      "增强 TUN listeners 与多平台网络栈兼容性",
+      "更新 Go 运行时与 TLS 指纹能力"
+    ],
+    "fixed": [
+      "修复高并发连接下的内存占用与部分 UDP 转发异常"
+    ],
+    "configChanges": [
+      "遵循 MetaCubeX 官方 TUN listeners 文档规范"
+    ],
+    "breakingChanges": [
+      "需与支持 Go 1.22+ 构建目标的操作系统配合，不支持 Windows 7"
+    ],
+    "knownLimitations": [
+      "客户端若锁定旧版内核，需分别升级内核文件并核对图形前端兼容性"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux",
+      "android",
+      "router"
+    ],
+    "sourceUrl": "https://wiki.metacubex.one/en/config/inbound/listeners/tun/",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-SINGBOX-1.9.7",
+    "entityId": "sing-box-core",
+    "entityKind": "kernel",
+    "version": "1.9.7",
+    "isPrerelease": false,
+    "releaseDate": "2024-08-30",
+    "bundledKernelId": null,
+    "bundledKernelVersion": null,
+    "added": [
+      "1.9 稳定维护分支，保留部分早期 outbound/inbound 字段兼容"
+    ],
+    "fixed": [
+      "修复部分 DNS 规则匹配问题"
+    ],
+    "configChanges": [
+      "保留旧版 geosite/geoip 与部分 legacy 字段标记为 deprecated"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "与 1.10/1.11 新配置模板混用时可能报错字段不存在"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux",
+      "android",
+      "ios",
+      "router"
+    ],
+    "sourceUrl": "https://sing-box.sagernet.org/",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-SINGBOX-1.10.0-beta.1",
+    "entityId": "sing-box-core",
+    "entityKind": "kernel",
+    "version": "1.10.0-beta.1",
+    "isPrerelease": true,
+    "releaseDate": "2024-09-18",
+    "bundledKernelId": null,
+    "bundledKernelVersion": null,
+    "added": [
+      "引入新版路由与规则集（rule_set）改进（预发布版）"
+    ],
+    "fixed": [
+      "改进 TUN 地址配置数组写法"
+    ],
+    "configChanges": [
+      "开始推进旧版 inet4_address/inet6_address 向 address 合并"
+    ],
+    "breakingChanges": [
+      "预发布版本仅适合核验迁移，不建议在生产/主力环境无备份直接替换"
+    ],
+    "knownLimitations": [
+      "机场下发的旧版 sing-box 1.8/1.9 JSON 配置可能触发弃用警告或解析失败"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux",
+      "android",
+      "ios",
+      "router"
+    ],
+    "sourceUrl": "https://sing-box.sagernet.org/",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-SINGBOX-1.10.7",
+    "entityId": "sing-box-core",
+    "entityKind": "kernel",
+    "version": "1.10.7",
+    "isPrerelease": false,
+    "releaseDate": "2024-12-10",
+    "bundledKernelId": null,
+    "bundledKernelVersion": null,
+    "added": [
+      "1.10 稳定版本，强化 rule_set 规则与新 TUN 字段规范"
+    ],
+    "fixed": [
+      "修复多个跨平台网络切换与 DNS 泄漏边界问题"
+    ],
+    "configChanges": [
+      "较 1.9 版本正式推进多项字段弃用警告"
+    ],
+    "breakingChanges": [
+      "部分 1.8 及更早遗留配置在 1.10+ 不再兼容"
+    ],
+    "knownLimitations": [
+      "升级前必须确认机场订阅下发的 JSON 面向 1.10 还是 1.11+"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux",
+      "android",
+      "ios",
+      "router"
+    ],
+    "sourceUrl": "https://sing-box.sagernet.org/",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-SINGBOX-1.11.4",
+    "entityId": "sing-box-core",
+    "entityKind": "kernel",
+    "version": "1.11.4",
+    "isPrerelease": false,
+    "releaseDate": "2025-03-08",
+    "bundledKernelId": null,
+    "bundledKernelVersion": null,
+    "added": [
+      "进一步清理旧版 route/inbound 特殊字段，完善 rule action 机制"
+    ],
+    "fixed": [
+      "修复规则动作与嗅探器交互边界"
+    ],
+    "configChanges": [
+      "将 sniff / hijack-dns / resolve 统一迁移至 route.rules action"
+    ],
+    "breakingChanges": [
+      "直接导入未适配 1.11 的旧版 1.9/1.10 JSON 订阅可能直接启动报错"
+    ],
+    "knownLimitations": [
+      "从 1.9 或 1.10 升级至 1.11 必须同步核对机场订阅转换模板"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux",
+      "android",
+      "ios",
+      "router"
+    ],
+    "sourceUrl": "https://sing-box.sagernet.org/",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-OPENCLASH-0.46.050",
+    "entityId": "openclash",
+    "entityKind": "client",
+    "version": "0.46.050",
+    "isPrerelease": false,
+    "releaseDate": "2024-12-01",
+    "bundledKernelId": "mihomo",
+    "bundledKernelVersion": "1.19.0",
+    "added": [
+      "增强 OpenWrt 23.05 / 24.10 fw4 (nftables) 与 Meta (Mihomo) 内核适配"
+    ],
+    "fixed": [
+      "修复部分 DNS 劫持与 IPv6 转发规则冲突"
+    ],
+    "configChanges": [
+      "需根据 OpenWrt 版本区分 iptables 与 nftables 依赖包"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "插件安装包与 Mihomo 内核二进制文件需分别核对路由器 CPU 架构"
+    ],
+    "affectedPlatforms": [
+      "router"
+    ],
+    "sourceUrl": "https://github.com/vernesong/OpenClash",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-V2RAYNG-1.9.28",
+    "entityId": "v2rayng",
+    "entityKind": "client",
+    "version": "1.9.28",
+    "isPrerelease": false,
+    "releaseDate": "2025-02-12",
+    "bundledKernelId": "xray-core",
+    "bundledKernelVersion": "25.1.30",
+    "added": [
+      "同步较新 Xray-core 协议特性，提供分 ABI 架构 APK（arm64-v8a / armeabi-v7a / universal）"
+    ],
+    "fixed": [
+      "优化后台 VpnService 稳定性与订阅解析兼容性"
+    ],
+    "configChanges": [
+      "支持常见 Base64/URI 订阅，不支持完整 Clash YAML 分流策略直导"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "误装与设备 CPU ABI 不匹配的 APK 将无法安装或运行异常"
+    ],
+    "affectedPlatforms": [
+      "android"
+    ],
+    "sourceUrl": "https://github.com/2dust/v2rayNG",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-V2RAYN-7.10.2",
+    "entityId": "v2rayn",
+    "entityKind": "client",
+    "version": "7.10.2",
+    "isPrerelease": false,
+    "releaseDate": "2025-02-20",
+    "bundledKernelId": "xray-core",
+    "bundledKernelVersion": "25.1.30",
+    "added": [
+      "采用 Avalonia 跨平台界面支持 Windows、macOS 与 Linux，支持切换 Xray-core 与 sing-box 内核"
+    ],
+    "fixed": [
+      "修复多核心切换时路由规则匹配与系统代理残留问题"
+    ],
+    "configChanges": [
+      "区分含核心完整压缩包（With-Core）与仅界面基础包"
+    ],
+    "breakingChanges": [
+      "7.x 起依赖 .NET 8 运行时，旧版 Windows 7 不在支持范围内"
+    ],
+    "knownLimitations": [
+      "仅下载基础包或核心文件被杀软误删时会提示找不到核心"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "sourceUrl": "https://github.com/2dust/v2rayN",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-FLCLASH-0.8.80",
+    "entityId": "flclash",
+    "entityKind": "client",
+    "version": "0.8.80",
+    "isPrerelease": false,
+    "releaseDate": "2025-03-01",
+    "bundledKernelId": "mihomo",
+    "bundledKernelVersion": "1.19.2",
+    "added": [
+      "基于 Flutter 与 Mihomo 内核提供 Windows、macOS、Linux 与 Android 统一界面"
+    ],
+    "fixed": [
+      "修复跨端配置导入与部分设备暗色模式渲染问题"
+    ],
+    "configChanges": [
+      "原仓库 chen08209/FlClash 已跳转至 concord-net/FlClash"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "桌面端 TUN 参数与移动端 VpnService 参数存在差异，跨端迁移须复核"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "android",
+      "linux"
+    ],
+    "sourceUrl": "https://github.com/concord-net/FlClash",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-CLASHPARTY-1.6.5",
+    "entityId": "clash-party",
+    "entityKind": "client",
+    "version": "1.6.5",
+    "isPrerelease": false,
+    "releaseDate": "2025-03-05",
+    "bundledKernelId": "mihomo",
+    "bundledKernelVersion": "1.19.2",
+    "added": [
+      "原生内置 Mihomo 稳定/Alpha 双内核切换与可视化覆写管理（原名 Mihomo Party）"
+    ],
+    "fixed": [
+      "优化 macOS 与 Windows 权限提权及 TUN 启动稳定性"
+    ],
+    "configChanges": [
+      "项目更名为 Clash Party，旧版 Mihomo Party 配置迁移前建议备份"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "基于 Electron，内存占用较轻量 Tauri 客户端略高"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "sourceUrl": "https://github.com/mihomo-party-org/clash-party",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-XRAY-25.1.30",
+    "entityId": "xray-core",
+    "entityKind": "kernel",
+    "version": "25.1.30",
+    "isPrerelease": false,
+    "releaseDate": "2025-01-30",
+    "bundledKernelId": null,
+    "bundledKernelVersion": null,
+    "added": [
+      "采用年月版本编号规范，强化 VLESS XTLS-Vision、REALITY 与多路复用稳定性"
+    ],
+    "fixed": [
+      "修复部分 TLS 指纹与路由规则匹配异常"
+    ],
+    "configChanges": [
+      "遵循 Xray JSON 配置结构，不直接解析 Clash YAML"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "图形客户端内升级 Xray-core 须同步核对客户端是否支持新配置字段"
+    ],
+    "affectedPlatforms": [
+      "windows",
+      "macos",
+      "linux",
+      "android",
+      "router"
+    ],
+    "sourceUrl": "https://github.com/XTLS/Xray-core",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-SHADOWROCKET-2.2.62",
+    "entityId": "shadowrocket",
+    "entityKind": "client",
+    "version": "2.2.62",
+    "isPrerelease": false,
+    "releaseDate": "2025-02-28",
+    "bundledKernelId": null,
+    "bundledKernelVersion": null,
+    "added": [
+      "支持常见通用订阅、Shadowrocket Conf 与新协议扩展（以 App Store 官方发行说明为准）"
+    ],
+    "fixed": [
+      "优化 iOS 18 NetworkExtension 内存占用与后台保活"
+    ],
+    "configChanges": [
+      "遵循 App Store 一次性买断授权，与机场订阅费用分离"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "仅在非中国大陆区 App Store 上架，不保证 100% 等同解析复杂 Clash YAML 策略组"
+    ],
+    "affectedPlatforms": [
+      "ios"
+    ],
+    "sourceUrl": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-NIKKI-1.22.0",
+    "entityId": "nikki",
+    "entityKind": "client",
+    "version": "1.22.0",
+    "isPrerelease": false,
+    "releaseDate": "2025-02-15",
+    "bundledKernelId": "mihomo",
+    "bundledKernelVersion": "1.19.2",
+    "added": [
+      "面向 OpenWrt fw4 (nftables) 深度适配的轻量 Mihomo 透明代理插件"
+    ],
+    "fixed": [
+      "修复部分 DNS 劫持与 TProxy 规则卸载残留"
+    ],
+    "configChanges": [
+      "聚焦 OpenWrt 23.05/24.10 原生 nftables 架构，依赖较传统插件更精简"
+    ],
+    "breakingChanges": [
+      "不面向旧版 fw3 (iptables) 固件提供原生支持"
+    ],
+    "knownLimitations": [
+      "须核对 opkg 与 OpenWrt 24.10+ apk 包管理器安装包格式差异"
+    ],
+    "affectedPlatforms": [
+      "router"
+    ],
+    "sourceUrl": "https://github.com/nikkinikki-org/OpenWrt-nikki",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-PASSWALL2-25.2",
+    "entityId": "passwall2",
+    "entityKind": "client",
+    "version": "25.2.0",
+    "isPrerelease": false,
+    "releaseDate": "2025-02-18",
+    "bundledKernelId": "sing-box-core",
+    "bundledKernelVersion": "1.11.4",
+    "added": [
+      "支持在 OpenWrt 路由端灵活选用 Xray-core 或 sing-box 作为分流执行内核"
+    ],
+    "fixed": [
+      "修正新版 sing-box 1.11 JSON 规则生成兼容问题"
+    ],
+    "configChanges": [
+      "升级至 sing-box 1.11 内核时须同步更新插件版本以匹配新 rule action 语法"
+    ],
+    "breakingChanges": [],
+    "knownLimitations": [
+      "小闪存（16MB）硬路由同时安装多核心极易空间耗尽"
+    ],
+    "affectedPlatforms": [
+      "router"
+    ],
+    "sourceUrl": "https://github.com/Openwrt-Passwall/openwrt-passwall2",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  },
+  {
+    "releaseId": "REL-HOMEPROXY-2025.02",
+    "entityId": "homeproxy",
+    "entityKind": "client",
+    "version": "2025.02.01",
+    "isPrerelease": false,
+    "releaseDate": "2025-02-01",
+    "bundledKernelId": "sing-box-core",
+    "bundledKernelVersion": "1.11.4",
+    "added": [
+      "ImmortalWrt 生态原生基于 sing-box 与 nftables 设计的现代化透明代理方案"
+    ],
+    "fixed": [
+      "改进 sing-box 1.11 路由与 DNS 配置生成模板"
+    ],
+    "configChanges": [
+      "强绑定 sing-box 与 fw4/nftables，不兼容老旧 fw3 固件"
+    ],
+    "breakingChanges": [
+      "要求目标固件具备兼容版本的 sing-box 二进制与 kmod-nft-tproxy"
+    ],
+    "knownLimitations": [
+      "机场若仅提供 Clash YAML 订阅，需核对转换或原生 sing-box 订阅可用性"
+    ],
+    "affectedPlatforms": [
+      "router"
+    ],
+    "sourceUrl": "https://github.com/immortalwrt/homeproxy",
+    "sourceType": "official_statement",
+    "observedAt": "2026-12-29"
+  }
+]

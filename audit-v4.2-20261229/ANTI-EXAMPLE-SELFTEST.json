@@ -1,0 +1,50 @@
+[
+  {
+    "id": "AE-01",
+    "name": "预览全站 noindex 与正式站误设 noindex 必须分开判",
+    "method": "EXECUTED_LOGIC",
+    "result": "PASS"
+  },
+  {
+    "id": "AE-02",
+    "name": "重复参数页正确指向等价主页面不误报；独立评测页误指首页需查影响范围",
+    "method": "EXECUTED_LOGIC",
+    "result": "PASS"
+  },
+  {
+    "id": "AE-03",
+    "name": "600 字排障页能完整解决问题可通过；明确万字承诺只有 9800 有效汉字则深度项失败",
+    "method": "EXECUTED_LOGIC",
+    "result": "PASS"
+  },
+  {
+    "id": "AE-04",
+    "name": "共享 GA4 或模板本身不判 P0；仅有 sponsored 按项目格式差异处理",
+    "method": "EXECUTED_LOGIC",
+    "result": "PASS"
+  },
+  {
+    "id": "AE-05",
+    "name": "年付 96 元不可单月购→首付 96、月均 8、不进月付榜；10GB×2=20GB、已计费 20GB 不再乘倍",
+    "method": "EXECUTED_LOGIC",
+    "result": "PASS"
+  },
+  {
+    "id": "AE-06",
+    "name": "历史待核与当前项目方已核实并存以当前有效记录为准；非推广品牌核实通过仍不允许推广",
+    "method": "EXECUTED_LOGIC",
+    "result": "PASS"
+  },
+  {
+    "id": "AE-07",
+    "name": "8 项通过、2 项失败、3 项受阻 → 已判定通过率 80%、覆盖率 10/13、不给完整总分",
+    "method": "EXECUTED_LOGIC",
+    "result": "PASS"
+  },
+  {
+    "id": "AE-08",
+    "name": "仅有 8 条结果不能算完整 Top10；无 AI 平台观测不能写引用次数为零",
+    "method": "EXECUTED_LOGIC",
+    "result": "PASS"
+  }
+]

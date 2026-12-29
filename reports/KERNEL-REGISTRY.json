@@ -1,0 +1,110 @@
+[
+  {
+    "kernelId": "mihomo",
+    "name": "Mihomo (原 Clash.Meta)",
+    "aliases": [
+      "Clash.Meta",
+      "MetaCubeX/mihomo",
+      "Clash Meta"
+    ],
+    "entityKind": "proxy_kernel",
+    "canonicalPath": "/clients/mihomo/",
+    "officialRepo": "https://github.com/MetaCubeX/mihomo",
+    "maintenanceStatus": "active",
+    "supportedProtocols": [
+      "shadowsocks",
+      "trojan",
+      "vmess",
+      "vless",
+      "hysteria2",
+      "tuic",
+      "anytls"
+    ],
+    "configFormats": [
+      "mihomo-yaml",
+      "clash-yaml"
+    ],
+    "latestDocumentedVersion": "v1.19.2",
+    "observedAt": "2026-12-29",
+    "summary": "Mihomo 是独立代理内核（非图形桌面客户端），由 Clash Verge Rev、FlClash、Clash Party、OpenClash、Nikki 等多个界面客户端调用。",
+    "limitations": "内核版本与图形客户端版本独立升级；配置字段（如 TUN、DNS fake-ip、sniffer）须与具体 Mihomo 版本核对，且旧版 Clash Premium 字段不完全等同。"
+  },
+  {
+    "kernelId": "sing-box-core",
+    "name": "sing-box 内核",
+    "aliases": [
+      "SagerNet/sing-box",
+      "sing-box"
+    ],
+    "entityKind": "proxy_kernel",
+    "canonicalPath": "/clients/sing-box/",
+    "officialRepo": "https://sing-box.sagernet.org/",
+    "maintenanceStatus": "active",
+    "supportedProtocols": [
+      "shadowsocks",
+      "trojan",
+      "vmess",
+      "vless",
+      "hysteria2",
+      "tuic",
+      "anytls"
+    ],
+    "configFormats": [
+      "sing-box-json"
+    ],
+    "latestDocumentedVersion": "v1.11.4",
+    "observedAt": "2026-12-29",
+    "summary": "通用模块化代理平台内核，采用严格 JSON 配置结构；跨次版本（如 1.9 → 1.10 → 1.11）会按官方文档逐步移除旧字段。",
+    "limitations": "不直接原生读取 Clash YAML；跨版本迁移时须先核对官方文档的 Deprecation 与 Migration 变更列表。"
+  },
+  {
+    "kernelId": "xray-core",
+    "name": "Xray-core",
+    "aliases": [
+      "XTLS/Xray-core",
+      "Xray"
+    ],
+    "entityKind": "proxy_kernel",
+    "canonicalPath": "/kernels/#xray-core",
+    "officialRepo": "https://github.com/XTLS/Xray-core",
+    "maintenanceStatus": "active",
+    "supportedProtocols": [
+      "vless",
+      "vmess",
+      "trojan",
+      "shadowsocks"
+    ],
+    "configFormats": [
+      "v2ray-base64"
+    ],
+    "latestDocumentedVersion": "v25.1.30",
+    "observedAt": "2026-12-29",
+    "summary": "专注于 VLESS、XTLS-Vision 与 REALITY 等传输特性的代理核心，常作为 v2rayN、v2rayNG、PassWall2 的核心引擎之一。",
+    "limitations": "与 Clash YAML 规则体系不同，使用图形客户端导入节点时需确认底层核心版本是否支持对应传输参数。"
+  },
+  {
+    "kernelId": "clash-legacy",
+    "name": "Clash 原版 / Premium (已停止维护)",
+    "aliases": [
+      "Dreamacro/clash",
+      "Clash Premium",
+      "Clash for Windows"
+    ],
+    "entityKind": "proxy_kernel",
+    "canonicalPath": "/platform/legacy/",
+    "officialRepo": "https://wiki.metacubex.one/",
+    "maintenanceStatus": "archived",
+    "supportedProtocols": [
+      "shadowsocks",
+      "trojan",
+      "vmess"
+    ],
+    "configFormats": [
+      "clash-yaml"
+    ],
+    "latestDocumentedVersion": "archived-2023",
+    "observedAt": "2026-12-29",
+    "summary": "早期 Clash 内核与相关旧客户端已停止上游维护，不再跟进 VLESS Reality、Hysteria 2 与后续安全补丁。",
+    "limitations": "仅作历史兼容识别与迁移参考，严禁默认推荐给普通用户作为安全或主力选择。"
+  }
+]

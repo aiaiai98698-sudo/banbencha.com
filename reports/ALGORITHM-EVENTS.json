@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-29",
+  "events": [
+    {
+      "eventId": "ALG-REF-2026",
+      "platform": "Google Search / Bing Webmaster",
+      "officialAnnouncement": "Google Core Updates & Helpful Content / Bing Webmaster Guidelines",
+      "date": "2026-12-29",
+      "scope": "全站内容与技术合规基线复核",
+      "siteChanges": "新站本地私有工程建设，未公开部署或提交索引",
+      "technicalAnomalies": "无（本地静态预览）",
+      "alternativeExplanations": "无自有线上流量，仅记录官方指南基线，不臆断算法权重"
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  ARCHITECTURES,
+  BRANDS,
+  CLIENTS,
+  COMPATIBILITY_RULES,
+  KERNELS,
+  PLATFORMS,
+  PROTOCOLS,
+  SUBSCRIPTION_FORMATS,
+} from '../../lib/site-data';
+import { RESULT_LABELS, SOURCE_TYPE_LABELS } from '../../lib/engines/compatibility';
+
+const payloadJson = JSON.stringify({
+  rules: COMPATIBILITY_RULES,
+  resultLabels: RESULT_LABELS,
+  sourceLabels: SOURCE_TYPE_LABELS,
+});
+
+const platformById = new Map(PLATFORMS.map((p) => [p.id, p]));
+const clientById = new Map(CLIENTS.map((c) => [c.clientId, c]));
+---
+
+<BaseLayout
+  title="版本兼容性查询器 - 操作系统、架构、客户端与内核核对工具 | 版本查"
+  description="输入操作系统、版本、处理器架构、客户端版本、内核版本与订阅格式，按官方文档与核验证据返回支持状态、限制条件与出处。"
+  canonicalPath="/tools/compatibility/"
+  pageType="WebApplication"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '工具中心', href: '/tools/' }, { label: '版本兼容性查询器' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">工具中心</a><span>/</span><span>版本兼容性查询器</span>
+      </nav>
+      <h1>版本兼容性查询器</h1>
+      <p class="page-hero-lead">
+        客户端版本与代理内核版本独立校验，相同软件版本在不同 CPU 架构下分别返回准确结论。所有运算在本地浏览器完成，严禁粘贴订阅 URL、Token 或账号密码。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="white-card" style="margin-bottom:24px;">
+        <h2 class="sec-heading">高频设备场景一键核验预设</h2>
+        <p style="font-size:13.5px; color:var(--text-secondary); margin:0 0 12px;">
+          不熟悉架构或内核参数？点击下方常见设备组合，系统将自动填好条件并展示官方支持依据与限制边界：
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;" id="compat-presets-bar">
+          <button type="button" class="btn-secondary compat-preset-btn" data-os="windows" data-arch="x64" data-client="clash-verge-rev" data-kernel="mihomo">Win 11 x64 + Clash Verge Rev</button>
+          <button type="button" class="btn-secondary compat-preset-btn" data-os="macos" data-arch="arm64" data-client="clash-verge-rev" data-kernel="mihomo">Mac M芯片 + Mihomo</button>
+          <button type="button" class="btn-secondary compat-preset-btn" data-os="router" data-arch="all" data-client="openclash" data-kernel="mihomo">OpenWrt 路由器 + OpenClash</button>
+          <button type="button" class="btn-secondary compat-preset-btn" data-os="windows" data-arch="x86" data-client="clash-verge-rev" data-kernel="all">旧电脑 Win 32位避坑检查</button>
+          <button type="button" class="btn-secondary compat-preset-btn" data-os="ios" data-arch="arm64" data-client="shadowrocket" data-kernel="all">iPhone + Shadowrocket</button>
+          <button type="button" class="btn-secondary compat-preset-btn" data-os="android" data-arch="arm64-v8a" data-client="v2rayng" data-kernel="xray-core">Android arm64-v8a + v2rayNG</button>
+        </div>
+
+        <h2 class="sec-heading">多维条件核验</h2>
+        <form id="compat-tool-form" novalidate>
+          <div class="tool-grid">
+            <div class="form-field">
+              <label for="f-os">操作系统或使用条件</label>
+              <select id="f-os" name="os">
+                <option value="all">不限（全部 8 项）</option>
+                {PLATFORMS.map((p) => (
+                  <option value={p.id}>
+                    {p.name}（{p.kind === 'operating_system' ? '操作系统' : '使用条件'}）
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="f-os-ver">系统版本号（可选）</label>
+              <input id="f-os-ver" name="osVersion" type="text" placeholder="如 11、10.0、14.0、23.05" maxlength="32" />
+            </div>
+            <div class="form-field">
+              <label for="f-arch">处理器架构</label>
+              <select id="f-arch" name="arch">
+                <option value="all">不限架构</option>
+                {ARCHITECTURES.map((a) => (
+                  <option value={a.archId}>{a.name}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="f-client">客户端实体</label>
+              <select id="f-client" name="client">
+                <option value="all">全部客户端（{CLIENTS.length}款）</option>
+                {CLIENTS.map((c) => (
+                  <option value={c.clientId}>{c.name}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="f-client-ver">客户端版本号（可选）</label>
+              <input id="f-client-ver" name="clientVersion" type="text" placeholder="如 2.2.3 或 1.10.0-beta.1" maxlength="32" />
+            </div>
+            <div class="form-field">
+              <label for="f-kernel">代理内核</label>
+              <select id="f-kernel" name="kernel">
+                <option value="all">不限内核</option>
+                {KERNELS.map((k) => (
+                  <option value={k.kernelId}>{k.name}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="f-kernel-ver">内核版本号（独立校验，可选）</label>
+              <input id="f-kernel-ver" name="kernelVersion" type="text" placeholder="如 1.19.2、1.9.7、1.10.7" maxlength="32" />
+            </div>
+            <div class="form-field">
+              <label for="f-format">订阅格式</label>
+              <select id="f-format" name="format">
+                <option value="all">不限订阅格式</option>
+                {SUBSCRIPTION_FORMATS.map((f) => (
+                  <option value={f.formatId}>{f.name}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="f-proto">代理协议（可选）</label>
+              <select id="f-proto" name="protocol">
+                <option value="all">不限协议</option>
+                {PROTOCOLS.map((p) => (
+                  <option value={p.protocolId}>{p.name}</option>
+                ))}
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="f-brand">可选机场品牌（仅核对公开档案）</label>
+              <select id="f-brand" name="brand">
+                <option value="all">不限定具体机场品牌</option>
+                {BRANDS.map((b) => (
+                  <option value={b.brandId}>
+                    {b.brandId} · {b.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <button type="submit" class="btn-lime-cta" id="compat-run-btn">执行兼容性核验</button>
+            <button type="button" class="btn-secondary" id="compat-reset-btn">重置全部条件</button>
+            <button type="button" class="btn-secondary" id="compat-copy-btn">复制非敏感结果摘要</button>
+            <span id="compat-copy-status" style="font-size:13px; color:var(--text-muted);" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div id="compat-results-container" style="margin-top:20px;" aria-live="polite"></div>
+      </div>
+
+      <!-- Offline Config-Field & Protocol Version Diagnostics (strictly zero-URL privacy guard) -->
+      <div class="white-card" style="margin-bottom:24px;">
+        <h2 class="sec-heading">纯离线配置字段与协议最低内核版本诊断</h2>
+        <p style="font-size:13.5px; color:var(--text-secondary); margin:0 0 12px;">
+          勾选您的配置涉及的协议或字段名（或输入<strong>不含任何链接与密钥的脱敏字段名</strong>），本地立即评估所需最低代理内核版本与迁移风险：
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px 16px; margin-bottom:14px;" id="diag-field-checks">
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" value="vless_reality" checked /> VLESS + reality-opts / Vision
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" value="hysteria2" /> Hysteria 2（UDP/QUIC）
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" value="tuic_v5" /> TUIC v5
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" value="anytls" /> AnyTLS 新协议
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" value="mrs_ruleset" /> Mihomo 二进制规则集 (.mrs)
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" value="srs_ruleset" /> sing-box 二进制规则集 (.srs)
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" value="sb_legacy_sniff" /> sing-box 旧版 inbound sniff / hijack-dns
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" value="ss2022" /> Shadowsocks 2022（2022-blake3）
+          </label>
+        </div>
+        <div class="form-field" style="margin-bottom:12px;">
+          <label for="diag-custom-keys">可选：输入脱敏字段关键词（如 reality-opts、hysteria2、geosite；严禁粘贴 URL/Token/UUID）</label>
+          <input id="diag-custom-keys" type="text" placeholder="示例：hysteria2, rule-providers, geosite（仅接受字段名，自动拦截 URL 与凭据）" maxlength="120" />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" class="btn-lime-cta" id="diag-run-btn">诊断最低内核版本</button>
+          <button type="button" class="btn-secondary" id="diag-clear-btn">清空勾选</button>
+        </div>
+        <div id="diag-output" style="margin-top:14px;" aria-live="polite"></div>
+      </div>
+
+      <!-- Static no-JS fallback table -->
+      <div class="white-card">
+        <h2 class="sec-heading">静态兼容性规则与证据总表（无脚本可读）</h2>
+        <p style="font-size:14px; color:var(--text-secondary); margin-bottom:14px;">
+          以下规则来源于官方安装文档、发行资产清单与项目核实资料，作为工具本地匹配底表；表中未列出组合按口径显示「尚未核验」，不自动推定为不支持。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>规则编号</th>
+                <th>系统 / 条件</th>
+                <th>架构</th>
+                <th>客户端 / 版本</th>
+                <th>内核 / 版本</th>
+                <th>结论状态</th>
+                <th>来源类型</th>
+                <th>观察日期</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPATIBILITY_RULES.map((r) => {
+                const plat = platformById.get(r.osId);
+                const cli = clientById.get(r.clientId);
+                return (
+                  <tr>
+                    <td class="num"><code>{r.ruleId}</code></td>
+                    <td>{plat ? <a href={plat.canonicalPath}>{plat.name}</a> : r.osId}</td>
+                    <td>{r.architecture || '通用'}</td>
+                    <td>
+                      {cli ? (
+                        <a href={cli.canonicalPath}><strong>{cli.name}</strong></a>
+                      ) : (
+                        <strong>{r.clientId}</strong>
+                      )}{' '}
+                      ({r.clientVersionRange || '不限'})
+                    </td>
+                    <td>{r.kernelId ? `${r.kernelId} (${r.kernelVersionRange || '不限'})` : '内置/自研'}</td>
+                    <td>
+                      <span class={`status-badge status-${r.result}`}>{RESULT_LABELS[r.result]}</span>
+                    </td>
+                    <td>{SOURCE_TYPE_LABELS[r.evidenceSource]}</td>
+                    <td class="num">{r.observedAt}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script id="compat-rules-data" type="application/json" set:html={payloadJson}></script>
+  <script is:inline>
+    const DATA = JSON.parse(document.getElementById('compat-rules-data').textContent || '{}');
+
+    function parseVer(input) {
+      if (!input || typeof input !== 'string') return { valid: false };
+      const clean = input.trim().split('+')[0].replace(/^[vV]/, '').trim();
+      const m = clean.match(/^(\d+(?:\.\d+)*)(?:[-_](.+))?$/);
+      if (!m) return { valid: false };
+      const nums = m[1].split('.').map((n) => parseInt(n, 10));
+      const pre = m[2] ? m[2].split(/[.-]/).map((s) => s.trim().toLowerCase()).filter(Boolean) : [];
+      return { valid: true, nums, pre };
+    }
+
+    function cmpVer(a, b) {
+      const pa = parseVer(a), pb = parseVer(b);
+      if (!pa.valid || !pb.valid) return null;
+      const len = Math.max(pa.nums.length, pb.nums.length);
+      for (let i = 0; i < len; i++) {
+        const va = pa.nums[i] ?? 0, vb = pb.nums[i] ?? 0;
+        if (va !== vb) return va < vb ? -1 : 1;
+      }
+      if (pa.pre.length === 0 && pb.pre.length === 0) return 0;
+      if (pa.pre.length === 0) return 1;
+      if (pb.pre.length === 0) return -1;
+      const rank = (t) => ({ dev: 1, alpha: 2, beta: 3, pre: 4, rc: 5 }[t] ?? null);
+      const plen = Math.max(pa.pre.length, pb.pre.length);
+      for (let i = 0; i < plen; i++) {
+        const ta = pa.pre[i], tb = pb.pre[i];
+        if (ta === undefined) return -1;
+        if (tb === undefined) return 1;
+        if (ta === tb) continue;
+        const na = /^\d+$/.test(ta) ? parseInt(ta, 10) : null;
+        const nb = /^\d+$/.test(tb) ? parseInt(tb, 10) : null;
+        if (na !== null && nb !== null) return na < nb ? -1 : 1;
+        const ra = rank(ta), rb = rank(tb);
+        if (ra !== null && rb !== null && ra !== rb) return ra < rb ? -1 : 1;
+        return ta < tb ? -1 : 1;
+      }
+      return 0;
+    }
+
+    function satRange(ver, range) {
+      if (!range || range === '*') return true;
+      if (!ver) return null;
+      for (const clause of range.trim().split(/\s+/)) {
+        const m = clause.match(/^(>=|<=|>|<|=)?(.+)$/);
+        if (!m) return null;
+        const op = m[1] || '=';
+        const c = cmpVer(ver, m[2]);
+        if (c === null) return null;
+        if (op === '>=' && c < 0) return false;
+        if (op === '<=' && c > 0) return false;
+        if (op === '>' && c <= 0) return false;
+        if (op === '<' && c >= 0) return false;
+        if (op === '=' && c !== 0) return false;
+      }
+      return true;
+    }
+
+    const form = document.getElementById('compat-tool-form');
+    const out = document.getElementById('compat-results-container');
+    const resetBtn = document.getElementById('compat-reset-btn');
+    const copyBtn = document.getElementById('compat-copy-btn');
+    const copyStatus = document.getElementById('compat-copy-status');
+    let latestPlainSummary = '';
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function runQuery() {
+      const q = {
+        osId: document.getElementById('f-os').value,
+        osVersion: document.getElementById('f-os-ver').value.trim(),
+        architecture: document.getElementById('f-arch').value,
+        clientId: document.getElementById('f-client').value,
+        clientVersion: document.getElementById('f-client-ver').value.trim(),
+        kernelId: document.getElementById('f-kernel').value,
+        kernelVersion: document.getElementById('f-kernel-ver').value.trim(),
+        formatId: document.getElementById('f-format').value,
+        protocolId: document.getElementById('f-proto').value,
+        brandId: document.getElementById('f-brand').value,
+      };
+
+      const rawVals = [q.osVersion, q.clientVersion, q.kernelVersion];
+      for (const v of rawVals) {
+        if (/https?:\/\/|token=|sub=|vmess:\/\/|vless:\/\/|trojan:\/\//i.test(v)) {
+          out.innerHTML = `<div class="warning-box"><strong>隐私拦截：</strong>禁止粘贴订阅链接、节点链接或密钥，请仅输入合法版本号。</div>`;
+          latestPlainSummary = '输入被隐私保护拦截';
+          return;
+        }
+      }
+      if (q.clientVersion && !parseVer(q.clientVersion).valid) {
+        out.innerHTML = `<div class="warning-box"><strong>版本号错误：</strong>客户端版本「${esc(q.clientVersion)}」无法解析，示例：2.2.3 或 1.10.0-beta.1。</div>`;
+        return;
+      }
+      if (q.kernelVersion && !parseVer(q.kernelVersion).valid) {
+        out.innerHTML = `<div class="warning-box"><strong>版本号错误：</strong>内核版本「${esc(q.kernelVersion)}」无法解析，示例：1.19.2 或 1.10.7。</div>`;
+        return;
+      }
+
+      const matches = DATA.rules.filter((r) => {
+        if (q.osId !== 'all' && r.osId !== q.osId) return false;
+        if (q.clientId !== 'all' && r.clientId !== q.clientId) return false;
+        if (q.kernelId !== 'all' && r.kernelId && r.kernelId !== q.kernelId) return false;
+        if (q.architecture !== 'all' && r.architecture && r.architecture !== q.architecture) return false;
+        if (q.formatId !== 'all' && r.formatId && r.formatId !== q.formatId) return false;
+        if (q.protocolId !== 'all' && r.protocolId && r.protocolId !== q.protocolId) return false;
+        if (q.brandId !== 'all' && r.brandId && r.brandId !== q.brandId) return false;
+        return true;
+      });
+
+      if (matches.length === 0) {
+        latestPlainSummary = `版本查兼容核验摘要｜系统=${q.osId} 架构=${q.architecture} 客户端=${q.clientId}｜结论=尚未核验（无匹配证据，不代表不支持）`;
+        out.innerHTML = `
+          <div class="answer-first-box">
+            <span class="status-badge status-unverified">? 尚未核验</span>
+            <p style="margin:8px 0 6px;"><strong>结论：</strong>当前条件组合在规则库中无直接核验记录。按口径标记为「尚未核验」，<strong>未找到记录不等于明确不支持</strong>。</p>
+            <p style="margin:0; font-size:13.5px;"><strong>还需确认字段：</strong>目标系统最低版本、对应 CPU 架构发行包、内核版本号以及机场是否提供第三方订阅格式。</p>
+          </div>`;
+        return;
+      }
+
+      const cards = matches.map((r) => {
+        let eff = r.result;
+        const extraNotes = [...r.limitations];
+        if (q.osVersion && r.minimumOsVersion) {
+          const c = cmpVer(q.osVersion, r.minimumOsVersion);
+          if (c !== null && c < 0) {
+            eff = 'explicitly_unsupported';
+            extraNotes.unshift(`输入系统版本 ${q.osVersion} 低于证据记录最低要求 ${r.minimumOsVersion}。`);
+          }
+        }
+        if (q.clientVersion && r.clientVersionRange && satRange(q.clientVersion, r.clientVersionRange) === false && eff !== 'explicitly_unsupported') {
+          eff = 'unverified';
+          extraNotes.unshift(`客户端版本 ${q.clientVersion} 不在本规则范围（${r.clientVersionRange}）内，需单独核验。`);
+        }
+        if (q.kernelVersion && r.kernelVersionRange && satRange(q.kernelVersion, r.kernelVersionRange) === false && eff !== 'explicitly_unsupported') {
+          eff = 'known_limitations';
+          extraNotes.unshift(`内核版本 ${q.kernelVersion} 超出规则范围（${r.kernelVersionRange}），客户端与内核须独立核对。`);
+        }
+        if (q.brandId !== 'all' && !r.brandId && eff === 'official_supported') {
+          eff = 'known_limitations';
+          extraNotes.push('客户端本身获官方支持，但所选机场套餐的订阅格式与节点协议仍需另行核对。');
+        }
+        const label = DATA.resultLabels[eff] || eff;
+        const srcLabel = DATA.sourceLabels[r.evidenceSource] || r.evidenceSource;
+        return {
+          eff,
+          label,
+          srcLabel,
+          rule: r,
+          extraNotes,
+        };
+      });
+
+      latestPlainSummary = cards
+        .slice(0, 3)
+        .map((c) => `[${c.rule.ruleId}] ${c.rule.osId}/${c.rule.architecture || '通用'}/${c.rule.clientId} => ${c.label}（来源：${c.srcLabel}，观察日：${c.rule.observedAt}）`)
+        .join('\n');
+
+      const isUnfiltered = q.osId === 'all' && q.clientId === 'all' && q.kernelId === 'all' && q.architecture === 'all' && q.formatId === 'all' && q.protocolId === 'all' && q.brandId === 'all';
+      const renderCardsHtml = (list) =>
+        list
+          .map(
+            (c) => `
+          <div class="answer-first-box" style="margin-bottom:12px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <div>
+                <span class="status-badge status-${esc(c.eff)}">${esc(c.label)}</span>
+                <span class="platform-kind-tag" style="margin-left:6px;">证据来源：${esc(c.srcLabel)}</span>
+                <span class="platform-kind-tag" style="margin-left:6px;">规则：${esc(c.rule.ruleId)}</span>
+              </div>
+              <span style="font-size:12.5px; color:var(--text-muted);">观察日期：${esc(c.rule.observedAt)}</span>
+            </div>
+            <p style="margin:0 0 6px; font-size:14px;"><strong>版本与架构：</strong>系统 <code>${esc(c.rule.osId)}</code> ｜ 架构 <code>${esc(c.rule.architecture || '通用')}</code> ｜ 客户端 <code>${esc(c.rule.clientId)} (${esc(c.rule.clientVersionRange || '不限')})</code> ｜ 内核 <code>${esc(c.rule.kernelId || '自研/内置')} (${esc(c.rule.kernelVersionRange || '不限')})</code></p>
+            <p style="margin:0 0 6px; font-size:13.5px;"><strong>适用条件：</strong>${c.rule.conditions.map(esc).join('；')}</p>
+            <p style="margin:0 0 8px; font-size:13.5px; color:#5a3c00;"><strong>限制与边界：</strong>${c.extraNotes.map(esc).join('；')}</p>
+            ${
+              c.rule.conflictDetails && c.rule.conflictDetails.length
+                ? `<div class="warning-box" style="margin:8px 0;"><strong>冲突明细：</strong><ul>${c.rule.conflictDetails.map((d) => `<li>${esc(d.source)}（${esc(d.observedAt)}）：${esc(d.claim)}</li>`).join('')}</ul></div>`
+                : ''
+            }
+            <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:13px;">
+              <span><strong>来源：</strong>${
+                c.rule.sourceUrl
+                  ? `<a href="${esc(c.rule.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.rule.sourceTitle)} ↗</a>`
+                  : esc(c.rule.sourceTitle)
+              }</span>
+              <a href="${esc(c.rule.nextStepUrl)}">下一步：${esc(c.rule.nextStepLabel)} ›</a>
+            </div>
+          </div>`
+          )
+          .join('');
+
+      if (isUnfiltered && cards.length > 6) {
+        out.innerHTML =
+          `<p style="margin:0 0 10px; font-size:13.5px; color:var(--text-secondary);">当前未限定筛选条件，共匹配 <strong>${cards.length}</strong> 条规则（默认展示前 6 条以保持流畅，点击下方按钮或筛选具体设备查看全部）：</p>` +
+          renderCardsHtml(cards.slice(0, 6)) +
+          `<button type="button" class="btn-secondary" id="compat-expand-all-btn">展开全部 ${cards.length} 条兼容规则</button>`;
+        const expBtn = document.getElementById('compat-expand-all-btn');
+        if (expBtn) {
+          expBtn.addEventListener('click', () => {
+            out.innerHTML = renderCardsHtml(cards);
+          });
+        }
+      } else {
+        out.innerHTML = renderCardsHtml(cards);
+      }
+    }
+
+    // Hydrate from URL query params
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('os')) document.getElementById('f-os').value = params.get('os');
+    if (params.get('client')) document.getElementById('f-client').value = params.get('client');
+    if (params.get('arch')) document.getElementById('f-arch').value = params.get('arch');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runQuery();
+    });
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      copyStatus.textContent = '';
+      runQuery();
+    });
+    copyBtn.addEventListener('click', async () => {
+      if (!latestPlainSummary) return;
+      try {
+        await navigator.clipboard.writeText(latestPlainSummary);
+        copyStatus.textContent = '已复制非敏感核验摘要';
+      } catch {
+        copyStatus.textContent = '浏览器拒绝剪贴板权限，请手动选择结果文本';
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        form.reset();
+        runQuery();
+      }
+    });
+
+    // Quick scenario presets wiring
+    document.querySelectorAll('.compat-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        form.reset();
+        document.getElementById('f-os').value = btn.dataset.os || 'all';
+        document.getElementById('f-arch').value = btn.dataset.arch || 'all';
+        document.getElementById('f-client').value = btn.dataset.client || 'all';
+        document.getElementById('f-kernel').value = btn.dataset.kernel || 'all';
+        runQuery();
+        document.getElementById('compat-results-container').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    // Offline config-field & protocol version diagnostics
+    const DIAG_KB = {
+      vless_reality: {
+        name: 'VLESS + REALITY / XTLS-Vision',
+        kernels: 'Mihomo >= 1.18.0 ｜ sing-box >= 1.8.0 ｜ Xray-core >= 1.8.0',
+        blocked: '原版归档 Clash / Clash for Windows 原内核明确不支持（会报错或静默丢节点）',
+        note: '同时需注意客户端与服务器系统时间误差须控制在允许范围内，并核对 uTLS fingerprint 参数。',
+        link: '/articles/proxy-protocols-vless-trojan-hysteria2-ss/',
+      },
+      hysteria2: {
+        name: 'Hysteria 2（UDP / QUIC）',
+        kernels: 'Mihomo >= 1.18.0 ｜ sing-box >= 1.8.0',
+        blocked: '原版 Clash Core 与早期未更新移动客户端不支持',
+        note: '依赖 UDP 传输，若本地企业网或运营商限速/阻断 UDP 443，需准备 TCP 类节点作为回退。',
+        link: '/articles/proxy-protocols-vless-trojan-hysteria2-ss/',
+      },
+      tuic_v5: {
+        name: 'TUIC v5',
+        kernels: 'Mihomo >= 1.18.0 ｜ sing-box >= 1.8.0',
+        blocked: '原版 Clash Core 与旧版 Xray-core 不支持',
+        note: '基于 QUIC，不同内核字段写法存在差异，YAML 与 JSON 配置不可直接互换。',
+        link: '/articles/mihomo-vs-sing-box/',
+      },
+      anytls: {
+        name: 'AnyTLS 新协议',
+        kernels: 'Mihomo >= 1.19.x（核对官方发布说明）｜ sing-box >= 1.12 / 对应支持版本',
+        blocked: '全部 2024 年及更早的旧版客户端与停更内核均不支持',
+        note: '属较新协议扩展，付费或导入前务必先核对图形客户端当前实际加载的底层内核版本号。',
+        link: '/articles/proxy-protocols-vless-trojan-hysteria2-ss/',
+      },
+      mrs_ruleset: {
+        name: 'Mihomo 二进制规则集 (.mrs)',
+        kernels: 'Mihomo >= 1.18.0（不适用于 sing-box 与原版 Clash）',
+        blocked: 'sing-box 内核无法直接加载 .mrs，须改用对应 .srs 规则源',
+        note: '较传统文本规则集显著降低路由器与桌面内存占用。',
+        link: '/articles/mihomo-vs-sing-box/',
+      },
+      srs_ruleset: {
+        name: 'sing-box 二进制规则集 (.srs)',
+        kernels: 'sing-box >= 1.8.0（注意 1.10/1.11 规则版本兼容）',
+        blocked: 'Mihomo 与 Xray-core 无法直接加载 .srs，须改用 .mrs 或 geodata',
+        note: '在 iOS 50MB NetworkExtension 内存限制下强烈建议使用 .srs 替代旧版全量 geosite。',
+        link: '/articles/mihomo-vs-sing-box/',
+      },
+      sb_legacy_sniff: {
+        name: 'sing-box 旧版 inbound sniff / hijack-dns / geosite',
+        kernels: '仅兼容 sing-box 1.9.x / 1.10.x（1.11.0+ 已迁移至 route.rules action 并移除旧字段）',
+        blocked: '直接导入 sing-box 1.11+（含 SFA/SFI/SFM 1.11）会触发配置解析失败',
+        note: '升级至 sing-box 1.11+ 前必须同步更换新版 JSON 订阅模板或执行字段迁移。',
+        link: '/tools/version-diff/',
+      },
+      ss2022: {
+        name: 'Shadowsocks 2022（2022-blake3）',
+        kernels: 'Mihomo >= 1.18.0 ｜ sing-box >= 1.8.0 ｜ Xray-core >= 1.8.0',
+        blocked: '老旧 Shadowsocks 客户端与早期归档 Clash 版本不识别 2022-blake3 加密方式',
+        note: '对系统时钟准确性与密钥长度格式校验更严格。',
+        link: '/articles/proxy-protocols-vless-trojan-hysteria2-ss/',
+      },
+    };
+
+    const diagOut = document.getElementById('diag-output');
+    const diagInput = document.getElementById('diag-custom-keys');
+
+    function runDiagnostics() {
+      const rawCustom = diagInput.value.trim();
+      if (/https?:\/\/|token=|password|uuid|[0-9a-f]{8}-[0-9a-f]{4}-|vmess:\/\/|vless:\/\/|trojan:\/\/|ss:\/\//i.test(rawCustom)) {
+        diagOut.innerHTML = `<div class="warning-box"><strong>隐私拦截：</strong>检测到 URL、UUID 或凭据特征，已拒绝解析。请仅输入公开字段名（如 <code>reality-opts</code>、<code>hysteria2</code>）。</div>`;
+        return;
+      }
+      const selected = new Set(
+        Array.from(document.querySelectorAll('#diag-field-checks input[type="checkbox"]:checked')).map((el) => el.value)
+      );
+      const low = rawCustom.toLowerCase();
+      if (low.includes('reality') || low.includes('vision') || low.includes('vless')) selected.add('vless_reality');
+      if (low.includes('hysteria') || low.includes('hy2')) selected.add('hysteria2');
+      if (low.includes('tuic')) selected.add('tuic_v5');
+      if (low.includes('anytls')) selected.add('anytls');
+      if (low.includes('.mrs') || low.includes('mrs')) selected.add('mrs_ruleset');
+      if (low.includes('.srs') || low.includes('srs')) selected.add('srs_ruleset');
+      if (low.includes('sniff') || low.includes('hijack-dns') || low.includes('geosite')) selected.add('sb_legacy_sniff');
+      if (low.includes('2022') || low.includes('blake3')) selected.add('ss2022');
+
+      if (selected.size === 0) {
+        diagOut.innerHTML = `<div class="answer-first-box">请至少勾选一项协议/配置特性或输入公开字段关键词后再点击诊断。</div>`;
+        return;
+      }
+
+      const items = Array.from(selected).map((k) => DIAG_KB[k]).filter(Boolean);
+      diagOut.innerHTML = items
+        .map(
+          (it) => `
+          <div class="answer-first-box" style="margin-bottom:10px;">
+            <p style="margin:0 0 4px;"><strong>特性：</strong>${esc(it.name)}</p>
+            <p style="margin:0 0 4px; font-size:13.5px;"><strong>最低内核要求：</strong><code>${esc(it.kernels)}</code></p>
+            <p style="margin:0 0 4px; font-size:13.5px; color:#8a1f27;"><strong>不兼容边界：</strong>${esc(it.blocked)}</p>
+            <p style="margin:0; font-size:13px; color:var(--text-secondary);">提示：${esc(it.note)} <a href="${esc(it.link)}">查看对应深度指南 ›</a></p>
+          </div>`
+        )
+        .join('');
+    }
+
+    document.getElementById('diag-run-btn').addEventListener('click', runDiagnostics);
+    document.getElementById('diag-clear-btn').addEventListener('click', () => {
+      document.querySelectorAll('#diag-field-checks input[type="checkbox"]').forEach((el) => (el.checked = false));
+      diagInput.value = '';
+      diagOut.innerHTML = `<div class="answer-first-box">已清空诊断条件，请重新勾选需要评估的协议或配置字段。</div>`;
+    });
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        runQuery();
+        requestAnimationFrame(runDiagnostics);
+      });
+    } else {
+      runQuery();
+      runDiagnostics();
+    }
+  </script>
+</BaseLayout>

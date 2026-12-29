@@ -1,0 +1,1146 @@
+[
+  {
+    "ruleId": "COMP-WIN-CVR-X64",
+    "clientId": "clash-verge-rev",
+    "clientVersionRange": ">=2.0.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "windows",
+    "minimumOsVersion": "10.0",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Windows 10 / 11 64位（x64）",
+      "已安装 Microsoft Edge WebView2 运行时",
+      "下载 x64-setup.exe 安装包",
+      "启用 TUN 模式需安装或授权系统服务模式"
+    ],
+    "limitations": [
+      "官方支持客户端与内核运行，不自动担保特定机场订阅兼容所有协议字段。",
+      "部分安全软件可能拦截服务模式进程，需查阅安装排障说明。"
+    ],
+    "sourceId": "src:clients:C01",
+    "sourceUrl": "https://www.clashverge.dev/install",
+    "sourceTitle": "Clash Verge Rev 官方安装文档与 Releases 发行资产",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/platform/windows/",
+    "nextStepLabel": "查看 Windows 安装包与服务模式核对指南"
+  },
+  {
+    "ruleId": "COMP-WIN-CVR-ARM64",
+    "clientId": "clash-verge-rev",
+    "clientVersionRange": ">=2.0.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "windows",
+    "minimumOsVersion": "10.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Windows on ARM（ARM64 处理器）",
+      "必须选用带 arm64 标识的原生安装包，切勿混用 x64 内核二进制"
+    ],
+    "limitations": [
+      "ARM64 环境下使用 TUN 虚拟网卡驱动须核对对应发行版是否已内置 ARM64 Wintun 驱动。",
+      "若仅靠系统转译运行 x64 版本可能引发服务模式或 TUN 启动异常。"
+    ],
+    "sourceId": "src:clients:C01",
+    "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+    "sourceTitle": "Clash Verge Rev GitHub Releases ARM64 发行资产清单",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/clash-verge-rev/",
+    "nextStepLabel": "核对 Clash Verge Rev x64 与 ARM64 差异"
+  },
+  {
+    "ruleId": "COMP-WIN-CVR-X86",
+    "clientId": "clash-verge-rev",
+    "clientVersionRange": ">=1.0.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "windows",
+    "minimumOsVersion": null,
+    "maximumOsVersion": null,
+    "architecture": "x86",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "explicitly_unsupported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "32 位 x86 Windows 架构"
+    ],
+    "limitations": [
+      "Clash Verge Rev 官方发行资产仅提供 x64 与 arm64 构建，明确不提供 32 位 x86 安装包。"
+    ],
+    "sourceId": "src:clients:C01",
+    "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+    "sourceTitle": "Clash Verge Rev 官方 Releases 资产列表",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/platform/legacy/",
+    "nextStepLabel": "查看旧系统与 32 位设备替代评估"
+  },
+  {
+    "ruleId": "COMP-LEGACY-WIN7-CVR",
+    "clientId": "clash-verge-rev",
+    "clientVersionRange": ">=2.0.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.19.0",
+    "osId": "legacy",
+    "minimumOsVersion": null,
+    "maximumOsVersion": "6.3",
+    "architecture": "x64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "explicitly_unsupported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Windows 7 / Windows 8 / 8.1 旧系统条件"
+    ],
+    "limitations": [
+      "Go 1.21+ 编译的现代 Mihomo 内核与 Tauri v2/WebView2 运行时均已终止对 Windows 7/8 的官方支持。",
+      "请勿从非官方站点下载魔改版，存在安全风险。"
+    ],
+    "sourceId": "src:clients:C01",
+    "sourceUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+    "sourceTitle": "Clash Verge Rev 与 Go/WebView2 系统要求说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/platform/legacy/",
+    "nextStepLabel": "阅读旧系统风险与安全边界指南"
+  },
+  {
+    "ruleId": "COMP-MAC-CVR-ARM64",
+    "clientId": "clash-verge-rev",
+    "clientVersionRange": ">=2.0.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "macos",
+    "minimumOsVersion": "11.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Apple Silicon (M1/M2/M3/M4) arm64",
+      "macOS 11+ 系统版本",
+      "下载 aarch64.dmg 安装包并按官方说明处理首次打开安全校验"
+    ],
+    "limitations": [
+      "首次安装未公证或社区签名包时可能触发 macOS Gatekeeper 提示，请核对官方校验值。"
+    ],
+    "sourceId": "src:clients:C01",
+    "sourceUrl": "https://www.clashverge.dev/install",
+    "sourceTitle": "Clash Verge Rev macOS Apple Silicon 安装说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/platform/macos/",
+    "nextStepLabel": "查看 macOS 芯片识别与安装指南"
+  },
+  {
+    "ruleId": "COMP-MAC-CVR-X64",
+    "clientId": "clash-verge-rev",
+    "clientVersionRange": ">=2.0.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "macos",
+    "minimumOsVersion": "11.0",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Intel 芯片 Mac (x64)",
+      "下载 x64.dmg 安装包"
+    ],
+    "limitations": [
+      "较老 macOS 10.15 及以下系统可能存在系统 API 缺失导致无法启动。"
+    ],
+    "sourceId": "src:clients:C01",
+    "sourceUrl": "https://www.clashverge.dev/install",
+    "sourceTitle": "Clash Verge Rev macOS Intel 安装说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/platform/macos/",
+    "nextStepLabel": "查看 Intel Mac 安装核对清单"
+  },
+  {
+    "ruleId": "COMP-ANDROID-V2RAYNG-ARM64",
+    "clientId": "v2rayng",
+    "clientVersionRange": ">=1.8.0",
+    "kernelId": "xray-core",
+    "kernelVersionRange": ">=1.8.0",
+    "osId": "android",
+    "minimumOsVersion": "7.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64-v8a",
+    "formatId": "v2ray-base64",
+    "protocolId": "vless",
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Android 7.0+ 且 64 位 ARM 处理器",
+      "优先安装 arm64-v8a APK 并授予系统 VpnService 权限"
+    ],
+    "limitations": [
+      "原生面向通用节点/Base64/URI 订阅，不能直接套用含复杂策略组的 Clash YAML 配置。"
+    ],
+    "sourceId": "src:clients:C09",
+    "sourceUrl": "https://github.com/2dust/v2rayNG",
+    "sourceTitle": "v2rayNG 官方仓库与 ABI 安装包说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/v2rayng/",
+    "nextStepLabel": "查看 v2rayNG ABI 与订阅格式详解"
+  },
+  {
+    "ruleId": "COMP-ANDROID-FLCLASH-ARM64",
+    "clientId": "flclash",
+    "clientVersionRange": ">=0.8.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "android",
+    "minimumOsVersion": "7.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64-v8a",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Android 7.0+ arm64-v8a 设备",
+      "基于 Mihomo 内核解析 Clash/Mihomo YAML 订阅"
+    ],
+    "limitations": [
+      "跨端迁移配置时需核对桌面端 TUN/路径字段在移动端是否生效。"
+    ],
+    "sourceId": "src:clients:C03",
+    "sourceUrl": "https://github.com/concord-net/FlClash",
+    "sourceTitle": "FlClash 官方仓库说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/flclash/",
+    "nextStepLabel": "查看 FlClash 跨端配置核对说明"
+  },
+  {
+    "ruleId": "COMP-IOS-SHADOWROCKET",
+    "clientId": "shadowrocket",
+    "clientVersionRange": ">=2.2.0",
+    "kernelId": null,
+    "kernelVersionRange": null,
+    "osId": "ios",
+    "minimumOsVersion": "14.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "v2ray-base64",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "iPhone / iPad (iOS / iPadOS 14.0+)",
+      "须通过非中国大陆区 App Store 官方正版购买并核对开发者信息"
+    ],
+    "limitations": [
+      "属一次性付费应用，受 Apple ID 地区商店政策约束。",
+      "对完整 Mihomo YAML 策略组并非 100% 等同解析，建议优先核对机场是否提供专用或通用订阅。"
+    ],
+    "sourceId": "src:clients:C13",
+    "sourceUrl": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+    "sourceTitle": "App Store Shadowrocket 官方页面说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/shadowrocket/",
+    "nextStepLabel": "查看 Shadowrocket 商店与订阅核对清单"
+  },
+  {
+    "ruleId": "COMP-LINUX-CVR-X64",
+    "clientId": "clash-verge-rev",
+    "clientVersionRange": ">=2.0.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "linux",
+    "minimumOsVersion": null,
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "64 位 x86_64 Linux 桌面发行版",
+      "按发行版选择 .deb / .rpm / AppImage",
+      "TUN 模式须具备 CAP_NET_ADMIN 或 systemd 服务权限"
+    ],
+    "limitations": [
+      "Wayland 桌面或精简发行版可能缺少系统托盘扩展或 libayatana-appindicator 依赖。"
+    ],
+    "sourceId": "src:clients:C01",
+    "sourceUrl": "https://www.clashverge.dev/install",
+    "sourceTitle": "Clash Verge Rev Linux 发行包说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/platform/linux/",
+    "nextStepLabel": "查看 Linux 软件包与权限指南"
+  },
+  {
+    "ruleId": "COMP-ROUTER-OPENCLASH-X64",
+    "clientId": "openclash",
+    "clientVersionRange": ">=0.46.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "router",
+    "minimumOsVersion": "22.03",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "OpenWrt 22.03 / 23.05 / 24.10 (x86_64 或 aarch64 软路由)",
+      "已安装 ruby、kmod-nft-tproxy/kmod-tun 与 dnsmasq-full 依赖",
+      "单独匹配对应架构的 Mihomo (Meta) 内核"
+    ],
+    "limitations": [
+      "依赖项缺失会导致插件可打开但内核无法接管流量。",
+      "opkg 与新版 apk 包管理器固件须选择对应格式插件包。"
+    ],
+    "sourceId": "src:clients:C25",
+    "sourceUrl": "https://github.com/vernesong/OpenClash",
+    "sourceTitle": "OpenClash 官方仓库依赖与运行要求",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/openclash/",
+    "nextStepLabel": "查看 OpenWrt 与 OpenClash 依赖核对表"
+  },
+  {
+    "ruleId": "COMP-ROUTER-OPENCLASH-MIPSEL",
+    "clientId": "openclash",
+    "clientVersionRange": ">=0.46.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "router",
+    "minimumOsVersion": "22.03",
+    "maximumOsVersion": null,
+    "architecture": "mipsel",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "community_issue",
+    "conditions": [
+      "MIPS/mipsel 传统硬路由，须具备充足闪存（建议 >=64MB 可用空间）与内存（建议 >=256MB）"
+    ],
+    "limitations": [
+      "小闪存（16MB）或低内存（128MB）硬路由安装 ruby 与完整 Mihomo 内核极易触发 OOM 或空间不足，不建议盲目部署。"
+    ],
+    "sourceId": "src:clients:C25",
+    "sourceUrl": "https://github.com/vernesong/OpenClash",
+    "sourceTitle": "OpenClash 架构与硬件资源边界说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/platform/router/",
+    "nextStepLabel": "查看路由器架构与内存检查清单"
+  },
+  {
+    "ruleId": "COMP-SINGBOX-111-MIGRATION",
+    "clientId": "sing-box-desktop",
+    "clientVersionRange": ">=1.11.0",
+    "kernelId": "sing-box-core",
+    "kernelVersionRange": ">=1.11.0",
+    "osId": "windows",
+    "minimumOsVersion": "10.0",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "sing-box-json",
+    "protocolId": "hysteria2",
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "sing-box 1.11+ 客户端与内核",
+      "使用遵循 1.11 规范（rule action）的 JSON 订阅"
+    ],
+    "limitations": [
+      "1.11 移除了部分 1.9/1.10 旧版字段（如旧式 sniff/hijack-dns 写法）；沿用旧模板会导致启动失败。"
+    ],
+    "sourceId": "src:clients:C24",
+    "sourceUrl": "https://sing-box.sagernet.org/",
+    "sourceTitle": "sing-box 官方文档与版本迁移说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/tools/version-diff/",
+    "nextStepLabel": "使用版本对比查看 sing-box 1.9 至 1.11 差异"
+  },
+  {
+    "ruleId": "COMP-MULTI-DEVICE-CHECK",
+    "clientId": "clash-verge-rev",
+    "clientVersionRange": ">=2.0.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "multi-device",
+    "minimumOsVersion": null,
+    "maximumOsVersion": null,
+    "architecture": null,
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": "JC-001",
+    "result": "project_supported",
+    "evidenceSource": "project_owner",
+    "conditions": [
+      "项目资料记载光速云常规套餐标称不限客户端数量 / 多设备同时在线（以具体套餐条款为准）",
+      "各端仍须分别安装对应系统与架构的客户端"
+    ],
+    "limitations": [
+      "资料来源为商家描述经项目方整理，未经本站多端并发实测；不限设备不自动等同允许账号公开共享。"
+    ],
+    "sourceId": "src:brands:JC-001",
+    "sourceUrl": null,
+    "sourceTitle": "通用机场品牌数据库 V4.1.1 — JC-001 光速云档案",
+    "observedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "expiresAt": "2027-03-27",
+    "nextStepUrl": "/platform/multi-device/",
+    "nextStepLabel": "核对多设备与在线 IP 限制差异"
+  },
+  {
+    "ruleId": "COMP-CONFLICT-LEGACY-SUB",
+    "clientId": "clash-nyanpasu",
+    "clientVersionRange": ">=1.6.0",
+    "kernelId": "clash-legacy",
+    "kernelVersionRange": "<2.0.0",
+    "osId": "windows",
+    "minimumOsVersion": "10.0",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "clash-yaml",
+    "protocolId": "hysteria2",
+    "brandId": null,
+    "result": "source_conflict",
+    "evidenceSource": "community_issue",
+    "conditions": [
+      "切换至旧版 Clash 内核同时尝试连接 Hysteria 2 节点"
+    ],
+    "limitations": [
+      "社区讨论与第三方旧教程对“多内核客户端是否兼容 Hysteria 2”表述冲突：实际能否运行取决于当前启用的内核是否为 Mihomo，而非仅看客户端外框。"
+    ],
+    "conflictDetails": [
+      {
+        "source": "第三方过时转载教程",
+        "observedAt": "2024-06-15",
+        "claim": "称该客户端安装即默认兼容全部新协议"
+      },
+      {
+        "source": "MetaCubeX / 官方内核能力说明",
+        "observedAt": "2026-12-29",
+        "claim": "旧版 Clash 原生内核不支持 Hysteria 2，必须显式切换至 Mihomo 内核"
+      }
+    ],
+    "sourceId": "src:clients:C04",
+    "sourceUrl": "https://github.com/libnyanpasu/clash-nyanpasu",
+    "sourceTitle": "多内核客户端内核切换能力核对记录",
+    "observedAt": "2026-12-29",
+    "verifiedAt": null,
+    "expiresAt": null,
+    "nextStepUrl": "/kernels/",
+    "nextStepLabel": "查看客户端与代理内核分离关系"
+  },
+  {
+    "ruleId": "COMP-WIN-V2RAYN-X64",
+    "clientId": "v2rayn",
+    "clientVersionRange": ">=7.0.0",
+    "kernelId": "xray-core",
+    "kernelVersionRange": ">=1.8.0",
+    "osId": "windows",
+    "minimumOsVersion": "10.0",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "v2ray-base64",
+    "protocolId": "vless",
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Windows 10 / 11 x64",
+      "区分 With-Core 完整包与不含核心基础包，确认 .NET 运行时依赖"
+    ],
+    "limitations": [
+      "若误下不含核心包或被安全软件删除 xray.exe/sing-box.exe，将提示找不到核心。"
+    ],
+    "sourceId": "src:clients:C02",
+    "sourceUrl": "https://github.com/2dust/v2rayN",
+    "sourceTitle": "v2rayN 官方发布包与运行依赖说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/v2rayn/",
+    "nextStepLabel": "查看 v2rayN 核心包与依赖核对指南"
+  },
+  {
+    "ruleId": "COMP-WIN-CLASHPARTY-X64",
+    "clientId": "clash-party",
+    "clientVersionRange": ">=1.5.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "windows",
+    "minimumOsVersion": "10.0",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Windows 10 / 11 x64，直接选用官方 Clash Party（原 Mihomo Party）对应架构安装包"
+    ],
+    "limitations": [
+      "Electron 框架内存占用高于轻量 Tauri 客户端；旧版 Mihomo Party 迁移建议先备份配置目录。"
+    ],
+    "sourceId": "src:clients:C08",
+    "sourceUrl": "https://github.com/mihomo-party-org/clash-party",
+    "sourceTitle": "Clash Party 官方仓库发布说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/clash-party/",
+    "nextStepLabel": "查看 Clash Party 详情与迁移边界"
+  },
+  {
+    "ruleId": "COMP-WIN-FLCLASH-X64",
+    "clientId": "flclash",
+    "clientVersionRange": ">=0.8.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "windows",
+    "minimumOsVersion": "10.0",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Windows 10 / 11 x64，核对官方迁移后仓库 concord-net/FlClash 发行包"
+    ],
+    "limitations": [
+      "从桌面端导出配置到 Android 端时须核对 TUN 与系统路径字段。"
+    ],
+    "sourceId": "src:clients:C03",
+    "sourceUrl": "https://github.com/concord-net/FlClash",
+    "sourceTitle": "FlClash 官方多平台说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/flclash/",
+    "nextStepLabel": "查看 FlClash 跨端配置核对"
+  },
+  {
+    "ruleId": "COMP-WIN-HIDDIFY-X64",
+    "clientId": "hiddify",
+    "clientVersionRange": ">=2.0.0",
+    "kernelId": "sing-box-core",
+    "kernelVersionRange": ">=1.9.0",
+    "osId": "windows",
+    "minimumOsVersion": "10.0",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "sing-box-json",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Windows 10 / 11 x64，基于 sing-box 多协议引擎"
+    ],
+    "limitations": [
+      "虽支持常见订阅自动转换，但复杂 Clash YAML 策略组与覆写脚本未必完全等同还原。"
+    ],
+    "sourceId": "src:clients:C05",
+    "sourceUrl": "https://github.com/hiddify/hiddify-app",
+    "sourceTitle": "Hiddify App 官方仓库说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/hiddify/",
+    "nextStepLabel": "查看 Hiddify 多平台兼容档案"
+  },
+  {
+    "ruleId": "COMP-WIN-KARING-X64",
+    "clientId": "karing",
+    "clientVersionRange": ">=1.0.0",
+    "kernelId": "sing-box-core",
+    "kernelVersionRange": ">=1.10.0",
+    "osId": "windows",
+    "minimumOsVersion": "10.0",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "sing-box-json",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Windows 10 / 11 x64，支持导入多种订阅并在本地转换为 sing-box 规则"
+    ],
+    "limitations": [
+      "转换规则依赖 Karing 版本自身解析器，遇到新协议字段须核对内置 sing-box 内核版本。"
+    ],
+    "sourceId": "src:clients:C06",
+    "sourceUrl": "https://github.com/KaringX/karing",
+    "sourceTitle": "Karing 官方仓库说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/karing/",
+    "nextStepLabel": "查看 Karing 兼容档案"
+  },
+  {
+    "ruleId": "COMP-WIN-CLASHMI-X64",
+    "clientId": "clash-mi",
+    "clientVersionRange": ">=1.0.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "windows",
+    "minimumOsVersion": "10.0",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Windows 10 / 11 x64，基于 Mihomo 内核解析标准 YAML 订阅"
+    ],
+    "limitations": [
+      "部分平台商店与 GitHub 发行渠道版本节奏可能略有差异，安装前须核对版本号。"
+    ],
+    "sourceId": "src:clients:C07",
+    "sourceUrl": "https://github.com/KaringX/clashmi",
+    "sourceTitle": "Clash Mi 官方仓库说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/clash-mi/",
+    "nextStepLabel": "查看 Clash Mi 跨端档案"
+  },
+  {
+    "ruleId": "COMP-ANDROID-CMFA-ARM64",
+    "clientId": "clash-meta-for-android",
+    "clientVersionRange": ">=2.10.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.18.0",
+    "osId": "android",
+    "minimumOsVersion": "7.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64-v8a",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Android 7.0+ arm64-v8a，选用 MetaCubeX 官方 Releases 对应 ABI 的 APK"
+    ],
+    "limitations": [
+      "与旧版已停更的 Clash for Android 签名和包名不同，切勿混装或直接覆盖安装。"
+    ],
+    "sourceId": "src:clients:C10",
+    "sourceUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid",
+    "sourceTitle": "Clash Meta for Android 官方仓库说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/clash-meta-for-android/",
+    "nextStepLabel": "查看 CMFA 安装与架构说明"
+  },
+  {
+    "ruleId": "COMP-ANDROID-NEKOBOX-ARM64",
+    "clientId": "nekobox-android",
+    "clientVersionRange": ">=1.3.0",
+    "kernelId": "sing-box-core",
+    "kernelVersionRange": ">=1.9.0",
+    "osId": "android",
+    "minimumOsVersion": "7.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64-v8a",
+    "formatId": "v2ray-base64",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Android 7.0+ arm64-v8a，支持多协议通用订阅与插件扩展"
+    ],
+    "limitations": [
+      "上游更新节奏及外部协议插件（如 Hysteria/Naive 插件）须与主程序版本匹配。"
+    ],
+    "sourceId": "src:clients:C11",
+    "sourceUrl": "https://github.com/MatsuriDayo/NekoBoxForAndroid",
+    "sourceTitle": "NekoBox for Android 官方仓库说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/nekobox-android/",
+    "nextStepLabel": "查看 NekoBox 安卓兼容档案"
+  },
+  {
+    "ruleId": "COMP-ANDROID-SFA-ARM64",
+    "clientId": "sing-box-android",
+    "clientVersionRange": ">=1.10.0",
+    "kernelId": "sing-box-core",
+    "kernelVersionRange": ">=1.10.0",
+    "osId": "android",
+    "minimumOsVersion": "7.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64-v8a",
+    "formatId": "sing-box-json",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Android 7.0+ arm64-v8a，原生 SagerNet sing-box for Android (SFA)"
+    ],
+    "limitations": [
+      "仅原生接受 sing-box JSON 规范，跨 1.9/1.10/1.11 升级须同步更新机场 JSON 模板。"
+    ],
+    "sourceId": "src:clients:C12",
+    "sourceUrl": "https://sing-box.sagernet.org/clients/",
+    "sourceTitle": "sing-box 官方 Android 客户端文档",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/sing-box-android/",
+    "nextStepLabel": "查看 sing-box for Android 档案"
+  },
+  {
+    "ruleId": "COMP-IOS-STASH",
+    "clientId": "stash",
+    "clientVersionRange": ">=2.5.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": null,
+    "osId": "ios",
+    "minimumOsVersion": "14.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "iOS / iPadOS 14.0+，非中国大陆区 App Store 正版付费应用，原生兼容 Clash/Mihomo YAML 语法"
+    ],
+    "limitations": [
+      "受 iOS NetworkExtension 内存上限约束，导入超大规则集时须精简规则防止后台断连。"
+    ],
+    "sourceId": "src:clients:C14",
+    "sourceUrl": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349",
+    "sourceTitle": "App Store Stash 官方页面",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/stash/",
+    "nextStepLabel": "查看 Stash 兼容与规则边界"
+  },
+  {
+    "ruleId": "COMP-IOS-QX",
+    "clientId": "quantumult-x",
+    "clientVersionRange": ">=1.4.0",
+    "kernelId": null,
+    "kernelVersionRange": null,
+    "osId": "ios",
+    "minimumOsVersion": "14.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "surge-conf",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "iOS / iPadOS 14.0+，外区 App Store 一次性买断，面向分流与重写规则进阶用户"
+    ],
+    "limitations": [
+      "不原生直接读取 Clash YAML，须机场提供 Quantumult X 节点订阅或专用配置。"
+    ],
+    "sourceId": "src:clients:C15",
+    "sourceUrl": "https://apps.apple.com/us/app/quantumult-x/id1443988620",
+    "sourceTitle": "App Store Quantumult X 官方页面",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/quantumult-x/",
+    "nextStepLabel": "查看 Quantumult X 档案"
+  },
+  {
+    "ruleId": "COMP-IOS-SURGE",
+    "clientId": "surge-ios",
+    "clientVersionRange": ">=5.0.0",
+    "kernelId": null,
+    "kernelVersionRange": null,
+    "osId": "ios",
+    "minimumOsVersion": "15.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "surge-conf",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "iOS / iPadOS 15.0+，外区 App Store 付费授权（含 Pro 内购版本分级）"
+    ],
+    "limitations": [
+      "采用独立 Surge .conf 配置语法，且部分高级协议特性需核对官方发行说明与授权等级。"
+    ],
+    "sourceId": "src:clients:C16",
+    "sourceUrl": "https://apps.apple.com/us/app/surge-5/id1442620678",
+    "sourceTitle": "App Store Surge 5 官方页面",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/surge-ios/",
+    "nextStepLabel": "查看 Surge 5 授权与兼容说明"
+  },
+  {
+    "ruleId": "COMP-IOS-SFI",
+    "clientId": "sing-box-ios",
+    "clientVersionRange": ">=1.10.0",
+    "kernelId": "sing-box-core",
+    "kernelVersionRange": ">=1.10.0",
+    "osId": "ios",
+    "minimumOsVersion": "15.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "sing-box-json",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "iOS / iPadOS 15.0+，外区 App Store 免费官方客户端（SFI）"
+    ],
+    "limitations": [
+      "严格遵循当前 sing-box 主版本号 JSON 规范，不兼容 Clash YAML，跨版本升级须核对配置废弃字段。"
+    ],
+    "sourceId": "src:clients:C17",
+    "sourceUrl": "https://sing-box.sagernet.org/clients/apple/",
+    "sourceTitle": "sing-box 官方 Apple 客户端文档",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/sing-box-ios/",
+    "nextStepLabel": "查看 sing-box for iOS (SFI) 档案"
+  },
+  {
+    "ruleId": "COMP-IOS-STREISAND",
+    "clientId": "streisand",
+    "clientVersionRange": ">=1.6.0",
+    "kernelId": null,
+    "kernelVersionRange": null,
+    "osId": "ios",
+    "minimumOsVersion": "15.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "v2ray-base64",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "iOS / iPadOS 15.0+，外区 App Store 免费基础客户端"
+    ],
+    "limitations": [
+      "偏向节点导入与基础连接，复杂规则集能力与商店可用地区须发布前复核。"
+    ],
+    "sourceId": "src:clients:C18",
+    "sourceUrl": "https://apps.apple.com/us/app/streisand/id6450534064",
+    "sourceTitle": "App Store Streisand 官方页面",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/streisand/",
+    "nextStepLabel": "查看 Streisand 兼容档案"
+  },
+  {
+    "ruleId": "COMP-IOS-POTATSO",
+    "clientId": "potatso",
+    "clientVersionRange": ">=2.0.0",
+    "kernelId": null,
+    "kernelVersionRange": null,
+    "osId": "ios",
+    "minimumOsVersion": "14.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "v2ray-base64",
+    "protocolId": null,
+    "brandId": null,
+    "result": "unverified",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "iOS 外区 App Store 客户端，新协议（VLESS Reality / Hysteria 2）覆盖须实测核对"
+    ],
+    "limitations": [
+      "现代新协议与 Mihomo 规则兼容缺乏明确官方最新声明，状态保留「尚未核验」。"
+    ],
+    "sourceId": "src:clients:C19",
+    "sourceUrl": "https://apps.apple.com/us/app/potatso/id1239860606",
+    "sourceTitle": "App Store Potatso 官方页面",
+    "observedAt": "2026-12-29",
+    "verifiedAt": null,
+    "expiresAt": null,
+    "nextStepUrl": "/clients/potatso/",
+    "nextStepLabel": "查看 Potatso 兼容边界"
+  },
+  {
+    "ruleId": "COMP-IOS-ONECLICK",
+    "clientId": "oneclick",
+    "clientVersionRange": ">=1.0.0",
+    "kernelId": null,
+    "kernelVersionRange": null,
+    "osId": "ios",
+    "minimumOsVersion": "14.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "v2ray-base64",
+    "protocolId": null,
+    "brandId": null,
+    "result": "unverified",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "iOS 外区 App Store 免费轻量客户端"
+    ],
+    "limitations": [
+      "仅定位基础通用节点导入，对复杂规则分流及新版协议兼容性尚缺明确公开证据。"
+    ],
+    "sourceId": "src:clients:C20",
+    "sourceUrl": "https://apps.apple.com/us/app/oneclick-safe-easy-fast/id1545555197",
+    "sourceTitle": "App Store OneClick 官方页面",
+    "observedAt": "2026-12-29",
+    "verifiedAt": null,
+    "expiresAt": null,
+    "nextStepUrl": "/clients/oneclick/",
+    "nextStepLabel": "查看 OneClick 兼容边界"
+  },
+  {
+    "ruleId": "COMP-MAC-SURGE",
+    "clientId": "surge-mac",
+    "clientVersionRange": ">=5.0.0",
+    "kernelId": null,
+    "kernelVersionRange": null,
+    "osId": "macos",
+    "minimumOsVersion": "12.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "surge-conf",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "macOS 12+（Universal 支持 Apple Silicon 与 Intel），官网独立付费授权"
+    ],
+    "limitations": [
+      "采用 Surge .conf 配置语法，且授权按设备数计费，与机场订阅服务独立。"
+    ],
+    "sourceId": "src:clients:C21",
+    "sourceUrl": "https://nssurge.com/support/mac/release-notes/",
+    "sourceTitle": "Surge Mac 官方 Release Notes",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/surge-mac/",
+    "nextStepLabel": "查看 Surge Mac 官方说明"
+  },
+  {
+    "ruleId": "COMP-MAC-SFM",
+    "clientId": "sing-box-macos",
+    "clientVersionRange": ">=1.10.0",
+    "kernelId": "sing-box-core",
+    "kernelVersionRange": ">=1.10.0",
+    "osId": "macos",
+    "minimumOsVersion": "13.0",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "sing-box-json",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "macOS 13+，SagerNet 官方 sing-box for macOS (SFM)"
+    ],
+    "limitations": [
+      "App Store 版与独立版在 System Extension / TUN 权限机制上存在差异，且严格要求匹配版本的 sing-box JSON。"
+    ],
+    "sourceId": "src:clients:C22",
+    "sourceUrl": "https://sing-box.sagernet.org/clients/apple/",
+    "sourceTitle": "sing-box 官方 Apple 客户端文档",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/sing-box-macos/",
+    "nextStepLabel": "查看 sing-box for macOS (SFM) 档案"
+  },
+  {
+    "ruleId": "COMP-LINUX-V2RAYA",
+    "clientId": "v2raya",
+    "clientVersionRange": ">=2.2.0",
+    "kernelId": "xray-core",
+    "kernelVersionRange": ">=1.8.0",
+    "osId": "linux",
+    "minimumOsVersion": null,
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "v2ray-base64",
+    "protocolId": "vless",
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "Linux x64 / arm64，通过 WebUI 管理 Xray-core / v2ray-core 透明代理或系统代理"
+    ],
+    "limitations": [
+      "透明代理模式需内核具备 tproxy/redirect 模块与 systemd root 服务权限。"
+    ],
+    "sourceId": "src:clients:C23",
+    "sourceUrl": "https://github.com/v2rayA/v2rayA",
+    "sourceTitle": "v2rayA 官方仓库文档",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/v2raya/",
+    "nextStepLabel": "查看 v2rayA Linux 部署说明"
+  },
+  {
+    "ruleId": "COMP-ROUTER-PASSWALL2-X64",
+    "clientId": "passwall2",
+    "clientVersionRange": ">=25.0.0",
+    "kernelId": "sing-box-core",
+    "kernelVersionRange": ">=1.10.0",
+    "osId": "router",
+    "minimumOsVersion": "22.03",
+    "maximumOsVersion": null,
+    "architecture": "x64",
+    "formatId": "v2ray-base64",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "OpenWrt 22.03+（x86_64 或 aarch64），按固件架构独立匹配 xray-core 或 sing-box 核心包"
+    ],
+    "limitations": [
+      "升级 sing-box 核心跨次版本时必须同步升级 PassWall2，防止生成废弃字段导致启动报错。"
+    ],
+    "sourceId": "src:clients:C26",
+    "sourceUrl": "https://github.com/Openwrt-Passwall/openwrt-passwall2",
+    "sourceTitle": "PassWall2 官方仓库说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/passwall2/",
+    "nextStepLabel": "查看 PassWall2 路由插件档案"
+  },
+  {
+    "ruleId": "COMP-ROUTER-NIKKI-ARM64",
+    "clientId": "nikki",
+    "clientVersionRange": ">=1.20.0",
+    "kernelId": "mihomo",
+    "kernelVersionRange": ">=1.19.0",
+    "osId": "router",
+    "minimumOsVersion": "23.05",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "mihomo-yaml",
+    "protocolId": null,
+    "brandId": null,
+    "result": "official_supported",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "OpenWrt 23.05 / 24.10 原生 fw4 (nftables) 固件（aarch64 / x86_64）"
+    ],
+    "limitations": [
+      "不支持老旧 fw3 (iptables) 固件；须区分 opkg (.ipk) 与 24.10+ apk 包格式。"
+    ],
+    "sourceId": "src:clients:C27",
+    "sourceUrl": "https://github.com/nikkinikki-org/OpenWrt-nikki",
+    "sourceTitle": "OpenWrt-nikki 官方仓库说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/nikki/",
+    "nextStepLabel": "查看 Nikki (OpenWrt) 兼容档案"
+  },
+  {
+    "ruleId": "COMP-ROUTER-HOMEPROXY-ARM64",
+    "clientId": "homeproxy",
+    "clientVersionRange": ">=2025.0.0",
+    "kernelId": "sing-box-core",
+    "kernelVersionRange": ">=1.10.0",
+    "osId": "router",
+    "minimumOsVersion": "23.05",
+    "maximumOsVersion": null,
+    "architecture": "arm64",
+    "formatId": "sing-box-json",
+    "protocolId": null,
+    "brandId": null,
+    "result": "known_limitations",
+    "evidenceSource": "official_statement",
+    "conditions": [
+      "ImmortalWrt / OpenWrt 23.05+ fw4 (nftables)，需内置或匹配版本的 sing-box 与 kmod-nft-tproxy"
+    ],
+    "limitations": [
+      "与老旧 fw3 固件不兼容，且要求 sing-box 内核版本与 HomeProxy 模板严格对齐。"
+    ],
+    "sourceId": "src:clients:C28",
+    "sourceUrl": "https://github.com/immortalwrt/homeproxy",
+    "sourceTitle": "ImmortalWrt HomeProxy 官方仓库说明",
+    "observedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "expiresAt": "2027-06-29",
+    "nextStepUrl": "/clients/homeproxy/",
+    "nextStepLabel": "查看 HomeProxy 兼容档案"
+  }
+]

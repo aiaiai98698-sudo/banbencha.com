@@ -1,0 +1,5 @@
+queueId,canonicalUrl,currentDepth,targetDepth,action,priority,blockedBy
+"UPG-01","https://banbencha.com/research/client-compatibility/","S++","S++ (含真实实验补充)","待取得自有授权测速与多设备实验环境后追加实测数据集（当前保持 NOT_RUN 口径）","P0","缺少授权外部网络测试环境"
+"UPG-02","https://banbencha.com/platform/router/","S","S+","补充 OpenWrt 24.10 apk 包管理器实机安装日志截图","P1","待真机采集无敏感日志样本"
+"UPG-03","https://banbencha.com/brands/","T","T + 历史价格时间轴","当取得第二期可比核实快照时激活 G10 历史价格阶梯图（单期快照禁止伪造趋势）","P1","需至少两期可比日期快照"
+"UPG-04","https://banbencha.com/reviews/","S","S+","接入授权 GSC / Bing Webmaster CSV 导出后启动高曝光低点击优化实验","P2","待上线并取得站长数据导出授权"

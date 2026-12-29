@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-12-29",
+  "totalPages": 163,
+  "totalInternalEdges": 10665,
+  "brokenCount": 0,
+  "brokenFragmentCount": 0,
+  "orphanCount": 0,
+  "badExternalRelCount": 0,
+  "broken": [],
+  "brokenFragments": [],
+  "orphans": [],
+  "badExternalRel": [],
+  "topTargets": [
+    {
+      "route": "/tools/cost/",
+      "inDegree": 1229
+    },
+    {
+      "route": "/",
+      "inDegree": 652
+    },
+    {
+      "route": "/compare/",
+      "inDegree": 420
+    },
+    {
+      "route": "/brands/",
+      "inDegree": 413
+    },
+    {
+      "route": "/kernels/",
+      "inDegree": 406
+    },
+    {
+      "route": "/tools/compatibility/",
+      "inDegree": 388
+    },
+    {
+      "route": "/clients/",
+      "inDegree": 361
+    },
+    {
+      "route": "/versions/",
+      "inDegree": 357
+    },
+    {
+      "route": "/pricing/",
+      "inDegree": 345
+    },
+    {
+      "route": "/contact/",
+      "inDegree": 289
+    },
+    {
+      "route": "/backup/",
+      "inDegree": 271
+    },
+    {
+      "route": "/monthly/",
+      "inDegree": 265
+    },
+    {
+      "route": "/methodology/",
+      "inDegree": 264
+    },
+    {
+      "route": "/annual/",
+      "inDegree": 260
+    },
+    {
+      "route": "/recommend/",
+      "inDegree": 256
+    },
+    {
+      "route": "/disclosure/",
+      "inDegree": 251
+    },
+    {
+      "route": "/guides/rollback/",
+      "inDegree": 234
+    },
+    {
+      "route": "/fix/subscription/",
+      "inDegree": 228
+    },
+    {
+      "route": "/guides/import/",
+      "inDegree": 226
+    },
+    {
+      "route": "/guides/install/",
+      "inDegree": 218
+    },
+    {
+      "route": "/fix/timeout/",
+      "inDegree": 194
+    },
+    {
+      "route": "/changelog/",
+      "inDegree": 177
+    },
+    {
+      "route": "/reviews/",
+      "inDegree": 175
+    },
+    {
+      "route": "/editorial-policy/",
+      "inDegree": 169
+    },
+    {
+      "route": "/tools/",
+      "inDegree": 168
+    },
+    {
+      "route": "/privacy/",
+      "inDegree": 167
+    },
+    {
+      "route": "/about/",
+      "inDegree": 165
+    },
+    {
+      "route": "/research/",
+      "inDegree": 165
+    },
+    {
+      "route": "/sitemap/",
+      "inDegree": 164
+    },
+    {
+      "route": "/tools/traffic/",
+      "inDegree": 146
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-29",
+  "activeSite": {
+    "siteId": "banbencha",
+    "domain": "banbencha.com",
+    "brandZh": "版本查",
+    "brandEn": "VersionCheck",
+    "primaryFocus": "客户端版本、代理内核与操作系统兼容性矩阵 + 独立数据消费决策"
+  },
+  "historicalBoundaryNotes": [
+    {
+      "label": "机场数据",
+      "focus": "套餐数据与消费研究",
+      "accessAuthorized": false,
+      "crossSiteDiffStatus": "NOT_RUN"
+    },
+    {
+      "label": "机场脉搏",
+      "focus": "稳定性和运行状态",
+      "accessAuthorized": false,
+      "crossSiteDiffStatus": "NOT_RUN"
+    },
+    {
+      "label": "加速测",
+      "focus": "设备与场景选购",
+      "accessAuthorized": false,
+      "crossSiteDiffStatus": "NOT_RUN"
+    },
+    {
+      "label": "机场比",
+      "focus": "品牌横向比较",
+      "accessAuthorized": false,
+      "crossSiteDiffStatus": "NOT_RUN"
+    },
+    {
+      "label": "机场观察",
+      "focus": "套餐和服务规则变化",
+      "accessAuthorized": false,
+      "crossSiteDiffStatus": "NOT_RUN"
+    }
+  ]
+}

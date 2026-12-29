@@ -1,0 +1,187 @@
+{
+  "studyId": "RESEARCH-COMPAT-COVERAGE-2026-12-29",
+  "title": "机场客户端版本与兼容性资料覆盖研究（可复算数据集）",
+  "canonicalUrl": "https://banbencha.com/research/client-compatibility/",
+  "frozenAt": "2026-12-29",
+  "methodology": {
+    "coverageFormula": "证据覆盖率 = 具备对应有效证据的记录数 ÷ 当期冻结的适用样本数",
+    "successRateFormula": "成功率 = 成功数 ÷ (成功数 + 失败数)；未执行项另列且不进入分母",
+    "missingRule": "缺失记录一律记为尚未核验，绝不记为明确不支持",
+    "exclusionCriteria": [
+      "排除未获授权读取的其他历史网站正文",
+      "排除非代理类航空机场与机票检索结果",
+      "将 JC-034 历史快照与 14 条双值冲突套餐从当前有效价格对比中隔离"
+    ]
+  },
+  "samples": {
+    "clients": {
+      "frozenSampleCount": 28,
+      "withOfficialSourceUrl": 28,
+      "officialSourceCoveragePercent": 100,
+      "withExplicitKernelMapping": 21,
+      "kernelMappingCoveragePercent": 75,
+      "withArchitectureSpec": 28,
+      "architectureCoveragePercent": 100,
+      "withStructuredCompatibilityRule": 28,
+      "structuredRuleCoveragePercent": 100,
+      "withDocumentedReleaseTimeline": 28,
+      "releaseTimelineCoveragePercent": 100
+    },
+    "kernels": {
+      "frozenSampleCount": 4,
+      "activeCount": 3,
+      "archivedCount": 1
+    },
+    "brands": {
+      "frozenSampleCount": 79,
+      "withIndependentClientSection": 73,
+      "clientSectionCoveragePercent": 92.41,
+      "missingClientSectionBrands": [
+        "JC-044 夜煞云 Night Furyx",
+        "JC-047 FSCloud",
+        "JC-053 CokeCloud",
+        "JC-058 雨燕云",
+        "JC-063 果粒橙",
+        "JC-065 一枝红杏"
+      ],
+      "withoutRegisteredConflicts": 72
+    }
+  },
+  "byPlatform": [
+    {
+      "platformId": "windows",
+      "platformName": "Windows版",
+      "kind": "operating_system",
+      "eligibleClientCount": 10,
+      "coveredClientCount": 9,
+      "evidenceCoveragePercent": 90,
+      "ruleBreakdown": {
+        "totalRules": 11,
+        "officialSupported": 5,
+        "projectSupported": 0,
+        "knownLimits": 4,
+        "unsupported": 1,
+        "conflict": 1
+      }
+    },
+    {
+      "platformId": "macos",
+      "platformName": "macOS版",
+      "kind": "operating_system",
+      "eligibleClientCount": 11,
+      "coveredClientCount": 3,
+      "evidenceCoveragePercent": 27.27,
+      "ruleBreakdown": {
+        "totalRules": 4,
+        "officialSupported": 3,
+        "projectSupported": 0,
+        "knownLimits": 1,
+        "unsupported": 0,
+        "conflict": 0
+      }
+    },
+    {
+      "platformId": "android",
+      "platformName": "安卓版",
+      "kind": "operating_system",
+      "eligibleClientCount": 8,
+      "coveredClientCount": 5,
+      "evidenceCoveragePercent": 62.5,
+      "ruleBreakdown": {
+        "totalRules": 5,
+        "officialSupported": 3,
+        "projectSupported": 0,
+        "knownLimits": 2,
+        "unsupported": 0,
+        "conflict": 0
+      }
+    },
+    {
+      "platformId": "ios",
+      "platformName": "iOS版",
+      "kind": "operating_system",
+      "eligibleClientCount": 11,
+      "coveredClientCount": 8,
+      "evidenceCoveragePercent": 72.73,
+      "ruleBreakdown": {
+        "totalRules": 8,
+        "officialSupported": 0,
+        "projectSupported": 0,
+        "knownLimits": 6,
+        "unsupported": 0,
+        "conflict": 0
+      }
+    },
+    {
+      "platformId": "linux",
+      "platformName": "Linux版",
+      "kind": "operating_system",
+      "eligibleClientCount": 10,
+      "coveredClientCount": 2,
+      "evidenceCoveragePercent": 20,
+      "ruleBreakdown": {
+        "totalRules": 2,
+        "officialSupported": 2,
+        "projectSupported": 0,
+        "knownLimits": 0,
+        "unsupported": 0,
+        "conflict": 0
+      }
+    },
+    {
+      "platformId": "router",
+      "platformName": "路由器",
+      "kind": "operating_system",
+      "eligibleClientCount": 5,
+      "coveredClientCount": 4,
+      "evidenceCoveragePercent": 80,
+      "ruleBreakdown": {
+        "totalRules": 5,
+        "officialSupported": 1,
+        "projectSupported": 0,
+        "knownLimits": 4,
+        "unsupported": 0,
+        "conflict": 0
+      }
+    },
+    {
+      "platformId": "multi-device",
+      "platformName": "多设备",
+      "kind": "usage_condition",
+      "eligibleClientCount": 28,
+      "coveredClientCount": 1,
+      "evidenceCoveragePercent": 3.57,
+      "ruleBreakdown": {
+        "totalRules": 1,
+        "officialSupported": 0,
+        "projectSupported": 1,
+        "knownLimits": 0,
+        "unsupported": 0,
+        "conflict": 0
+      }
+    },
+    {
+      "platformId": "legacy",
+      "platformName": "旧系统",
+      "kind": "usage_condition",
+      "eligibleClientCount": 28,
+      "coveredClientCount": 1,
+      "evidenceCoveragePercent": 3.57,
+      "ruleBreakdown": {
+        "totalRules": 1,
+        "officialSupported": 0,
+        "projectSupported": 0,
+        "knownLimits": 0,
+        "unsupported": 1,
+        "conflict": 0
+      }
+    }
+  ],
+  "siteMeasuredExperiments": {
+    "status": "NOT_RUN",
+    "reason": "本期仅授权本地开发、文档研究与离线工程，未授权执行外部网络测速、订阅购买或远程节点解锁测试。",
+    "executedCount": 0,
+    "notTestedCount": 79,
+    "successRatePercent": null
+  }
+}

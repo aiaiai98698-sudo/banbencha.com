@@ -1,0 +1,491 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import { SITE_CONFIG, isPromoEnabled } from '../lib/site-config';
+import {
+  BRANDS,
+  CLIENTS,
+  COMPATIBILITY_RULES,
+  OFFERS,
+  PLANS,
+  PLATFORMS,
+  getCommercialLinkForBrand,
+} from '../lib/site-data';
+import { RESULT_LABELS } from '../lib/engines/compatibility';
+
+const promoEnabled = isPromoEnabled();
+const gsyLink = getCommercialLinkForBrand('JC-001');
+const gsyBrand = BRANDS.find((b) => b.brandId === 'JC-001');
+
+const statusSymbol = (result: string) => {
+  switch (result) {
+    case 'official_supported':
+    case 'project_supported':
+    case 'site_verified':
+      return '●';
+    case 'known_limitations':
+      return '▲';
+    case 'explicitly_unsupported':
+      return '✕';
+    case 'source_conflict':
+      return '≠';
+    default:
+      return '?';
+  }
+};
+
+const groupCLinks = [
+  { label: '版本查询', href: '/versions/', icon: 'search' },
+  { label: '订阅导入', href: '/guides/import/', icon: 'link' },
+  { label: '内核关系', href: '/kernels/', icon: 'layers' },
+  { label: '订阅失败', href: '/fix/subscription/', icon: 'alert' },
+  { label: '升级记录', href: '/changelog/', icon: 'up' },
+  { label: '节点超时', href: '/fix/timeout/', icon: 'clock' },
+  { label: '安装教程', href: '/guides/install/', icon: 'download' },
+  { label: '回退指南', href: '/guides/rollback/', icon: 'rollback' },
+];
+
+const groupALinks = [
+  { label: '机场推荐', href: '/recommend/' },
+  { label: '月付机场', href: '/monthly/' },
+  { label: '机场评测', href: '/reviews/' },
+  { label: '年付机场', href: '/annual/' },
+  { label: '机场对比', href: '/compare/' },
+  { label: '备用机场', href: '/backup/' },
+  { label: '机场价格', href: '/pricing/' },
+  { label: '选购依据', href: '/methodology/' },
+];
+
+const platformShortMeta: Record<string, { pkg: string; src: string }> = {
+  windows: { pkg: 'x64 / ARM64 安装包 ›', src: '官方发行页 ›' },
+  macos: { pkg: 'Intel / M 芯片 DMG ›', src: 'Releases 架构清单 ›' },
+  android: { pkg: 'arm64-v8a APK 选型 ›', src: 'v2rayNG / FlClash ›' },
+  ios: { pkg: '外区商店与授权核对 ›', src: 'App Store 说明 ›' },
+  linux: { pkg: '.deb / .rpm / 权限 ›', src: '发行包与内核文档 ›' },
+  router: { pkg: 'OpenWrt 架构与依赖 ›', src: 'OpenClash 依赖表 ›' },
+  'multi-device': { pkg: '在线数与订阅跨端 ›', src: '79家条款对比 ›' },
+  legacy: { pkg: '停更旧版风险评估 ›', src: '系统终止支持说明 ›' },
+};
+
+const featuredClients = CLIENTS.slice(0, 12);
+const rulesForScript = JSON.stringify(
+  COMPATIBILITY_RULES.map((r) => ({
+    ruleId: r.ruleId,
+    osId: r.osId,
+    clientId: r.clientId,
+    kernelId: r.kernelId,
+    architecture: r.architecture,
+    result: r.result,
+    resultLabel: RESULT_LABELS[r.result],
+    sourceTitle: r.sourceTitle,
+    observedAt: r.observedAt,
+    nextStepUrl: r.nextStepUrl,
+  }))
+);
+---
+
+<BaseLayout
+  title={SITE_CONFIG.homeTitle}
+  description={SITE_CONFIG.homeDescription}
+  canonicalPath="/"
+  pageType="WebSite"
+>
+  <!-- ==================== HERO + MAIN COMPATIBILITY MATRIX + KNOWLEDGE/CHIP BAND ==================== -->
+  <section class="hero-cobalt-band">
+    <div class="container">
+      <!-- 1. Hero Left Title + Right 3 Quick Glass Cards -->
+      <div class="hero-top-row">
+        <div class="hero-title-block">
+          <h1>{SITE_CONFIG.homeH1}</h1>
+          <p>{SITE_CONFIG.homeSubtitle}</p>
+        </div>
+
+        <div class="hero-quick-cards" aria-label="快捷决策入口">
+          <a href="/recommend/" class="quick-glass-card">
+            <Icons name="layers" size={26} />
+            <span class="quick-glass-label">怎么选 ›</span>
+          </a>
+          <a href="/pricing/" class="quick-glass-card">
+            <Icons name="calc" size={26} />
+            <span class="quick-glass-label">花多少钱 ›</span>
+          </a>
+          <a href="/methodology/" class="quick-glass-card">
+            <Icons name="doc" size={26} />
+            <span class="quick-glass-label">看依据 ›</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Main White Floating Compatibility Query Card -->
+      <div class="compat-main-card" aria-label="版本兼容性快速查询">
+        <form id="home-compat-form" class="compat-filter-bar" action="/tools/compatibility/" method="get">
+          <label for="home-os-select" class="filter-label">选择系统</label>
+          <select id="home-os-select" name="os" class="filter-select">
+            <option value="all">全部系统与使用条件（8项）</option>
+            {PLATFORMS.map((p) => (
+              <option value={p.id}>
+                {p.name}（{p.kind === 'operating_system' ? '操作系统' : '使用条件'}）
+              </option>
+            ))}
+          </select>
+
+          <label for="home-client-select" class="filter-label">选择客户端</label>
+          <select id="home-client-select" name="client" class="filter-select">
+            <option value="all">全部客户端（{CLIENTS.length}款）</option>
+            {featuredClients.map((c) => (
+              <option value={c.clientId}>{c.name}</option>
+            ))}
+          </select>
+
+          <button type="submit" class="btn-lime-cta" id="home-compat-btn">
+            <Icons name="search" size={18} />
+            <span>查询兼容性</span>
+          </button>
+        </form>
+
+        <div class="matrix-table-wrap">
+          <table class="compat-matrix-table" id="home-compat-table">
+            <thead>
+              <tr>
+                <th>系统或使用条件</th>
+                <th>安装包或使用说明</th>
+                <th>客户端及内核</th>
+                <th>证据</th>
+                <th>适配状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PLATFORMS.map((p) => (
+                <tr data-os-row={p.id}>
+                  <td data-label="系统或使用条件">
+                    <a href={p.canonicalPath} class="platform-cell-link">
+                      <Icons name={p.id} size={20} />
+                      <span>{p.name} ›</span>
+                      {p.kind === 'usage_condition' && <span class="platform-kind-tag">使用条件</span>}
+                    </a>
+                  </td>
+                  <td data-label="安装包或使用说明">
+                    <a href={p.canonicalPath} class="matrix-action-link" title={p.packageHint}>
+                      {platformShortMeta[p.id]?.pkg || '查看说明 ›'}
+                    </a>
+                  </td>
+                  <td data-label="客户端及内核">
+                    <span>{p.defaultKernelNote}</span>
+                  </td>
+                  <td data-label="证据">
+                    <a href={`/tools/compatibility/?os=${p.id}`} class="matrix-action-link" title={p.evidenceSummary}>
+                      {platformShortMeta[p.id]?.src || '查看出处 ›'}
+                    </a>
+                  </td>
+                  <td data-label="适配状态">
+                    <span class={`status-badge status-${p.evidenceStatus}`}>
+                      <span aria-hidden="true">{statusSymbol(p.evidenceStatus)}</span>
+                      <span>{RESULT_LABELS[p.evidenceStatus]}</span>
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="compat-live-banner" id="home-compat-feedback" aria-live="polite">
+          <span>
+            已载入 <strong>{PLATFORMS.length}</strong> 项系统与使用条件、<strong>{CLIENTS.length}</strong> 款客户端及
+            <strong>{COMPATIBILITY_RULES.length}</strong> 条结构化兼容规则；未知组合标注「尚未核验」，不推定不支持。
+          </span>
+          <a href="/tools/compatibility/" class="matrix-action-link">进入完整多维兼容性查询器（含架构/内核/版本号）›</a>
+        </div>
+      </div>
+
+      <!-- 3. Row 2: Left Knowledge Directory + Right 3D Exploded Chip Architecture -->
+      <div class="knowledge-arch-grid">
+        <div class="white-card">
+          <h2 class="sec-heading">知识目录</h2>
+          <div class="knowledge-pill-grid">
+            {groupCLinks.map((item) => (
+              <a href={item.href} class="knowledge-pill">
+                <span class="knowledge-pill-left">
+                  <span style="color: var(--brand-blue); display: inline-flex;">
+                    <Icons name={item.icon} size={18} />
+                  </span>
+                  <span>{item.label}</span>
+                </span>
+                <span class="knowledge-pill-chevron" aria-hidden="true">›</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <figure class="arch-stage-card" style="margin: 0;">
+          <div class="arch-visual-wrap">
+            <img
+              src="/images/visuals/hero-chip-stack.svg"
+              alt="应用客户端、核心内核、系统接口与硬件平台四层技术架构示意图"
+              width="920"
+              height="620"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <div class="arch-callouts" aria-label="四层兼容性架构说明">
+            <div class="arch-badge">
+              应用客户端
+              <small>Clash Verge Rev / v2rayNG 等</small>
+            </div>
+            <div class="arch-badge">
+              核心内核
+              <small>Mihomo / sing-box / Xray</small>
+            </div>
+            <div class="arch-badge">
+              系统接口
+              <small>系统代理 / TUN / VpnService</small>
+            </div>
+            <div class="arch-badge">
+              硬件平台
+              <small>CPU 架构（x64 / ARM64 / MIPS）</small>
+            </div>
+          </div>
+          <figcaption class="arch-caption">
+            技术原理示意：区分客户端界面、代理内核、系统网络接口与处理器架构四层依赖，不替代具体软件实测结论。
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOWER LIGHT-BLUE CONTENT BAND ==================== -->
+  <section class="home-light-band">
+    <div class="container">
+      <!-- 4. Row 3: Left Buying Guide (Group A 8 Hubs) + Right Guangsuyun Promo Card -->
+      <div class="home-two-col">
+        <div class="white-card">
+          <h2 class="sec-heading">
+            选购依据
+            <span class="sec-heading-sub">· 编辑推荐与客观筛选</span>
+          </h2>
+          <div class="buying-guide-body">
+            <img
+              src="/images/visuals/guide-laptop.svg"
+              alt="版本查设备与机场选购指南示意图"
+              class="buying-laptop-img"
+              width="640"
+              height="480"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="buying-links-grid">
+              {groupALinks.map((item) => (
+                <a href={item.href} class="buying-link-item">
+                  <span>{item.label}</span>
+                  <span style="color: var(--link-blue);" aria-hidden="true">›</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {promoEnabled && gsyLink ? (
+          <aside class="promo-spotlight-card" aria-label="商业推广位：光速云" data-pagefind-ignore="all">
+            <img
+              src="/images/visuals/promo-servers.svg"
+              alt="光速云基础设施示意图"
+              class="promo-servers-bg"
+              width="640"
+              height="460"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="promo-content">
+              <div class="promo-brand-title">
+                <Icons name="cloud" size={34} />
+                <span>光速云</span>
+              </div>
+              <p class="promo-disclosure-line">商业推广 · 可能获得佣金</p>
+              <p class="promo-meta-note">
+                {gsyBrand?.summary} 优惠码 <code>{gsyLink.couponCode}</code> 仅限适用档位（不含永久C与轻量B），含推广链接，通过链接注册可能为本站带来佣金。
+              </p>
+            </div>
+            <div class="promo-actions-row">
+              <a href="/brands/guangsuyun/" class="btn-white-pill">
+                <Icons name="doc" size={18} />
+                <span>查看档案 ›</span>
+              </a>
+              <a
+                href={gsyLink.url}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="btn-promo-ext"
+                aria-label="前往光速云推广注册页（含推广链接）"
+              >
+                前往注册（含推广）↗
+              </a>
+            </div>
+          </aside>
+        ) : (
+          <aside class="white-card" aria-label="中立品牌档案入口">
+            <h2 class="sec-heading">品牌事实档案库</h2>
+            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 14px;">
+              当前构建处于无商业推广回归模式（<code>PROMO_ENABLED=false</code>）。所有兼容性判断、费用试算、客观筛选排序与全部 79 家品牌中立档案均保持完全一致。
+            </p>
+            <a href="/brands/guangsuyun/" class="btn-royal-slash">浏览光速云及 79 家品牌中立档案 ›</a>
+          </aside>
+        )}
+      </div>
+
+      <!-- 5. Row 4: Full-Width Platform & Usage Guides Strip (Group B 8 Hubs) -->
+      <div class="white-card platform-strip-card">
+        <h2 class="sec-heading" style="margin: 0;">系统与使用指南</h2>
+        <div class="platform-strip-grid">
+          {PLATFORMS.map((p) => (
+            <a href={p.canonicalPath} class="platform-mini-pill">
+              <Icons name={p.id} size={18} />
+              <span>{p.name} ›</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- 6. Row 5: Left Plans & Reviews + Right Research & Articles -->
+      <div class="home-two-col" style="margin-bottom: 0;">
+        <div class="white-card">
+          <h2 class="sec-heading">套餐与评测</h2>
+          <div class="plans-metrics-grid">
+            <div class="plan-metric-tile">
+              <span style="color: var(--brand-blue);"><Icons name="tag" size={22} /></span>
+              <span class="plan-metric-k">首付快照</span>
+              <span class="plan-metric-v num">{BRANDS.length}家 / {PLANS.length}档</span>
+            </div>
+            <div class="plan-metric-tile">
+              <span style="color: var(--brand-blue);"><Icons name="calendar" size={22} /></span>
+              <span class="plan-metric-k">报价分支</span>
+              <span class="plan-metric-v num">{OFFERS.length}条独立折算</span>
+            </div>
+            <div class="plan-metric-tile">
+              <span style="color: var(--text-muted);"><Icons name="doc" size={22} /></span>
+              <span class="plan-metric-k">本站实测</span>
+              <span class="plan-metric-v">未测试</span>
+            </div>
+          </div>
+          <a href="/reviews/" class="btn-royal-slash">查看套餐与评测 ›</a>
+        </div>
+
+        <div class="white-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+            <h2 class="sec-heading" style="margin:0;">研究与文章</h2>
+            <a href="/articles/" style="font-size:13px; font-weight:700; color:var(--brand-blue); white-space:nowrap;">全部 11 篇研究与文章 ›</a>
+          </div>
+          <div class="article-thumb-list">
+            <a href="/research/client-compatibility/" class="article-thumb-row">
+              <img
+                src="/images/visuals/thumb-windows-compat.svg"
+                alt="机场客户端版本与兼容性完整指南插图"
+                class="article-thumb-img"
+                width="320"
+                height="180"
+                loading="eager"
+              decoding="async"
+              />
+              <div>
+                <div class="article-thumb-title">机场客户端版本与兼容性完整指南：从操作系统、架构到内核与订阅格式</div>
+                <span class="article-thumb-meta">S++ 独立万字支柱研究 · 可复算证据覆盖分析</span>
+              </div>
+              <span style="color: var(--link-blue); font-weight: 800;" aria-hidden="true">›</span>
+            </a>
+
+            <a href="/articles/clash-vs-mihomo-kernel/" class="article-thumb-row">
+              <img
+                src="/images/visuals/thumb-kernel-chip.svg"
+                alt="客户端与内核关系研究插图"
+                class="article-thumb-img"
+                width="320"
+                height="180"
+                loading="eager"
+              decoding="async"
+              />
+              <div>
+                <div class="article-thumb-title">客户端与内核的关系：Clash、Mihomo 与 sing-box 版本及协议差异</div>
+                <span class="article-thumb-meta">核心技术百科 · 区分外框版本与底层内核</span>
+              </div>
+              <span style="color: var(--link-blue); font-weight: 800;" aria-hidden="true">›</span>
+            </a>
+
+            <a href="/articles/monthly-vs-annual-cost/" class="article-thumb-row">
+              <img
+                src="/images/visuals/thumb-network-nodes.svg"
+                alt="机场选购与费用避坑研究插图"
+                class="article-thumb-img"
+                width="320"
+                height="180"
+                loading="eager"
+              decoding="async"
+              />
+              <div>
+                <div class="article-thumb-title">月付与年付真实支出、流量倍率与机场选购避坑核查思路</div>
+                <span class="article-thumb-meta">消费决策指南 · 首付、折算月均与倍率防踩坑</span>
+              </div>
+              <span style="color: var(--link-blue); font-weight: 800;" aria-hidden="true">›</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ rulesForScript }}>
+    const rules = JSON.parse(rulesForScript);
+    const osSel = document.getElementById('home-os-select');
+    const clientSel = document.getElementById('home-client-select');
+    const form = document.getElementById('home-compat-form');
+    const table = document.getElementById('home-compat-table');
+    const feedback = document.getElementById('home-compat-feedback');
+
+    function filterHomeMatrix() {
+      if (!osSel || !clientSel || !table || !feedback) return;
+      const osVal = osSel.value;
+      const clientVal = clientSel.value;
+
+      const rows = table.querySelectorAll('tbody tr[data-os-row]');
+      let visibleCount = 0;
+      rows.forEach((row) => {
+        const rowOs = row.getAttribute('data-os-row');
+        const show = osVal === 'all' || rowOs === osVal;
+        row.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      const matchedRules = rules.filter((r) => {
+        if (osVal !== 'all' && r.osId !== osVal) return false;
+        if (clientVal !== 'all' && r.clientId !== clientVal) return false;
+        return true;
+      });
+
+      const deepUrl = `/tools/compatibility/?os=${encodeURIComponent(osVal)}&client=${encodeURIComponent(clientVal)}`;
+      if (osVal === 'all' && clientVal === 'all') {
+        feedback.innerHTML = `<span>已展示全部 <strong>${visibleCount}</strong> 项系统与使用条件。点击任意行可查看对应系统指南。</span><a href="/tools/compatibility/" class="matrix-action-link">进入完整多维兼容性查询器 ›</a>`;
+      } else if (matchedRules.length === 0) {
+        feedback.innerHTML = `<span>当前组合（系统：<strong>${osVal}</strong> / 客户端：<strong>${clientVal}</strong>）暂无直接匹配记录，按规则判定为<strong>尚未核验</strong>（不等于明确不支持）。</span><a href="${deepUrl}" class="matrix-action-link">在完整查询器查看缺失字段与核验清单 ›</a>`;
+      } else {
+        const summary = matchedRules
+          .slice(0, 2)
+          .map((r) => `${r.clientId} (${r.architecture || '通用'}): <strong>${r.resultLabel}</strong>`)
+          .join(' ｜ ');
+        feedback.innerHTML = `<span>匹配到 <strong>${matchedRules.length}</strong> 条规则：${summary}</span><a href="${deepUrl}" class="matrix-action-link">查看完整证据与版本边界 ›</a>`;
+      }
+    }
+
+    if (osSel && clientSel) {
+      osSel.addEventListener('change', filterHomeMatrix);
+      clientSel.addEventListener('change', filterHomeMatrix);
+    }
+    if (form) {
+      form.addEventListener('submit', () => {
+        // Let normal navigation work to /tools/compatibility/ when clicking submit CTA,
+        // while keeping instant live matrix preview on dropdown change.
+        if (osSel && clientSel && osSel.value === 'all' && clientSel.value === 'all') {
+          return;
+        }
+      });
+    }
+  </script>
+</BaseLayout>

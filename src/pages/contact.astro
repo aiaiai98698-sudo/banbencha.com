@@ -1,0 +1,34 @@
+---
+import TopicPageShell from '../components/TopicPageShell.astro';
+import { SITE_CONFIG } from '../lib/site-config';
+---
+
+<TopicPageShell
+  title="联系与纠错 - 数据勘误、版本变更线索提交 | 版本查"
+  description="通过站长 Telegram 提交客户端版本更新、官方仓库变动、套餐价格变更或字段冲突纠错线索。"
+  canonicalPath="/contact/"
+  h1="联系与数据纠错入口"
+  lead="发现客户端发布新版本、系统最低要求变更、套餐价格过期或冲突核实线索？欢迎携带公开出处向我们反馈。"
+  depthBadge="合规入口"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '联系与纠错' }]}
+  answerFirst={`版本查唯一官方勘误与联系渠道为站长 Telegram：${SITE_CONFIG.contactTg}。该账号仅处理本站页面纠错、官方出处补充与隐私合规请求，不代表任何机场服务商官方客服，也不提供代购、充值或技术代登录服务。`}
+  relatedLinks={[
+    { label: '隐私政策与订阅保护', href: '/privacy/' },
+    { label: '推广披露声明', href: '/disclosure/' },
+    { label: '研究方法与冲突规则', href: '/methodology/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>一、如何高效提交纠错线索</h2>
+    <ul>
+      <li><strong>客户端或内核版本纠错</strong>：请提供受影响页面 URL、具体客户端/内核名称、官方 GitHub Releases 或官方文档链接以及受影响的操作系统/架构。</li>
+      <li><strong>套餐价格或条款纠错</strong>：请注明品牌编号（如 <code>JC-001</code>）、套餐原名、观察日期与具体变更字段（如首付、重置周期、优惠有效期）。</li>
+      <li><strong>严禁发送敏感私密材料</strong>：切勿在任何联系消息中附带您的真实机场订阅链接（Subscribe URL）、账户密码、支付账单号或个人实名信息。</li>
+    </ul>
+
+    <h2>二、响应与复核流程</h2>
+    <p>
+      收到有效出处线索后，我们会在私有事实库（<code>private/database/banbencha.sqlite</code>）追加带时间戳的新事实记录并保留旧快照，经反向依赖检索全部受影响页面后进入人工审核队列，核准后再更新静态构建产物。
+    </p>
+  </div>
+</TopicPageShell>

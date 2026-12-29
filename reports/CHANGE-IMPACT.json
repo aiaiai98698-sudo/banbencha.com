@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-29",
+  "triggers": {
+    "brandPlanPriceUpdate": {
+      "entityCount": 79,
+      "impactedGlobalRoutes": [
+        "/recommend/",
+        "/pricing/",
+        "/monthly/",
+        "/annual/",
+        "/backup/",
+        "/compare/",
+        "/brands/",
+        "/tools/cost/"
+      ],
+      "impactedDetailPattern": "/brands/<slug>/",
+      "requiredVerification": [
+        "npm run data:import",
+        "npm run data:validate",
+        "npm run release:check"
+      ]
+    },
+    "clientOrKernelVersionRelease": {
+      "clientCount": 28,
+      "releaseCount": 39,
+      "ruleCount": 37,
+      "impactedGlobalRoutes": [
+        "/",
+        "/versions/",
+        "/changelog/",
+        "/kernels/",
+        "/clients/",
+        "/tools/compatibility/",
+        "/tools/version-diff/",
+        "/research/",
+        "/research/client-compatibility/"
+      ],
+      "impactedDetailPattern": "/clients/<slug>/ & /platform/<os>/",
+      "requiredVerification": [
+        "npm run compatibility:validate",
+        "npm run versions:diff",
+        "npm run research:recalculate",
+        "npm run release:check"
+      ]
+    },
+    "promoPolicyOrApprovalChange": {
+      "impactedGlobalRoutes": [
+        "/",
+        "/recommend/",
+        "/brands/guangsuyun/",
+        "/disclosure/"
+      ],
+      "requiredVerification": [
+        "PROMO_ENABLED=false npm run build:preview",
+        "npm run privacy:audit",
+        "npm run test"
+      ]
+    }
+  }
+}

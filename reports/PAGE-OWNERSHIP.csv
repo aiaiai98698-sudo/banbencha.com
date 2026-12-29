@@ -1,0 +1,164 @@
+pageId,route,canonicalUrl,hierarchyLevel,intentClusterId,depthTier,h1,title,siteId,ownershipStatus
+SYS-404,/404.html,https://banbencha.com/404.html,L1_UTILITY,system-404,T,未找到您访问的页面,404 页面未找到 - 版本查,banbencha,UNIQUE_OWNER
+PG-ABOUT,/about/,https://banbencha.com/about/,L1_GOVERNANCE,governance-about,C,关于版本查（VersionCheck）,关于版本查（VersionCheck） - 独立版本兼容查询与消费研究平台,banbencha,UNIQUE_OWNER
+A06,/annual/,https://banbencha.com/annual/,L1_TOPIC,topic-a06,S,年付机场：长期成本核算与预付风险评估,年付机场专题：长期总支出、月均折算与预付风险评估 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-CFW-TO-MIHOMO-SINGBOX-MIGRATION,/articles/cfw-to-mihomo-singbox-migration/,https://banbencha.com/articles/cfw-to-mihomo-singbox-migration/,L2_ARTICLE,article-cfw-to-mihomo-singbox-migration,S,停更 Clash for Windows 平滑迁移至 Mihomo 与 sing-box 检查表,从停更 Clash for Windows 迁移至 Clash Verge Rev 与 sing-box 检查表 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-CLASH-VS-MIHOMO-KERNEL,/articles/clash-vs-mihomo-kernel/,https://banbencha.com/articles/clash-vs-mihomo-kernel/,L2_ARTICLE,article-clash-vs-mihomo-kernel,S,Clash 客户端与 Mihomo 内核的本质区别,Clash 客户端与 Mihomo 内核的区别：版本、协议与实际影响 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-IDENTIFY-CLIENT-VERSION,/articles/identify-client-version/,https://banbencha.com/articles/identify-client-version/,L2_ARTICLE,article-identify-client-version,S,如何准确识别客户端版本与代理内核版本,如何识别当前使用的客户端版本与底层代理内核版本 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES,/articles/,https://banbencha.com/articles/,L1_HUB,article-hub,A,研究与文章中心,研究与文章中心：客户端兼容性、内核关系与消费决策指南 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-MIHOMO-VS-SING-BOX,/articles/mihomo-vs-sing-box/,https://banbencha.com/articles/mihomo-vs-sing-box/,L2_ARTICLE,article-mihomo-vs-sing-box,S,Mihomo 与 sing-box 代理内核全面对比,Mihomo 与 sing-box 内核全面对比：语法、规则集与客户端选型 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-MONTHLY-VS-ANNUAL-COST,/articles/monthly-vs-annual-cost/,https://banbencha.com/articles/monthly-vs-annual-cost/,L2_ARTICLE,article-monthly-vs-annual-cost,S,月付与年付真实支出比较与预付风险拆解,月付与年付真实支出如何比较：首付、折算口径与预付风险 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-ONE-TIME-VS-RECURRING-PLANS,/articles/one-time-vs-recurring-plans/,https://banbencha.com/articles/one-time-vs-recurring-plans/,L2_ARTICLE,article-one-time-vs-recurring-plans,S,不限时总流量与周期刷新套餐的本质区别,不限时总量与周期刷新套餐的区别：临界月用量与运营边界 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-PROXY-PROTOCOLS-VLESS-TROJAN-HYSTERIA2-SS,/articles/proxy-protocols-vless-trojan-hysteria2-ss/,https://banbencha.com/articles/proxy-protocols-vless-trojan-hysteria2-ss/,L2_ARTICLE,article-proxy-protocols-vless-trojan-hysteria2-ss,S,主流代理协议与代理内核版本支持对照表,代理协议与内核版本对照：SS、VMess、Trojan、VLESS Reality 与 Hysteria2 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-SUBSCRIPTION-FORMATS-YAML-JSON-BASE64,/articles/subscription-formats-yaml-json-base64/,https://banbencha.com/articles/subscription-formats-yaml-json-base64/,L2_ARTICLE,article-subscription-formats-yaml-json-base64,S,机场订阅格式全解析：YAML、JSON 与 Base64/URI 兼容边界,机场订阅格式解析：Clash YAML、sing-box JSON 与 Base64 边界 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-TUN-MODE-VS-SYSTEM-PROXY,/articles/tun-mode-vs-system-proxy/,https://banbencha.com/articles/tun-mode-vs-system-proxy/,L2_ARTICLE,article-tun-mode-vs-system-proxy,S,系统代理与 TUN 虚拟网卡模式深度对比与排障,系统代理与 TUN 虚拟网卡模式区别：服务权限、终端转发与 DNS 排查 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-VERIFY-CLIENT-COMPATIBILITY,/articles/verify-client-compatibility/,https://banbencha.com/articles/verify-client-compatibility/,L2_ARTICLE,article-verify-client-compatibility,S,购前核查清单：如何验证机场支持你的目标客户端,付费前如何验证机场套餐是否支持指定客户端与内核 - 版本查,banbencha,UNIQUE_OWNER
+PG-ARTICLES-X64-VS-ARM64-CLIENT-PACKAGES,/articles/x64-vs-arm64-client-packages/,https://banbencha.com/articles/x64-vs-arm64-client-packages/,L2_ARTICLE,article-x64-vs-arm64-client-packages,S,全平台客户端安装包架构选型：x64、ARM64 与 arm64-v8a,代理客户端 x64、ARM64 与 arm64-v8a 安装包选型对照指南 - 版本查,banbencha,UNIQUE_OWNER
+A07,/backup/,https://banbencha.com/backup/,L1_TOPIC,topic-a07,A,备用机场与一次性流量包指南,备用机场与一次性流量包专题：切换条件、成本与共因故障规避 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-BREEZENET,/brands/breezenet/,https://banbencha.com/brands/breezenet/,L2_ENTITY_BRAND,entity-brand-breezenet,B,微风网络，99元年付与100元按次差在哪里？,微风网络档案与套餐核对｜相近首付与不同周期 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-CIVETNET,/brands/civetnet/,https://banbencha.com/brands/civetnet/,L2_ENTITY_BRAND,entity-brand-civetnet,B,灵猫网络，150GB与300GB方案如何按账期分组？,灵猫网络档案与套餐核对｜同流量跨周期 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-DALAOYUN,/brands/dalaoyun/,https://banbencha.com/brands/dalaoyun/,L2_ENTITY_BRAND,entity-brand-dalaoyun,B,大佬云，月用量超过60GB时要核对哪些档位？,大佬云档案与套餐核对｜两档年付额度 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-EDGENOVA,/brands/edgenova/,https://banbencha.com/brands/edgenova/,L2_ENTITY_BRAND,entity-brand-edgenova,B,边缘节点，历史报价为什么不能当作当前价格？,边缘节点档案与套餐核对｜历史报价与在售状态 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-ERMAOYUN,/brands/ermaoyun/,https://banbencha.com/brands/ermaoyun/,L2_ENTITY_BRAND,entity-brand-ermaoyun,B,二猫云，开业年份为何要保留两种记录？,二猫云档案与套餐核对｜运营年份与30天刷新 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-FIREFLY,/brands/firefly/,https://banbencha.com/brands/firefly/,L2_ENTITY_BRAND,entity-brand-firefly,B,Firefly，年付当期用完后重置费怎么记？,Firefly档案与套餐核对｜年付重置费用 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-FLASHLEAP,/brands/flashleap/,https://banbencha.com/brands/flashleap/,L2_ENTITY_BRAND,entity-brand-flashleap,B,闪跃，月付优惠是否覆盖年付和不限时？,闪跃档案与套餐核对｜优惠适用档位 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-FLYCAT,/brands/flycat/,https://banbencha.com/brands/flycat/,L2_ENTITY_BRAND,entity-brand-flycat,B,飞猫云，学生版和一次性包如何分别计量？,飞猫云档案与套餐核对｜学生版与手动重置 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-GLOBALCLOUD,/brands/globalcloud/,https://banbencha.com/brands/globalcloud/,L2_ENTITY_BRAND,entity-brand-globalcloud,B,全球云，59GB和60GB应该怎样记录？,全球云档案与套餐核对｜轻量档两种额度 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-GUANGNIANTI,/brands/guangnianti/,https://banbencha.com/brands/guangnianti/,L2_ENTITY_BRAND,entity-brand-guangnianti,B,光年梯，同价年付和按量包额度有什么区别？,光年梯档案与套餐核对｜同价89元的两种账期 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-GUANGSUYUN,/brands/guangsuyun/,https://banbencha.com/brands/guangsuyun/,L2_ENTITY_BRAND,entity-brand-guangsuyun,S,光速云，99元轻量版和147元总量包如何区分？,光速云档案与套餐核对｜年付轻量与永久总量 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-HUANQIUTI,/brands/huanqiuti/,https://banbencha.com/brands/huanqiuti/,L2_ENTITY_BRAND,entity-brand-huanqiuti,B,环球梯，哪些档位应先核对流量标注？,环球梯档案与套餐核对｜重置费与额度冲突 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS,/brands/,https://banbencha.com/brands/,L1_HUB,hub-brands,A,机场品牌档案库（共 79 家）,机场品牌档案目录（79家完整收录） - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-INVISIBLE,/brands/invisible/,https://banbencha.com/brands/invisible/,L2_ENTITY_BRAND,entity-brand-invisible,B,隐形人，独立带宽能否代表第三方客户端兼容？,隐形人档案与套餐核对｜常规流量与定制带宽 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-035,/brands/jc-035/,https://banbencha.com/brands/jc-035/,L2_ENTITY_BRAND,entity-brand-jc-035,B,魔戒，2GB量包用完后是否按月补充？,魔戒档案与套餐核对｜按次总量与设备限制 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-036,/brands/jc-036/,https://banbencha.com/brands/jc-036/,L2_ENTITY_BRAND,entity-brand-jc-036,B,良心云，容量相同是否代表设备条件相同？,良心云档案与套餐核对｜团队版与个人容量 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-037,/brands/jc-037/,https://banbencha.com/brands/jc-037/,L2_ENTITY_BRAND,entity-brand-jc-037,B,SakuraCat，同容量方案能否共用全部节点？,SakuraCat档案与套餐核对｜基础与进阶节点 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-038,/brands/jc-038/,https://banbencha.com/brands/jc-038/,L2_ENTITY_BRAND,entity-brand-jc-038,B,iKuuu，一天的额度能否连续按月累加？,iKuuu档案与套餐核对｜单日与30天额度 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-039,/brands/jc-039/,https://banbencha.com/brands/jc-039/,L2_ENTITY_BRAND,entity-brand-jc-039,B,GLaDOS，个人与团队档的在线条件如何核对？,GLaDOS档案与套餐核对｜自然月和同时在线 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-040,/brands/jc-040/,https://banbencha.com/brands/jc-040/,L2_ENTITY_BRAND,entity-brand-jc-040,B,飞鸟云，近似名称的资料为何要分开保存？,飞鸟云档案与套餐核对｜同名品牌与年付口径 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-041,/brands/jc-041/,https://banbencha.com/brands/jc-041/,L2_ENTITY_BRAND,entity-brand-jc-041,B,COCODUCK 小黄鸭，77GB是全年总量还是每月发放？,COCODUCK 小黄鸭档案与套餐核对｜年付77GB分配 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-042,/brands/jc-042/,https://banbencha.com/brands/jc-042/,L2_ENTITY_BRAND,entity-brand-jc-042,B,一分机场，月额度未耗尽时还会受日限影响吗？,一分机场档案与套餐核对｜日限与月总量 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-043,/brands/jc-043/,https://banbencha.com/brands/jc-043/,L2_ENTITY_BRAND,entity-brand-jc-043,B,Mitce，一个工作空间内各节点如何共用额度？,Mitce档案与套餐核对｜美元计价与工作空间 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-044,/brands/jc-044/,https://banbencha.com/brands/jc-044/,L2_ENTITY_BRAND,entity-brand-jc-044,B,夜煞云 Night Furyx，最低月均值是否能按月支付？,夜煞云 Night Furyx档案与套餐核对｜季付年付与起付条件 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-045,/brands/jc-045/,https://banbencha.com/brands/jc-045/,L2_ENTITY_BRAND,entity-brand-jc-045,B,Riolu 精灵学院，年付50GB刷新口径在哪里确认？,Riolu 精灵学院档案与套餐核对｜周期与整包流量 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-046,/brands/jc-046/,https://banbencha.com/brands/jc-046/,L2_ENTITY_BRAND,entity-brand-jc-046,B,丛雨云，套餐名称和实际天数不一致时看哪里？,丛雨云档案与套餐核对｜30天92天与365天 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-047,/brands/jc-047/,https://banbencha.com/brands/jc-047/,L2_ENTITY_BRAND,entity-brand-jc-047,B,FSCloud，两年付如何与单次总量分列？,FSCloud档案与套餐核对｜多年度报价与按量包 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-048,/brands/jc-048/,https://banbencha.com/brands/jc-048/,L2_ENTITY_BRAND,entity-brand-jc-048,B,一元机场，品牌名能否作为实际月价证据？,一元机场档案与套餐核对｜品牌名称与年付价格 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-049,/brands/jc-049/,https://banbencha.com/brands/jc-049/,L2_ENTITY_BRAND,entity-brand-jc-049,B,MESL Cloud，50GB档和其他容量如何统一展示？,MESL Cloud档案与套餐核对｜不同容量起付周期 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-050,/brands/jc-050/,https://banbencha.com/brands/jc-050/,L2_ENTITY_BRAND,entity-brand-jc-050,B,XFLTD 养鸡场，总量有期限和不限时怎么区分？,XFLTD 养鸡场档案与套餐核对｜两年总量与不限时 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-051,/brands/jc-051/,https://banbencha.com/brands/jc-051/,L2_ENTITY_BRAND,entity-brand-jc-051,B,大哥云，A套餐能否只按名称合并？,大哥云档案与套餐核对｜同名套餐不同账期 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-052,/brands/jc-052/,https://banbencha.com/brands/jc-052/,L2_ENTITY_BRAND,entity-brand-jc-052,B,Bitz+Net，不同档位是否只有容量区别？,Bitz+Net档案与套餐核对｜入口与区域权限 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-053,/brands/jc-053/,https://banbencha.com/brands/jc-053/,L2_ENTITY_BRAND,entity-brand-jc-053,B,CokeCloud，只有一档有明确依据时能否推断其他档位？,CokeCloud档案与套餐核对｜同名服务与单档证据 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-054,/brands/jc-054/,https://banbencha.com/brands/jc-054/,L2_ENTITY_BRAND,entity-brand-jc-054,B,LiltPupu 千速喵，地区不同的权益可以合并吗？,LiltPupu 千速喵档案与套餐核对｜国内海外方案与设备说明 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-055,/brands/jc-055/,https://banbencha.com/brands/jc-055/,L2_ENTITY_BRAND,entity-brand-jc-055,B,YkkCloud，零元展示能否证明可免费使用？,YkkCloud档案与套餐核对｜零元显示与资格 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-056,/brands/jc-056/,https://banbencha.com/brands/jc-056/,L2_ENTITY_BRAND,entity-brand-jc-056,B,CatNet，三档相同设备数能否推断运营状态？,CatNet档案与套餐核对｜同名风险与设备上限 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-057,/brands/jc-057/,https://banbencha.com/brands/jc-057/,L2_ENTITY_BRAND,entity-brand-jc-057,B,小鲤鱼，标价是否已经包含全部支付费用？,小鲤鱼档案与套餐核对｜多周期报价与手续费 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-058,/brands/jc-058/,https://banbencha.com/brands/jc-058/,L2_ENTITY_BRAND,entity-brand-jc-058,B,雨燕云，一次性包与周期包为何要分表？,雨燕云档案与套餐核对｜同容量不同结算 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-059,/brands/jc-059/,https://banbencha.com/brands/jc-059/,L2_ENTITY_BRAND,entity-brand-jc-059,B,BigME 大米机场，Super名称相同是否代表周期相同？,BigME 大米机场档案与套餐核对｜同名Super档 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-060,/brands/jc-060/,https://banbencha.com/brands/jc-060/,L2_ENTITY_BRAND,entity-brand-jc-060,B,JustMySocks，同一流量的地区报价为何不能合并？,JustMySocks档案与套餐核对｜美元报价与地区线路 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-061,/brands/jc-061/,https://banbencha.com/brands/jc-061/,L2_ENTITY_BRAND,entity-brand-jc-061,B,TaiShan Net，年付与十二个月月付怎样对账？,TaiShan Net档案与套餐核对｜十个月标价与全年合同 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-062,/brands/jc-062/,https://banbencha.com/brands/jc-062/,L2_ENTITY_BRAND,entity-brand-jc-062,B,WgetCloud，每30天折算值能否当作单月付款？,WgetCloud档案与套餐核对｜90天付款与30天分配 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-063,/brands/jc-063/,https://banbencha.com/brands/jc-063/,L2_ENTITY_BRAND,entity-brand-jc-063,B,果粒橙，同为TB额度是否代表相同的线路？,果粒橙档案与套餐核对｜直连中转与团队 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-064,/brands/jc-064/,https://banbencha.com/brands/jc-064/,L2_ENTITY_BRAND,entity-brand-jc-064,B,CyberGuard（CG 加速器），月均成本能否表示首次支付？,CyberGuard（CG 加速器）档案与套餐核对｜半年起付与按量档 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-065,/brands/jc-065/,https://banbencha.com/brands/jc-065/,L2_ENTITY_BRAND,entity-brand-jc-065,B,一枝红杏，99元年付能否按8.25元单月结算？,一枝红杏档案与套餐核对｜年付折算与单月资格 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-066,/brands/jc-066/,https://banbencha.com/brands/jc-066/,L2_ENTITY_BRAND,entity-brand-jc-066,B,Nexitally 奶昔，186天和372天分别覆盖几个31天周期？,Nexitally 奶昔档案与套餐核对｜31天刷新与长期周期 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-067,/brands/jc-067/,https://banbencha.com/brands/jc-067/,L2_ENTITY_BRAND,entity-brand-jc-067,B,TAG，年付是否都按月发放额度？,TAG档案与套餐核对｜Special年包与常规包 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-068,/brands/jc-068/,https://banbencha.com/brands/jc-068/,L2_ENTITY_BRAND,entity-brand-jc-068,B,次元链接 Cylink，季付总量能否当成每月额度？,次元链接 Cylink档案与套餐核对｜全期一次发放 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-069,/brands/jc-069/,https://banbencha.com/brands/jc-069/,L2_ENTITY_BRAND,entity-brand-jc-069,B,青云梯，年付和多周期VIP的口径怎么区分？,青云梯档案与套餐核对｜年付小包与VIP周期 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-070,/brands/jc-070/,https://banbencha.com/brands/jc-070/,L2_ENTITY_BRAND,entity-brand-jc-070,B,FastLink，附加流量包能否独立使用？,FastLink档案与套餐核对｜补充流量与独立套餐 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-071,/brands/jc-071/,https://banbencha.com/brands/jc-071/,L2_ENTITY_BRAND,entity-brand-jc-071,B,AmyTelecom，Gold与其他档的起付周期是否相同？,AmyTelecom档案与套餐核对｜不同档位起付周期 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-072,/brands/jc-072/,https://banbencha.com/brands/jc-072/,L2_ENTITY_BRAND,entity-brand-jc-072,B,狗狗加速，100Mbps标注能否作为下载实测值？,狗狗加速档案与套餐核对｜标称限速与团队权益 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-073,/brands/jc-073/,https://banbencha.com/brands/jc-073/,L2_ENTITY_BRAND,entity-brand-jc-073,B,FlowerCloud，150GiB是否等于150GB？,FlowerCloud档案与套餐核对｜GiB与GB换算 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-074,/brands/jc-074/,https://banbencha.com/brands/jc-074/,L2_ENTITY_BRAND,entity-brand-jc-074,B,SSRDOG，季付和年付是否改变每月额度？,SSRDOG档案与套餐核对｜轻量与标准的速率 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-075,/brands/jc-075/,https://banbencha.com/brands/jc-075/,L2_ENTITY_BRAND,entity-brand-jc-075,B,悠兔，高倍率节点如何影响计费量？,悠兔档案与套餐核对｜流量倍率与全年总量 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-076,/brands/jc-076/,https://banbencha.com/brands/jc-076/,L2_ENTITY_BRAND,entity-brand-jc-076,B,Infiniport，名称含无穷符号是否等于无限流量？,Infiniport档案与套餐核对｜GiB周期与无限符号 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-077,/brands/jc-077/,https://banbencha.com/brands/jc-077/,L2_ENTITY_BRAND,entity-brand-jc-077,B,泡泡狗，活动价到期后如何保留历史？,泡泡狗档案与套餐核对｜限时价与一次到账 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-078,/brands/jc-078/,https://banbencha.com/brands/jc-078/,L2_ENTITY_BRAND,entity-brand-jc-078,B,FATCAT 肥猫云，年付小包的60GB按什么口径记录？,FATCAT 肥猫云档案与套餐核对｜小包与企业档 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JC-079,/brands/jc-079/,https://banbencha.com/brands/jc-079/,L2_ENTITY_BRAND,entity-brand-jc-079,B,飞机云，年付是否必然比十二次月付便宜？,飞机云档案与套餐核对｜长周期报价复算 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-JILIANYUN,/brands/jilianyun/,https://banbencha.com/brands/jilianyun/,L2_ENTITY_BRAND,entity-brand-jilianyun,B,极连云，套餐额度有两种写法应采用哪个？,极连云档案与套餐核对｜卡片与详情差异 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-KEXINYUN,/brands/kexinyun/,https://banbencha.com/brands/kexinyun/,L2_ENTITY_BRAND,entity-brand-kexinyun,B,可信云，旗舰版两种流量标注如何处理？,可信云档案与套餐核对｜旗舰额度冲突 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-KUAILI,/brands/kuaili/,https://banbencha.com/brands/kuaili/,L2_ENTITY_BRAND,entity-brand-kuaili,B,快狸，年付30GB能否推算出全年360GB？,快狸档案与套餐核对｜年付30GB刷新疑点 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-LINGDONGCLOUD,/brands/lingdongcloud/,https://banbencha.com/brands/lingdongcloud/,L2_ENTITY_BRAND,entity-brand-lingdongcloud,B,灵动云，较高优先级能否证明高峰更快？,灵动云档案与套餐核对｜线路优先级与实测 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-LIULIANYUN,/brands/liulianyun/,https://banbencha.com/brands/liulianyun/,L2_ENTITY_BRAND,entity-brand-liulianyun,B,榴莲云，延长付费周期是否增加每月额度？,榴莲云档案与套餐核对｜四种周期与月额度 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-ROXI,/brands/roxi/,https://banbencha.com/brands/roxi/,L2_ENTITY_BRAND,entity-brand-roxi,B,Roxi，路由器是否计入设备数量？,Roxi档案与套餐核对｜设备名额与路由器 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-SHANDIANSHU,/brands/shandianshu/,https://banbencha.com/brands/shandianshu/,L2_ENTITY_BRAND,entity-brand-shandianshu,B,闪电鼠，独享带宽是否同时包含独享公网IP？,闪电鼠档案与套餐核对｜带宽与公网IP - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-SHENXING,/brands/shenxing/,https://banbencha.com/brands/shenxing/,L2_ENTITY_BRAND,entity-brand-shenxing,B,神行加速，60GB按月发放与一次性包如何比较？,神行加速档案与套餐核对｜年付小包与按次总量 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-SOGOYUN,/brands/sogoyun/,https://banbencha.com/brands/sogoyun/,L2_ENTITY_BRAND,entity-brand-sogoyun,B,SOGO云，基础与顶级专线同为150GB还差什么？,SOGO云档案与套餐核对｜同额度专线权益 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-SPEEDWORLD,/brands/speedworld/,https://banbencha.com/brands/speedworld/,L2_ENTITY_BRAND,entity-brand-speedworld,B,速界，单月试用是否参加长期折扣？,速界档案与套餐核对｜试用与长期折扣 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-TIZIYUN,/brands/tiziyun/,https://banbencha.com/brands/tiziyun/,L2_ENTITY_BRAND,entity-brand-tiziyun,B,梯子云，专属公网IP交付条件应核对什么？,梯子云档案与套餐核对｜中转与企业专线 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-TWILIGHT,/brands/twilight/,https://banbencha.com/brands/twilight/,L2_ENTITY_BRAND,entity-brand-twilight,B,暮光加速，为什么独享节点不适合只看每GB成本？,暮光加速档案与套餐核对｜定制带宽与整包额度 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-U1S1,/brands/u1s1/,https://banbencha.com/brands/u1s1/,L2_ENTITY_BRAND,entity-brand-u1s1,B,U1s1，线路标签相似时还要核对什么？,U1s1档案与套餐核对｜288GB总量与周期订阅 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-WAVENET,/brands/wavenet/,https://banbencha.com/brands/wavenet/,L2_ENTITY_BRAND,entity-brand-wavenet,B,浪网（WaveNet），小流量包还有哪些条件不明确？,浪网（WaveNet）档案与套餐核对｜年付与月付线路差别 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-WEITU,/brands/weitu/,https://banbencha.com/brands/weitu/,L2_ENTITY_BRAND,entity-brand-weitu,B,唯兔云，45GB与65GB年付档的额度如何理解？,唯兔云档案与套餐核对｜双年付档与总量包 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-WORRYFREE,/brands/worryfree/,https://banbencha.com/brands/worryfree/,L2_ENTITY_BRAND,entity-brand-worryfree,B,无忧链接，差价链接能否算入普通档位？,无忧链接档案与套餐核对｜补差价与常规订阅 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-XIAOMING-CLOUD,/brands/xiaoming-cloud/,https://banbencha.com/brands/xiaoming-cloud/,L2_ENTITY_BRAND,entity-brand-xiaoming-cloud,B,小明Cloud，365天额度能否当作每月额度？,小明Cloud档案与套餐核对｜365天总量与年付月刷 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-XINGDAOMENG,/brands/xingdaomeng/,https://banbencha.com/brands/xingdaomeng/,L2_ENTITY_BRAND,entity-brand-xingdaomeng,B,星岛梦，周期套餐和一次性包如何恢复额度？,星岛梦档案与套餐核对｜30天刷新与手动重置 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-YIFANYUN,/brands/yifanyun/,https://banbencha.com/brands/yifanyun/,L2_ENTITY_BRAND,entity-brand-yifanyun,B,一翻云，两种季付报价能否直接取较低值？,一翻云档案与套餐核对｜季付活动与常规价格 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-YUNJIEXIAN,/brands/yunjiexian/,https://banbencha.com/brands/yunjiexian/,L2_ENTITY_BRAND,entity-brand-yunjiexian,B,云界线，为什么不能把首单价乘以十二？,云界线档案与套餐核对｜首单与后续成本 - 版本查,banbencha,UNIQUE_OWNER
+PG-BRANDS-YUZOUCLOUD,/brands/yuzoucloud/,https://banbencha.com/brands/yuzoucloud/,L2_ENTITY_BRAND,entity-brand-yuzoucloud,B,宇宙云，单节点峰值能否预测个人下载速度？,宇宙云档案与套餐核对｜月付容量与标称峰值 - 版本查,banbencha,UNIQUE_OWNER
+C03,/changelog/,https://banbencha.com/changelog/,L1_TOPIC,topic-c03,T,软件与内核升级记录档案,客户端与内核升级记录（Changelog）：新增、修复与破坏性配置变化 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-CLASH-META-FOR-ANDROID,/clients/clash-meta-for-android/,https://banbencha.com/clients/clash-meta-for-android/,L2_ENTITY_CLIENT,entity-client-clash-meta-for-android,A,Clash Meta for Android客户端详解：Android规则配置、VPN权限及订阅、安装条件与常见问题,Clash Meta for Android下载与使用指南：Android规则配置、VPN权限及订阅 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-CLASH-MI,/clients/clash-mi/,https://banbencha.com/clients/clash-mi/,L2_ENTITY_CLIENT,entity-client-clash-mi,A,Clash Mi客户端详解：跨平台Mihomo与YAML配置、安装条件与常见问题,Clash Mi下载与使用指南：跨平台Mihomo与YAML配置 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-CLASH-NYANPASU,/clients/clash-nyanpasu/,https://banbencha.com/clients/clash-nyanpasu/,L2_ENTITY_CLIENT,entity-client-clash-nyanpasu,A,Clash Nyanpasu客户端详解：桌面配置增强、内核与迁移、安装条件与常见问题,Clash Nyanpasu下载与使用指南：桌面配置增强、内核与迁移 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-CLASH-PARTY,/clients/clash-party/,https://banbencha.com/clients/clash-party/,L2_ENTITY_CLIENT,entity-client-clash-party,A,Clash Party客户端详解：项目更名、配置迁移及覆写、安装条件与常见问题,Clash Party下载与使用指南：项目更名、配置迁移及覆写 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-CLASH-VERGE-REV,/clients/clash-verge-rev/,https://banbencha.com/clients/clash-verge-rev/,L2_ENTITY_CLIENT,entity-client-clash-verge-rev,A,Clash Verge Rev客户端详解：Mihomo、Clash YAML、系统代理与TUN、安装条件与常见问题,Clash Verge Rev下载与使用指南：Mihomo、Clash YAML、系统代理与TUN - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-FLCLASH,/clients/flclash/,https://banbencha.com/clients/flclash/,L2_ENTITY_CLIENT,entity-client-flclash,A,FlClash客户端详解：跨平台规则管理与Clash配置、安装条件与常见问题,FlClash下载与使用指南：跨平台规则管理与Clash配置 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-HIDDIFY,/clients/hiddify/,https://banbencha.com/clients/hiddify/,L2_ENTITY_CLIENT,entity-client-hiddify,A,Hiddify客户端详解：跨平台多协议及配置导入、安装条件与常见问题,Hiddify下载与使用指南：跨平台多协议及配置导入 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-HOMEPROXY,/clients/homeproxy/,https://banbencha.com/clients/homeproxy/,L2_ENTITY_CLIENT,entity-client-homeproxy,A,HomeProxy客户端详解：sing-box路由代理、固件与架构、安装条件与常见问题,HomeProxy下载与使用指南：sing-box路由代理、固件与架构 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS,/clients/,https://banbencha.com/clients/,L1_HUB,hub-clients,A,代理客户端与内核实体目录,代理客户端与内核目录（28款客户端 + 4类代理内核） - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-KARING,/clients/karing/,https://banbencha.com/clients/karing/,L2_ENTITY_CLIENT,entity-client-karing,A,Karing客户端详解：多订阅、路由规则与sing-box生态、安装条件与常见问题,Karing下载与使用指南：多订阅、路由规则与sing-box生态 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-MIHOMO,/clients/mihomo/,https://banbencha.com/clients/mihomo/,L2_ENTITY_CLIENT,entity-client-mihomo,A,Mihomo (原 Clash.Meta) 内核实体档案与版本兼容边界,Mihomo (原 Clash.Meta)（代理内核实体档案）：版本、协议与调用关系 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-NEKOBOX-ANDROID,/clients/nekobox-android/,https://banbencha.com/clients/nekobox-android/,L2_ENTITY_CLIENT,entity-client-nekobox-android,A,NekoBox for Android客户端详解：历史客户端、维护归档及迁移、安装条件与常见问题,NekoBox for Android下载与使用指南：历史客户端、维护归档及迁移 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-NIKKI,/clients/nikki/,https://banbencha.com/clients/nikki/,L2_ENTITY_CLIENT,entity-client-nikki,A,Nikki客户端详解：Mihomo透明代理与固件前置条件、安装条件与常见问题,Nikki下载与使用指南：Mihomo透明代理与固件前置条件 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-ONECLICK,/clients/oneclick/,https://banbencha.com/clients/oneclick/,L2_ENTITY_CLIENT,entity-client-oneclick,A,OneClick客户端详解：轻量客户端与软件身份辨别、安装条件与常见问题,OneClick下载与使用指南：轻量客户端与软件身份辨别 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-OPENCLASH,/clients/openclash/,https://banbencha.com/clients/openclash/,L2_ENTITY_CLIENT,entity-client-openclash,A,OpenClash客户端详解：路由器规则代理与依赖核查、安装条件与常见问题,OpenClash下载与使用指南：路由器规则代理与依赖核查 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-PASSWALL2,/clients/passwall2/,https://banbencha.com/clients/passwall2/,L2_ENTITY_CLIENT,entity-client-passwall2,A,PassWall2客户端详解：LuCI、多核心及访问控制、安装条件与常见问题,PassWall2下载与使用指南：LuCI、多核心及访问控制 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-POTATSO,/clients/potatso/,https://banbencha.com/clients/potatso/,L2_ENTITY_CLIENT,entity-client-potatso,A,Potatso客户端详解：协议兼容、产品变化及软件付费、安装条件与常见问题,Potatso下载与使用指南：协议兼容、产品变化及软件付费 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-QUANTUMULT-X,/clients/quantumult-x/,https://banbencha.com/clients/quantumult-x/,L2_ENTITY_CLIENT,entity-client-quantumult-x,A,Quantumult X客户端详解：规则、请求重写、脚本与DNS、安装条件与常见问题,Quantumult X下载与使用指南：规则、请求重写、脚本与DNS - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-SHADOWROCKET,/clients/shadowrocket/,https://banbencha.com/clients/shadowrocket/,L2_ENTITY_CLIENT,entity-client-shadowrocket,A,Shadowrocket客户端详解：Apple设备规则代理、订阅及购买条件、安装条件与常见问题,Shadowrocket下载与使用指南：Apple设备规则代理、订阅及购买条件 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-SING-BOX-ANDROID,/clients/sing-box-android/,https://banbencha.com/clients/sing-box-android/,L2_ENTITY_CLIENT,entity-client-sing-box-android,A,sing-box for Android客户端详解：官方图形客户端与原生配置、安装条件与常见问题,sing-box for Android下载与使用指南：官方图形客户端与原生配置 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-SING-BOX-DESKTOP,/clients/sing-box-desktop/,https://banbencha.com/clients/sing-box-desktop/,L2_ENTITY_CLIENT,entity-client-sing-box-desktop,A,sing-box for Desktop客户端详解：官方桌面客户端与核心程序区分、安装条件与常见问题,sing-box for Desktop下载与使用指南：官方桌面客户端与核心程序区分 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-SING-BOX-IOS,/clients/sing-box-ios/,https://banbencha.com/clients/sing-box-ios/,L2_ENTITY_CLIENT,entity-client-sing-box-ios,A,sing-box for iOS客户端详解：Apple官方客户端、配置及分发状态、安装条件与常见问题,sing-box for iOS下载与使用指南：Apple官方客户端、配置及分发状态 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-SING-BOX-MACOS,/clients/sing-box-macos/,https://banbencha.com/clients/sing-box-macos/,L2_ENTITY_CLIENT,entity-client-sing-box-macos,A,sing-box for macOS客户端详解：Apple原生配置与独立安装包、安装条件与常见问题,sing-box for macOS下载与使用指南：Apple原生配置与独立安装包 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-SING-BOX,/clients/sing-box/,https://banbencha.com/clients/sing-box/,L2_ENTITY_CLIENT,entity-client-sing-box,A,sing-box 内核 内核实体档案与版本兼容边界,sing-box 内核（代理内核实体档案）：版本、协议与调用关系 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-STASH,/clients/stash/,https://banbencha.com/clients/stash/,L2_ENTITY_CLIENT,entity-client-stash,A,Stash客户端详解：Clash风格规则、策略组与覆写、安装条件与常见问题,Stash下载与使用指南：Clash风格规则、策略组与覆写 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-STREISAND,/clients/streisand/,https://banbencha.com/clients/streisand/,L2_ENTITY_CLIENT,entity-client-streisand,A,Streisand客户端详解：多协议节点及Apple端版本条件、安装条件与常见问题,Streisand下载与使用指南：多协议节点及Apple端版本条件 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-SURGE-IOS,/clients/surge-ios/,https://banbencha.com/clients/surge-ios/,L2_ENTITY_CLIENT,entity-client-surge-ios,A,Surge 5客户端详解：移动端网络诊断、规则与授权、安装条件与常见问题,Surge 5下载与使用指南：移动端网络诊断、规则与授权 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-SURGE-MAC,/clients/surge-mac/,https://banbencha.com/clients/surge-mac/,L2_ENTITY_CLIENT,entity-client-surge-mac,A,Surge Mac客户端详解：桌面网络调试、授权及版本迁移、安装条件与常见问题,Surge Mac下载与使用指南：桌面网络调试、授权及版本迁移 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-V2RAYA,/clients/v2raya/,https://banbencha.com/clients/v2raya/,L2_ENTITY_CLIENT,entity-client-v2raya,A,v2rayA客户端详解：Web管理、Linux主机及透明代理、安装条件与常见问题,v2rayA下载与使用指南：Web管理、Linux主机及透明代理 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-V2RAYN,/clients/v2rayn/,https://banbencha.com/clients/v2rayn/,L2_ENTITY_CLIENT,entity-client-v2rayn,A,v2rayN客户端详解：多核心、节点管理与配置格式、安装条件与常见问题,v2rayN下载与使用指南：多核心、节点管理与配置格式 - 版本查,banbencha,UNIQUE_OWNER
+PG-CLIENTS-V2RAYNG,/clients/v2rayng/,https://banbencha.com/clients/v2rayng/,L2_ENTITY_CLIENT,entity-client-v2rayng,A,v2rayNG客户端详解：Android节点管理、Xray与v2fly、安装条件与常见问题,v2rayNG下载与使用指南：Android节点管理、Xray与v2fly - 版本查,banbencha,UNIQUE_OWNER
+A03,/compare/,https://banbencha.com/compare/,L1_TOPIC,topic-a03,T,机场横向交互对比工具,机场交互对比工具 - 付款周期、首付、设备限制与客户端兼容横向比较 | 版本查,banbencha,UNIQUE_OWNER
+PG-CONTACT,/contact/,https://banbencha.com/contact/,L1_GOVERNANCE,governance-contact,C,联系与数据纠错入口,联系与纠错 - 数据勘误、版本变更线索提交 | 版本查,banbencha,UNIQUE_OWNER
+PG-DISCLOSURE,/disclosure/,https://banbencha.com/disclosure/,L1_GOVERNANCE,governance-disclosure,C,商业推广披露与独立排序声明,商业推广披露与排序独立性声明 - 版本查,banbencha,UNIQUE_OWNER
+PG-EDITORIAL-POLICY,/editorial-policy/,https://banbencha.com/editorial-policy/,L1_GOVERNANCE,governance-editorial-policy,C,编辑规范与十阶段审核机制,编辑规范与事实核验审核流程 - 版本查,banbencha,UNIQUE_OWNER
+C06,/fix/subscription/,https://banbencha.com/fix/subscription/,L2_TOPIC,topic-c06,A,订阅导入与更新失败分支诊断指南,Clash 与代理订阅更新失败排障：6 步分支定位法 - 版本查,banbencha,UNIQUE_OWNER
+C07,/fix/timeout/,https://banbencha.com/fix/timeout/,L2_TOPIC,topic-c07,A,节点超时分级排查与诊断路径,Clash 节点全部超时排查：区分单个、部分与全部失联 - 版本查,banbencha,UNIQUE_OWNER
+C05,/guides/import/,https://banbencha.com/guides/import/,L2_TOPIC,topic-c05,A,订阅格式差异、导入核查与隐私安全边界,机场订阅导入与格式差异指南：YAML、JSON、Base64 与隐私保护 - 版本查,banbencha,UNIQUE_OWNER
+C04,/guides/install/,https://banbencha.com/guides/install/,L2_TOPIC,topic-c04,S,代理客户端官方安装前检查与验收教程,机场代理客户端安全安装教程：版本核对、官方渠道校验与成功标志 - 版本查,banbencha,UNIQUE_OWNER
+C08,/guides/rollback/,https://banbencha.com/guides/rollback/,L2_TOPIC,topic-c08,A,客户端与内核安全回退恢复指南,客户端升级失败安全回退指南：备份配置、历史版本核验与恢复 - 版本查,banbencha,UNIQUE_OWNER
+HOME,/,https://banbencha.com/,L0_HOME,banbencha-brand-and-quick-compat,T,我的设备能用哪个版本？,版本查 - 机场客户端版本查询、Clash兼容性与机场推荐,banbencha,UNIQUE_OWNER
+C02,/kernels/,https://banbencha.com/kernels/,L1_TOPIC,topic-c02,S+,代理客户端与内核关系全景指南,客户端与代理内核关系详解：Clash、Mihomo、sing-box 与 Xray-core - 版本查,banbencha,UNIQUE_OWNER
+A08,/methodology/,https://banbencha.com/methodology/,L1_TOPIC,topic-a08,S,选购依据与研究方法论,选购依据与研究方法：数据来源、证据分级、缺失处理与商业独立性 - 版本查,banbencha,UNIQUE_OWNER
+A05,/monthly/,https://banbencha.com/monthly/,L1_TOPIC,topic-a05,S,月付机场：真实可单月购买套餐清单,月付机场专题：真实可单月购买套餐清单与低预算核查 - 版本查,banbencha,UNIQUE_OWNER
+B03,/platform/android/,https://banbencha.com/platform/android/,L2_TOPIC,topic-b03,S,安卓版客户端兼容与安装核对指南,安卓版代理客户端与系统兼容性指南 - 版本查,banbencha,UNIQUE_OWNER
+B04,/platform/ios/,https://banbencha.com/platform/ios/,L2_TOPIC,topic-b04,S,iOS版客户端兼容与安装核对指南,iOS版代理客户端与系统兼容性指南 - 版本查,banbencha,UNIQUE_OWNER
+B08,/platform/legacy/,https://banbencha.com/platform/legacy/,L2_TOPIC,topic-b08,S,旧系统客户端兼容与安装核对指南,旧系统代理客户端与系统兼容性指南 - 版本查,banbencha,UNIQUE_OWNER
+B05,/platform/linux/,https://banbencha.com/platform/linux/,L2_TOPIC,topic-b05,A,Linux版客户端兼容与安装核对指南,Linux版代理客户端与系统兼容性指南 - 版本查,banbencha,UNIQUE_OWNER
+B02,/platform/macos/,https://banbencha.com/platform/macos/,L2_TOPIC,topic-b02,S,macOS版客户端兼容与安装核对指南,macOS版代理客户端与系统兼容性指南 - 版本查,banbencha,UNIQUE_OWNER
+B07,/platform/multi-device/,https://banbencha.com/platform/multi-device/,L2_TOPIC,topic-b07,A,多设备客户端兼容与安装核对指南,多设备代理客户端与系统兼容性指南 - 版本查,banbencha,UNIQUE_OWNER
+B06,/platform/router/,https://banbencha.com/platform/router/,L2_TOPIC,topic-b06,S,路由器客户端兼容与安装核对指南,路由器代理客户端与系统兼容性指南 - 版本查,banbencha,UNIQUE_OWNER
+B01,/platform/windows/,https://banbencha.com/platform/windows/,L2_TOPIC,topic-b01,S+,Windows版客户端兼容与安装核对指南,Windows版代理客户端与系统兼容性指南 - 版本查,banbencha,UNIQUE_OWNER
+A04,/pricing/,https://banbencha.com/pricing/,L1_TOPIC,topic-a04,T,机场价格数据中心（560 档原始记录 / 716 报价分支）,机场价格数据中心：周期套餐、一次性流量包与币种分表 - 版本查,banbencha,UNIQUE_OWNER
+PG-PRIVACY,/privacy/,https://banbencha.com/privacy/,L1_GOVERNANCE,governance-privacy,C,隐私政策与订阅安全红线,隐私政策与零敏感信息收集声明 - 版本查,banbencha,UNIQUE_OWNER
+A01,/recommend/,https://banbencha.com/recommend/,L1_TOPIC,topic-a01,S+,机场推荐与多维选购指南,机场推荐与选购筛选：按系统、客户端兼容与真实预算核对 - 版本查,banbencha,UNIQUE_OWNER
+PILLAR-01,/research/client-compatibility/,https://banbencha.com/research/client-compatibility/,L2_PILLAR,client-version-compatibility-pillar,S++,机场客户端版本与兼容性完整指南：从操作系统、软件架构到内核与订阅格式,机场客户端版本与兼容性完整指南：从操作系统、软件架构到内核与订阅格式 - 版本查,banbencha,UNIQUE_OWNER
+PG-RESEARCH,/research/,https://banbencha.com/research/,L1_HUB,hub-research,A,版本查原创研究中心,原创研究中心 - 版本兼容性证据覆盖研究与可复算数据集 | 版本查,banbencha,UNIQUE_OWNER
+A02,/reviews/,https://banbencha.com/reviews/,L1_TOPIC,topic-a02,S,机场评测与证据核验中心,机场评测中心：品牌档案、资料核对、编辑分析与实测边界 - 版本查,banbencha,UNIQUE_OWNER
+PG-SEARCH,/search/,https://banbencha.com/search/,L1_UTILITY,site-internal-search,T,站内全文检索,站内搜索 - 检索客户端、版本、品牌档案与故障教程 | 版本查,banbencha,UNIQUE_OWNER
+PG-SITEMAP,/sitemap/,https://banbencha.com/sitemap/,L1_GOVERNANCE,governance-sitemap,C,HTML 网站地图（全站静态索引）,HTML 网站地图 - 全站专题、工具、客户端、品牌与研究索引 | 版本查,banbencha,UNIQUE_OWNER
+PG-TOOLS-COMPATIBILITY,/tools/compatibility/,https://banbencha.com/tools/compatibility/,L2_TOOL,tool-compatibility,T,版本兼容性查询器,版本兼容性查询器 - 操作系统、架构、客户端与内核核对工具 | 版本查,banbencha,UNIQUE_OWNER
+PG-TOOLS-COST,/tools/cost/,https://banbencha.com/tools/cost/,L2_TOOL,tool-cost,T,机场费用与账期试算器,机场费用与账期试算器 - 首付、月付资格与月均折算 | 版本查,banbencha,UNIQUE_OWNER
+PG-TOOLS,/tools/,https://banbencha.com/tools/,L1_HUB,tool-hub,T,版本查工具中心,工具中心：兼容性查询、版本对比、费用试算与流量倍率计算 - 版本查,banbencha,UNIQUE_OWNER
+PG-TOOLS-TRAFFIC,/tools/traffic/,https://banbencha.com/tools/traffic/,L2_TOOL,tool-traffic,T,流量倍率与计费量计算器,流量倍率与计费量计算器 - 区分实际传输与已计费流量 | 版本查,banbencha,UNIQUE_OWNER
+PG-TOOLS-VERSION-DIFF,/tools/version-diff/,https://banbencha.com/tools/version-diff/,L2_TOOL,tool-version-diff,T,客户端与内核版本对比（Version Diff）,客户端与内核版本对比工具（Version Diff） - 升级变更与配置影响 | 版本查,banbencha,UNIQUE_OWNER
+C01,/versions/,https://banbencha.com/versions/,L1_TOPIC,topic-c01,T,客户端与代理内核版本查询数据库,版本查询数据库：客户端与内核历史版本、发布日与官方出处 - 版本查,banbencha,UNIQUE_OWNER

@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DataCharts from '../../components/DataCharts.astro';
+import { CLIENTS, COMPATIBILITY_RULES, KERNELS, PLATFORMS } from '../../lib/site-data';
+
+const g07Items = PLATFORMS.map((p) => {
+  const rs = COMPATIBILITY_RULES.filter((r) => r.osId === p.id);
+  return {
+    platformName: p.name,
+    supported: rs.filter((r) => r.result === 'official_supported' || r.result === 'project_supported' || r.result === 'site_verified').length,
+    limited: rs.filter((r) => r.result === 'known_limitations').length,
+    unsupported: rs.filter((r) => r.result === 'explicitly_unsupported').length,
+    conflict: rs.filter((r) => r.result === 'source_conflict').length,
+    unverified: rs.filter((r) => r.result === 'unverified').length,
+  };
+});
+---
+
+<BaseLayout
+  title="代理客户端与内核目录（28款客户端 + 4类代理内核） - 版本查"
+  description="完整收录 28 款跨平台代理客户端与 4 类核心代理内核档案，覆盖 Windows、macOS、Android、iOS、Linux 与 OpenWrt 路由器。"
+  canonicalPath="/clients/"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '客户端目录' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span>客户端目录</span>
+      </nav>
+      <h1>代理客户端与内核实体目录</h1>
+      <p class="page-hero-lead">
+        严格区分「图形客户端 / 路由器插件（{CLIENTS.length} 款）」与「底层代理内核（{KERNELS.length} 类）」。下载前请务必核对操作系统、CPU 架构与官方发布渠道。
+      </p>
+    </div>
+  </section>
+
+  <section class="page-main">
+    <div class="container">
+      <div class="white-card" style="margin-bottom:24px;">
+        <h2 class="sec-heading">一、底层代理内核实体（独立于客户端界面）</h2>
+        <p style="font-size:14px; color:var(--text-secondary); margin-bottom:14px;">
+          Mihomo、sing-box 与 Xray-core 是真正执行代理协议、DNS 解析与路由规则的核心进程，而非图形界面软件本身。详细架构关系见<a href="/kernels/">内核关系支柱专题 ›</a>。
+        </p>
+        <div class="cards-2">
+          {KERNELS.map((k) => (
+            <article class="white-card" style="background:#f7faff; padding:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span class="platform-kind-tag">代理内核 · {k.kernelId}</span>
+                <span class="num" style="font-size:12px; color:var(--text-muted);">观察版本：{k.latestDocumentedVersion}</span>
+              </div>
+              <h3 style="margin:0 0 6px; font-size:17px;"><a href={k.canonicalPath}>{k.name}</a></h3>
+              <p style="font-size:13.5px; color:var(--text-secondary); margin:0 0 8px;">
+                内核档案（{k.kernelId} · {k.latestDocumentedVersion}）：面向 {k.configFormats.join(' / ')} 配置生态，核心边界说明与关联客户端映射见 <a href={k.canonicalPath}>{k.name} 详情页</a>。
+              </p>
+              <div style="font-size:12.5px; color:var(--text-muted);">
+                配置格式：{k.configFormats.join(' / ')} ｜ 官方仓库：
+                <a href={k.officialRepo} target="_blank" rel="noopener noreferrer">查看上游 ↗</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <DataCharts
+          variant="g07"
+          title="G07 全平台客户端兼容性规则覆盖分布（28/28 客户端实体）"
+          subtitle={`共 ${COMPATIBILITY_RULES.length} 条结构化规则，按官方支持 / 已知限制 / 不支持 / 冲突 / 未核验分类`}
+          observedAt="2026-12-29"
+          g07Items={g07Items}
+        />
+      </div>
+
+      <div class="white-card" style="margin-bottom:24px;">
+        <h2 class="sec-heading">二、全部 28 款客户端与路由器插件档案</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>客户端名称</th>
+                <th>实体类型</th>
+                <th>支持平台</th>
+                <th>关联内核</th>
+                <th>核心研究焦点</th>
+                <th>官方项目入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CLIENTS.map((c) => (
+                <tr>
+                  <td class="num"><code>{c.code}</code></td>
+                  <td><a href={c.canonicalPath}><strong>{c.name}</strong></a></td>
+                  <td>{c.entityKind === 'router_plugin' ? '路由器插件' : '图形客户端'}</td>
+                  <td>{c.platforms.join(' / ')}</td>
+                  <td>{c.kernelIds.length ? c.kernelIds.join('、') : '内置/自研'}</td>
+                  <td>{c.researchFocus}</td>
+                  <td><a href={c.officialUrl} target="_blank" rel="noopener noreferrer">{c.code} {c.name} ↗</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="white-card prose-card">
+        <h2>三、为什么必须将图形客户端外壳与代理内核拆分建档</h2>
+        <p>
+          普通用户在排查代理连接异常或评估机场订阅支持情况时，最容易混淆「桌面/移动图形软件」与「底层网络代理内核」两个技术层级。实际上，用户在 Windows、macOS、Linux 或 Android 屏幕上看到的窗口、托盘图标、订阅更新按钮与分流开关只是图形外壳（GUI Client）或路由器 LuCI 管理插件；真正负责 TLS 握手、Reality 校验、Hysteria2 拥塞控制、Fake-IP DNS 劫持以及 TUN 虚拟网卡转发的，是后台挂载的独立代理内核进程（例如 <a href="/clients/mihomo/">Mihomo</a>、<a href="/clients/sing-box/">sing-box</a> 与 Xray-core）。
+        </p>
+        <p>
+          把 28 款客户端实体与 4 类代理内核拆分建档具有直接的工程价值：当某款机场订阅新增了基于 VLESS Reality 或 AnyTLS 的节点时，决定能否正常解析的关键往往不是图形界面是否升级到了最新版本，而是它实际调用的内核版本号是否已包含对应协议解析器。反之，若用户在老旧操作系统上贸然升级了依赖新版 WebView2 或 Qt 运行时的图形外壳，哪怕底层内核兼容，界面本身也可能因缺少系统动态链接库而闪退。关于双版本号识别与架构分工，可延伸阅读<a href="/kernels/">内核关系支柱专题</a>与<a href="/articles/clash-vs-mihomo-kernel/">Clash 客户端与 Mihomo 内核本质区别</a>。
+        </p>
+
+        <h2>四、六大运行平台与架构分发的选型核对要点</h2>
+        <p>
+          本目录覆盖 Windows、macOS、Android、iOS、Linux 以及 OpenWrt 路由器六类运行环境，各平台在安装包签名与 CPU 指令集分发上存在显著边界差异。在 <a href="/platform/windows/">Windows 环境</a>下，主流设备应优先核对 x64 与 ARM64 安装包差异，避免在骁龙 ARM 笔记本上误装 x64 模拟版导致虚拟网卡驱动加载失败；在 <a href="/platform/macos/">macOS 环境</a>下，必须区分 Apple Silicon（M1 至 M4 系列的 arm64）与旧款 Intel（x86_64）二进制包，并留意 macOS 公证签名与网络扩展权限弹窗。
+        </p>
+        <p>
+          在移动端方面，<a href="/platform/android/">Android 生态</a>普遍以 APK 分发，核对 <code>arm64-v8a</code>、<code>armeabi-v7a</code> 与 <code>universal</code> 架构包及 GitHub 官方发布源签名是防范第三方篡改包的第一道防线；而 <a href="/platform/ios/">iOS 与 iPadOS 环境</a>严格受限于 App Store 区域可用性与 NetworkExtension 内存上限，像 <a href="/clients/shadowrocket/">Shadowrocket</a> 等付费客户端的授权账号与系统最低版本要求必须在购前确认。至于 <a href="/platform/linux/">Linux 桌面/服务器</a>与 <a href="/platform/router/">OpenWrt 路由器</a>，除了核查 DEB/RPM/AppImage 或 IPK/APK 包格式，还必须提前核算设备剩余 Flash 闪存与 RAM 内存余量，避免在低配硬路由上部署完整 <a href="/clients/openclash/">OpenClash</a> 引发内存溢出重启。
+        </p>
+
+        <h2>五、维护状态审计、官方溯源与旧版安全边界</h2>
+        <p>
+          代理软件生态迭代极快，历史上广泛流传的多个早期项目（包括原版 Clash Core 与 Clash for Windows）均已归档停更。版本查目录在保留历史实体以供老设备排障与配置迁移参考的同时，严禁将已停止安全维护的软件作为新设备的默认推荐选择。每款客户端详情页均登记了官方上游仓库地址、已核对的兼容规则状态（区分官方明确支持、存在已知限制、明确不支持、来源冲突与尚未核验）以及历史版本演进线索。
+        </p>
+        <p>
+          建议用户在下载任何二进制安装文件前，先通过<a href="/versions/">版本查询数据库</a>与<a href="/tools/version-diff/">版本对比工具</a>确认当前版本与目标版本之间的配置破坏性变更，再回到<a href="/tools/compatibility/">版本兼容性查询器</a>完成「系统 + 架构 + 客户端 + 内核 + 订阅格式」的组合校验；如果设备受限于十年前的旧系统，请务必先查阅<a href="/platform/legacy/">旧系统兼容与安全风险专题</a>评估隔离升级或更换客户端路径。
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

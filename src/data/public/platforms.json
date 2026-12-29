@@ -1,0 +1,132 @@
+[
+  {
+    "id": "windows",
+    "name": "Windows版",
+    "shortLabel": "Windows",
+    "kind": "operating_system",
+    "canonicalPath": "/platform/windows/",
+    "supportedArchitectures": [
+      "x64",
+      "arm64"
+    ],
+    "minSupportedCondition": "Windows 10 (1809+) / Windows 11；WebView2 与系统服务依赖按客户端版本核对",
+    "packageHint": "x64 (.exe / .msi) 与 ARM64 安装包分离",
+    "defaultKernelNote": "Mihomo / sing-box / Xray-core（按客户端选择）",
+    "evidenceSummary": "Clash Verge Rev / v2rayN 官方发行页已核对",
+    "evidenceStatus": "official_supported"
+  },
+  {
+    "id": "macos",
+    "name": "macOS版",
+    "shortLabel": "macOS",
+    "kind": "operating_system",
+    "canonicalPath": "/platform/macos/",
+    "supportedArchitectures": [
+      "arm64",
+      "x64"
+    ],
+    "minSupportedCondition": "macOS 11+（Apple Silicon arm64 与 Intel x64 独立安装包）",
+    "packageHint": "aarch64 (.dmg) 与 x64 (.dmg) 须与芯片一致",
+    "defaultKernelNote": "Mihomo / sing-box / Surge / Stash 独立内核",
+    "evidenceSummary": "官方 Releases 架构资产已核对",
+    "evidenceStatus": "official_supported"
+  },
+  {
+    "id": "android",
+    "name": "安卓版",
+    "shortLabel": "Android",
+    "kind": "operating_system",
+    "canonicalPath": "/platform/android/",
+    "supportedArchitectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "minSupportedCondition": "Android 7.0+（优先核对 arm64-v8a APK 与 VpnService 权限）",
+    "packageHint": "GitHub Releases / F-Droid / Google Play 核对签名",
+    "defaultKernelNote": "Mihomo / Xray-core / sing-box（内置）",
+    "evidenceSummary": "v2rayNG / FlClash / CMFA 仓库说明已核对",
+    "evidenceStatus": "official_supported"
+  },
+  {
+    "id": "ios",
+    "name": "iOS版",
+    "shortLabel": "iOS",
+    "kind": "operating_system",
+    "canonicalPath": "/platform/ios/",
+    "supportedArchitectures": [
+      "arm64"
+    ],
+    "minSupportedCondition": "iOS / iPadOS 14.0+；依赖外区 App Store 商店可用性",
+    "packageHint": "仅通过官方 App Store 核对开发者与应用 ID",
+    "defaultKernelNote": "客户端自研或内置 NetworkExtension 内核",
+    "evidenceSummary": "受商店地区与付费授权条件限制",
+    "evidenceStatus": "known_limitations"
+  },
+  {
+    "id": "linux",
+    "name": "Linux版",
+    "shortLabel": "Linux",
+    "kind": "operating_system",
+    "canonicalPath": "/platform/linux/",
+    "supportedArchitectures": [
+      "x64",
+      "arm64"
+    ],
+    "minSupportedCondition": "主流发行版（Debian/Ubuntu/Fedora/Arch）；TUN 需 root 或 CAP_NET_ADMIN",
+    "packageHint": ".deb / .rpm / AppImage / AUR 按发行版核对",
+    "defaultKernelNote": "Mihomo / sing-box / Xray-core（系统服务或独立进程）",
+    "evidenceSummary": "官方发行包与内核权限文档已核对",
+    "evidenceStatus": "official_supported"
+  },
+  {
+    "id": "router",
+    "name": "路由器",
+    "shortLabel": "路由器",
+    "kind": "operating_system",
+    "canonicalPath": "/platform/router/",
+    "supportedArchitectures": [
+      "x86_64",
+      "aarch64",
+      "armv7",
+      "mipsel"
+    ],
+    "minSupportedCondition": "OpenWrt 22.03+（fw4/nftables）需核对 ROM 空间、内存与内核模块依赖",
+    "packageHint": "OpenClash / PassWall2 / Nikki / HomeProxy 依包管理器（opkg/apk）选包",
+    "defaultKernelNote": "Mihomo (Meta) / sing-box（与插件版本分别升级）",
+    "evidenceSummary": "OpenClash 官方仓库依赖表已核对，受固件与存储限制",
+    "evidenceStatus": "known_limitations"
+  },
+  {
+    "id": "multi-device",
+    "name": "多设备",
+    "shortLabel": "多设备",
+    "kind": "usage_condition",
+    "canonicalPath": "/platform/multi-device/",
+    "supportedArchitectures": [
+      "cross-platform"
+    ],
+    "minSupportedCondition": "使用条件（非操作系统）：须同时核对套餐在线设备数、IP 数与订阅跨端格式",
+    "packageHint": "跨系统不等于配置文件直接通用，须核对客户端与订阅协议",
+    "defaultKernelNote": "受机场套餐条款、并发连接数与客户端规则引擎共同约束",
+    "evidenceSummary": "79 家品牌设备字段口径存在差异，须逐套餐核对",
+    "evidenceStatus": "unverified"
+  },
+  {
+    "id": "legacy",
+    "name": "旧系统",
+    "shortLabel": "旧系统",
+    "kind": "usage_condition",
+    "canonicalPath": "/platform/legacy/",
+    "supportedArchitectures": [
+      "x86",
+      "x64",
+      "armeabi-v7a"
+    ],
+    "minSupportedCondition": "使用条件（非操作系统）：Windows 7 / 8、macOS 10.15 以下、Android 5/6 与 32 位设备",
+    "packageHint": "已停更旧版存在 TLS/安全漏洞风险，严禁默认推荐为安全方案",
+    "defaultKernelNote": "新版 Mihomo / sing-box 多已放弃旧系统运行时支持",
+    "evidenceSummary": "多数现代客户端明确不支持或已终止维护",
+    "evidenceStatus": "explicitly_unsupported"
+  }
+]

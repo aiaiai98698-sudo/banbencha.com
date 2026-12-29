@@ -1,0 +1,52 @@
+{
+  "auditedAt": "2026-12-29",
+  "siteId": "banbencha",
+  "isolatedMasterFile": "private/reports/KEYWORD-MASTER.csv",
+  "totalKeywordsInDb": 134489,
+  "totalKeywordsInMasterCsv": 134489,
+  "duplicatesInFinal": 0,
+  "unknownMetricsStrictlyNull": 134489,
+  "fabricatedMetricCount": 0,
+  "crossUrlOwnershipConflicts": 0,
+  "foreignSitePollutionCount": 0,
+  "layersPassed": 8,
+  "byBank": [
+    {
+      "bank": "plan_data",
+      "c": 19907
+    },
+    {
+      "bank": "commercial_buying",
+      "c": 18054
+    },
+    {
+      "bank": "brand_entity",
+      "c": 16749
+    },
+    {
+      "bank": "core_industry",
+      "c": 16070
+    },
+    {
+      "bank": "technical_knowledge",
+      "c": 16028
+    },
+    {
+      "bank": "price_comparison",
+      "c": 16028
+    },
+    {
+      "bank": "natural_qa",
+      "c": 16028
+    },
+    {
+      "bank": "dynamic_growth",
+      "c": 15625
+    }
+  ],
+  "strategicTermsTotal": 16,
+  "strategicTermsPassed": 16,
+  "strategicMinCount": 1826,
+  "strategicMaxCount": 6786,
+  "status": "PASS"
+}

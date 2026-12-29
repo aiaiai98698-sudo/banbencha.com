@@ -1,0 +1,6 @@
+gapId,category,description,status,resolutionPath
+GAP-001,NETWORK_BENCHMARK,79家品牌本站独立延迟/解锁/丢包实测,BLOCKED,缺少跨运营商授权测试账号与测试环境，维持未测试状态
+GAP-002,BRAND_CLIENT_DOCS,6家品牌缺少原始独立客户端说明章节（JC-044/JC-047/JC-053/JC-058/JC-063/JC-065）,BLOCKED,待项目方补齐对应品牌客户端说明章节后更新
+GAP-003,WEBMASTER_METRICS,GSC / Bing Webmaster 真实曝光、点击与自然排名导出,NOT_RUN,正式站点未公开上线且未获站长平台只读授权
+GAP-004,SERP_MARKET_SNAPSHOT,分市场（中国大陆/港台新美日马）实时 SERP Top10 排名快照,BLOCKED,未经授权不得抓取搜索引擎，待人工或合法接口快照导入
+GAP-005,CROSS_SITE_BODY_AUDIT,历史关联站点正文跨站相似度核对,NOT_RUN,依据授权边界禁止读取其他历史工程正文

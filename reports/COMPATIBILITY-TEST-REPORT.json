@@ -1,0 +1,49 @@
+{
+  "validatedAt": "2026-12-29",
+  "rulesCount": 37,
+  "allPass": true,
+  "results": [
+    {
+      "name": "Windows x64 Clash Verge Rev 2.2.3 + Mihomo 1.19.2",
+      "expected": "official_supported",
+      "actual": "official_supported",
+      "pass": true,
+      "ruleId": "COMP-WIN-CVR-X64"
+    },
+    {
+      "name": "Windows ARM64 Clash Verge Rev 2.2.3 (same version, different arch)",
+      "expected": "known_limitations",
+      "actual": "known_limitations",
+      "pass": true,
+      "ruleId": "COMP-WIN-CVR-ARM64"
+    },
+    {
+      "name": "Windows x86 (32-bit) Clash Verge Rev 2.2.3 (hard incompatibility)",
+      "expected": "explicitly_unsupported",
+      "actual": "explicitly_unsupported",
+      "pass": true,
+      "ruleId": "COMP-WIN-CVR-X86"
+    },
+    {
+      "name": "Missing evidence combo -> unverified (never unsupported)",
+      "expected": "unverified",
+      "actual": "unverified",
+      "pass": true,
+      "ruleId": null
+    },
+    {
+      "name": "Source conflict combo -> source_conflict (never supported)",
+      "expected": "source_conflict",
+      "actual": "source_conflict",
+      "pass": true,
+      "ruleId": "COMP-CONFLICT-LEGACY-SUB"
+    },
+    {
+      "name": "Windows 7 legacy condition -> explicitly_unsupported",
+      "expected": "explicitly_unsupported",
+      "actual": "explicitly_unsupported",
+      "pass": true,
+      "ruleId": "COMP-LEGACY-WIN7-CVR"
+    }
+  ]
+}

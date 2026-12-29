@@ -1,0 +1,38 @@
+{
+  "siteId": "banbencha",
+  "domain": "banbencha.com",
+  "generatedAt": "2026-12-29",
+  "isolatedMasterPath": "private/reports/KEYWORD-MASTER.csv",
+  "stats": {
+    "inputRows": 134515,
+    "acceptedRows": 134489,
+    "duplicateRows": 25,
+    "aviationExcludedRows": 1,
+    "invalidRows": 0,
+    "clusterCount": 111
+  },
+  "layerCounts": {
+    "core_industry": 16070,
+    "commercial_buying": 18054,
+    "brand_entity": 16749,
+    "plan_data": 19907,
+    "price_comparison": 16028,
+    "technical_knowledge": 16028,
+    "natural_qa": 16028,
+    "dynamic_growth": 15625
+  },
+  "strategicSummary": {
+    "totalTerms": 16,
+    "passedTerms": 16,
+    "minDerivedCount": 1826,
+    "maxDerivedCount": 6786
+  },
+  "metricsBreakdown": {
+    "candidateKeywords": 134489,
+    "verifiableSourceKeywords": 33418,
+    "confirmedUserTaskKeywords": 134489,
+    "mappedToActivePagesKeywords": 134489,
+    "actualImpressionsKeywords": null,
+    "actualClicksKeywords": null
+  }
+}

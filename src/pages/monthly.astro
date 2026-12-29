@@ -1,0 +1,82 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../components/TopicPageShell.astro';
+import { getMonthlyEligibleOffers } from '../lib/site-data';
+
+const monthlyMd = fs.readFileSync(path.resolve('src/content/topics-deep/buy-monthly.md'), 'utf-8');
+
+const monthlyAll = getMonthlyEligibleOffers();
+const faqItems = [
+  {
+    question: '为什么某些标着「8 元/月」的轻量年付套餐没有出现在本页？',
+    answer: '因为它们要求一次性支付 96 元/年或 99 元/年，不支持独立单月购买。版本查严格执行「可单月购买才入月付榜」规则，避免年付折算价误导低预算月付用户。',
+  },
+  {
+    question: '低价月付套餐选购时除了价格还要重点核对哪些条件？',
+    answer: '须同时核对实际月流量、节点倍率（如 1 倍 vs 2 倍）、设备与同时在线 IP 限制、是否支持目标客户端（Clash/Mihomo/sing-box）以及续费原价是否一致。',
+  },
+];
+---
+
+<TopicPageShell
+  title="月付机场专题：真实可单月购买套餐清单与低预算核查 - 版本查"
+  description="严格筛选真实支持单月独立购买的机场套餐，排除一切不可单月下单的年付折算低价，附低预算使用条件与避坑核查。"
+  canonicalPath="/monthly/"
+  h1="月付机场：真实可单月购买套餐清单"
+  lead="仅纳入明确支持按单月独立付款、无双值冲突且非定制/历史快照的套餐档位，彻底剔除「年付折算伪月价」。"
+  depthBadge="S 专题"
+  topicId="A05"
+  pageType="CollectionPage"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场价格', href: '/pricing/' }, { label: '月付机场' }]}
+  answerFirst={`截至 2026-12-27 快照，全库共筛选出 ${monthlyAll.length} 档符合口径的人民币真实月付套餐（已自动剔除所有年付折算低价、双值冲突行及历史快照 JC-034）。对首次试用、不确定本地运营商适配或担心预付风险的读者，真实月付仍是试错成本最低的验证路径。`}
+  markdownBody={monthlyMd}
+  faqItems={faqItems}
+  relatedLinks={[
+    { label: '年付机场与预付风险评估', href: '/annual/' },
+    { label: '备用与一次性流量包', href: '/backup/' },
+    { label: '机场费用试算器', href: '/tools/cost/' },
+    { label: '月付与年付真实支出比较', href: '/articles/monthly-vs-annual-cost/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>一、真实月付资格判定标准</h2>
+    <p>
+      在代理服务市场中，大量宣传页将「96 元/年」醒目标注为「8 元/月」，导致读者误以为只需支付 8 元即可先用一个月。本站数据管线在导入阶段就对每一条报价分支执行强制校验：仅当原始周期为<strong>月付（billingCycle = month）</strong>、无卡片与详情双值冲突、非定制展示价且非历史归档时，才将 <code>trueMonthlyEligible</code> 置为 <code>true</code>。
+    </p>
+    <p>
+      如果您手头拿到了一个未在表中的报价，可以使用<a href="/tools/cost/">机场费用试算器</a>输入首付总额与付款周期，工具会自动判定其是否具备真实月付资格并提示不适用原因。
+    </p>
+
+    <h2>二、低预算月付使用条件核对清单</h2>
+    <ul>
+      <li><strong>先测单月再决定是否续长周期</strong>：即使目标品牌的年付折算价低很多，首次使用也应优先通过单月档位或极低首付验证客户端订阅导入与本地网络可用性。</li>
+      <li><strong>核对流量倍率与重置日</strong>：100 GB 名义月流量若常用节点为 2 倍计费，实际有效传输上限仅为 50 GB（可用<a href="/tools/traffic/">流量倍率计算器</a>复算）。</li>
+      <li><strong>核对多设备与客户端格式</strong>：确认套餐是否提供第三方通用订阅（Clash/Mihomo YAML 或 sing-box JSON），而非强制绑定单一闭源客户端。</li>
+    </ul>
+
+    <h2>三、人民币真实月付完整清单（按首付升序，前 50 档）</h2>
+    <div class="warning-box">
+      <strong>报价快照说明：</strong>下表全部 50 档真实月付记录均采自 2026-12-27 项目方核实快照，本站独立网络测速统一为「未测试」；可通过末列报价分支编号溯源至对应品牌档案。
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>品牌</th><th>套餐原名</th><th>真实月付</th><th>额度原文</th><th>商业属性</th><th>报价分支编号</th></tr>
+        </thead>
+        <tbody>
+          {monthlyAll.slice(0, 50).map(({ offer, plan, brand }) => (
+            <tr>
+              <td><a href={brand.canonicalPath}><strong>{brand.name}</strong></a></td>
+              <td>{plan.rawName}</td>
+              <td class="num"><strong>{offer.amount} 元/月</strong></td>
+              <td>{plan.quotaRaw}</td>
+              <td>{brand.promoGroup ? '推广组档案' : '中立档案'}</td>
+              <td class="num"><code>{offer.offerId}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</TopicPageShell>

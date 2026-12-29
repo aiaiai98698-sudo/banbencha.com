@@ -1,0 +1,64 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import TopicPageShell from '../components/TopicPageShell.astro';
+import { KERNELS } from '../lib/site-data';
+
+const markdownBody = fs.readFileSync(path.resolve('src/content/topics-deep/kernels.md'), 'utf-8');
+const faqItems = [
+  {
+    question: 'Mihomo 和 Clash Verge Rev 是同一个软件吗？',
+    answer: '不是。Mihomo 是底层代理内核，负责解析 YAML 配置、执行代理协议和分流路由；Clash Verge Rev 则是调用 Mihomo 内核的跨平台图形界面客户端。两者的版本号与升级周期彼此独立。',
+  },
+  {
+    question: '支持 Clash YAML 订阅的机场是否一定能直接导入 sing-box 内核使用？',
+    answer: '不能直接导入。sing-box 内核采用强类型 JSON 配置规范，需要机场提供原生 sing-box 订阅或通过可信本地规则生成适配当前版本的 JSON，并注意 1.9 到 1.11 之间的字段废弃变化。',
+  },
+];
+---
+
+<TopicPageShell
+  title="客户端与代理内核关系详解：Clash、Mihomo、sing-box 与 Xray-core - 版本查"
+  description="彻底厘清图形客户端外壳、底层代理内核、网络协议、订阅格式与操作系统网络接口五层关系，避免版本错配导致节点不可用。"
+  canonicalPath="/kernels/"
+  h1="代理客户端与内核关系全景指南"
+  lead="理解「客户端界面 ≠ 代理内核 ≠ 代理协议 ≠ 订阅格式」是排查 80% 兼容性问题的钥匙。本页作为总览支柱，与 /clients/mihomo/ 和 /clients/sing-box/ 实体档案构成父子分工。"
+  depthBadge="S+ 技术支柱"
+  topicId="C02"
+  pageType="TechArticle"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '内核关系' }]}
+  answerFirst="图形客户端（如 Clash Verge Rev、FlClash、v2rayN、OpenClash）负责配置管理与界面交互；底层代理内核（Mihomo、sing-box、Xray-core）才是真正实现 VLESS Reality、Hysteria 2、TUIC 与 TUN 路由的执行引擎。升级或排障时必须分别核对客户端版本与内核版本。"
+  markdownBody={markdownBody}
+  faqItems={faqItems}
+  relatedLinks={[
+    { label: 'Mihomo 内核实体档案', href: '/clients/mihomo/' },
+    { label: 'sing-box 内核实体档案', href: '/clients/sing-box/' },
+    { label: 'Mihomo 与 sing-box 代理内核全面对比', href: '/articles/mihomo-vs-sing-box/' },
+    { label: '主流代理协议与内核版本支持对照', href: '/articles/proxy-protocols-vless-trojan-hysteria2-ss/' },
+    { label: '系统代理与 TUN 虚拟网卡模式区别', href: '/articles/tun-mode-vs-system-proxy/' },
+    { label: 'Clash 与 Mihomo 深度对比文章', href: '/articles/clash-vs-mihomo-kernel/' },
+    { label: '客户端版本查询数据库', href: '/versions/' },
+    { label: '跨版本对比（Version Diff）', href: '/tools/version-diff/' },
+    { label: '万字客户端兼容性完整指南', href: '/research/client-compatibility/' },
+  ]}
+>
+  <div slot="before-markdown">
+    <h2>核心代理内核实体速查表（4 类独立建模）</h2>
+    <table>
+      <thead>
+        <tr><th>内核名称</th><th>维护状态</th><th>观察版本</th><th>支持配置格式</th><th>实体详情</th></tr>
+      </thead>
+      <tbody>
+        {KERNELS.map((k) => (
+          <tr id={k.kernelId}>
+            <td><strong>{k.name}</strong></td>
+            <td>{k.maintenanceStatus === 'active' ? '活跃维护' : '已停止维护'}</td>
+            <td><code>{k.latestDocumentedVersion}</code></td>
+            <td>{k.configFormats.join(' / ')}</td>
+            <td><a href={k.canonicalPath}>查看档案 ›</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</TopicPageShell>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="系统版本与兼容性指南插图">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061868"/>
+      <stop offset="55%" stop-color="#0E38C9"/>
+      <stop offset="100%" stop-color="#05134F"/>
+    </linearGradient>
+    <radialGradient id="gl1" cx="55%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#48B2FF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0B2CA8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pane" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#87DCFF"/>
+      <stop offset="100%" stop-color="#2876FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="14" fill="url(#bg1)"/>
+  <ellipse cx="176" cy="90" rx="125" ry="74" fill="url(#gl1)"/>
+  <!-- Light streaks -->
+  <g stroke="#56B7FF" stroke-opacity="0.35" stroke-width="1.5">
+    <line x1="16" y1="54" x2="304" y2="54"/>
+    <line x1="28" y1="126" x2="296" y2="126"/>
+    <line x1="0" y1="90" x2="320" y2="90"/>
+  </g>
+  <!-- Perspective 4-pane window -->
+  <g fill="url(#pane)" stroke="#D6F4FF" stroke-width="1.2">
+    <polygon points="108,42 162,32 162,86 108,86"/>
+    <polygon points="169,31 232,20 232,86 169,86"/>
+    <polygon points="108,94 162,94 162,148 108,138"/>
+    <polygon points="169,94 232,94 232,160 169,149"/>
+  </g>
+</svg>
